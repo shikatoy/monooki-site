@@ -8,7 +8,7 @@
 
     python3 tools/build-product-sizes.py
 """
-import importlib.util, os, re, io, json
+import importlib.util, os, re, io, json, html, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -45,18 +45,129 @@ BASE_NOTE = ("寸法は本体の外寸（mm）です。実際の設置高さは�
 KG_NOTE = ("床耐荷重はタクボ公式の型番ページに載っている値です。"
            "物置1棟あたりの合計で、面積あたりの値ではありません。")
 
+# ── 実売価格（2026-12-07 追加） ─────────────────────────────
+# 価格は tools/fetch-prices.py が data/prices.json に書く。ここは読むだけ。
+# 方針：価格を出すときは、どこの・いつの・どういう条件の値かを必ず添える。
+PRICES_PATH = os.path.join(ROOT, "data", "prices.json")
+PRICE_CSS_BEG, PRICE_CSS_END = "/* AUTO_PRICE_CSS_START */", "/* AUTO_PRICE_CSS_END */"
+PRICE_CSS = PRICE_CSS_BEG + """
+  /* ───── サイズ表の実売価格（tools/build-product-sizes.py が生成） ───── */
+  .sizes td.pc { white-space: nowrap; }
+  .sizes td.pc a { text-decoration: none; border-bottom: 1px solid var(--linesoft); }
+  .sizes td.pc a:hover { color: var(--rust); border-bottom-color: currentColor; }
+  .sizes td.pc small { display: block; font-size: 11px; color: var(--mute); line-height: 1.5; }
+""" + PRICE_CSS_END + "\n"
+YAHOO_CREDIT = ('<!-- Begin Yahoo! JAPAN Web Services Attribution Snippet -->\n'
+                '<span style="margin:15px 15px 15px 15px"><a href="https://developer.yahoo.co.jp/sitemap/">'
+                'Webサービス by Yahoo! JAPAN</a></span>\n'
+                '<!-- End Yahoo! JAPAN Web Services Attribution Snippet -->')
+RAKUTEN_CREDIT = ('<a href="https://webservice.rakuten.co.jp/" rel="nofollow">'
+                  'Supported by Rakuten Developers</a>')
 
-def _table(sizes, kg):
-    """サイズ表のHTML。kg が渡ったときだけ床耐荷重の列を足す。"""
+
+AFF_PATH = os.path.join(HERE, "_affiliate.json")
+
+
+def _aff():
+    if not os.path.exists(AFF_PATH):
+        return {}
+    return json.load(io.open(AFF_PATH, encoding="utf-8"))
+
+
+AFF = _aff()
+
+
+def _wrap(url, src):
+    """提携の設定があれば提携リンクに包む。(url, 提携か) を返す"""
+    if "valuecommerce.com" in url or "afl.rakuten.co.jp" in url:
+        return url, True
+    vc = (AFF.get("yahoo_vc") or {}) if src == "yahoo" else {}
+    if vc.get("sid") and vc.get("pid"):
+        return ("//ck.jp.ap.valuecommerce.com/servlet/referral?sid=%s&pid=%s&vc_url=%s"
+                % (vc["sid"], vc["pid"], urllib.parse.quote(url, safe=""))), True
+    return url, False
+
+
+def load_prices():
+    if not os.path.exists(PRICES_PATH):
+        return {}, {}
+    j = json.load(io.open(PRICES_PATH, encoding="utf-8"))
+    return j.get("codes") or {}, j.get("_meta") or {}
+
+
+def _yen(v):
+    return format(v, ",") + "円"
+
+
+def _price_cell(code, P):
+    e = P.get(code)
+    if not e or e.get("status") == "error" and not _has_price(e):
+        return '<td class="pc">—</td>'
+    parts = []
+    for key, label in (("body", "本体"), ("install", "組立込")):
+        main, lim = e.get(key), e.get(key + "_lim")
+        if not main and not lim:
+            continue
+        b = main or lim
+        sub = "%s・%d件" % (label, (main or {}).get("n", 0) + (lim or {}).get("n", 0))
+        if not main:
+            sub += "・地域限定"
+        elif lim and lim["min"] < main["min"]:
+            sub += "・地域限定なら%s〜" % _yen(lim["min"])
+        url, is_aff = _wrap(b["url"], b.get("src", ""))
+        _AFF_SEEN.add(is_aff)
+        parts.append('<a class="pc-link" href="%s" rel="%s" target="_blank" '
+                     'data-code="%s" data-src="%s">%s</a><small>%s</small>'
+                     % (html.escape(url, quote=True),
+                        "nofollow sponsored" if is_aff else "nofollow",
+                        code, b.get("src", ""), _yen(b["min"]), sub))
+    if not parts:
+        return '<td class="pc"><small>出品なし</small></td>'
+    return '<td class="pc">%s</td>' % "".join(parts)
+
+
+_AFF_SEEN = set()          # そのページで出したリンクが提携リンクだったか
+
+
+def _has_price(e):
+    return any((e or {}).get(k) for k in ("body", "install", "body_lim", "install_lim"))
+
+
+def _price_note(meta, srcs):
+    shops = "と".join({"rakuten": "楽天市場", "yahoo": "Yahoo!ショッピング"}[x] for x in srcs)
+    note = ("実売の最安は、%sに出品されているもののうち、型番が一致するものの最安値です"
+            "（同じ型番で多雪型・豪雪型が選べるものは一般型。%s 時点、税込）。"
+            "全国に配送できる出品から出し、地域限定の出品のほうが安いときは添えています。"
+            "送料は出品ごとに異なります。工事を一緒に頼むことが条件の値段は含みません。"
+            % (shops, meta.get("fetched_at", "")))
+    # 提携リンクかどうかで文を変える。提携していないのに「広告」と書かない（2026-12-07）
+    if True in _AFF_SEEN:
+        note += "価格のリンクは提携リンク（<b>広告</b>）です。"
+    else:
+        note += "価格のリンクは各販売店の商品ページです。"
+    cr = []
+    if "rakuten" in srcs:
+        cr.append(RAKUTEN_CREDIT)
+    if "yahoo" in srcs:
+        cr.append(YAHOO_CREDIT)
+    return note + '</p>\n<p class="note pc-credit">' + "　".join(cr)
+
+
+def _table(sizes, kg, prices=None):
+    """サイズ表のHTML。kg が渡ったときだけ床耐荷重の列、prices が渡ったときだけ価格の列を足す。"""
     cols = '<th>型番</th><th>間口 W</th><th>奥行 D</th><th>高さ H</th>'
     if kg:
         cols += '<th>床耐荷重</th>'
+    if prices:
+        cols += '<th>実売の最安</th>'
     rows = []
     for c, w, d, h in sorted(sizes, key=lambda x: (x[1], x[2], x[3])):
         tds = ("<td>%s</td><td>%s</td><td>%s</td><td>%s</td>"
                % (c, format(w, ","), format(d, ","), format(h, ",")))
         if kg:
             tds += "<td>%skg</td>" % format(kg[c], ",")
+        if prices:
+            tds += _price_cell(c, prices)
         rows.append("          <tr>%s</tr>" % tds)
     return ('<table class="sizes">\n        <thead>\n          <tr>%s</tr>\n'
             '        </thead>\n        <tbody>\n%s\n        </tbody>\n      </table>'
@@ -101,6 +212,8 @@ def products():
 def main():
     data = products()
     LOAD = C.floor_load()
+    PRICES, PMETA = load_prices()
+    srcs = sorted(PMETA.get("sources") or [])
     missing = [pid for pid, (sizes, _) in data.items()
                if sizes and pid not in PAGES]
     if missing:
@@ -127,6 +240,14 @@ def main():
         note += BASE_NOTE
         if kg:
             note += KG_NOTE
+        # 価格は、その製品の型番に1件でも値があるときだけ列にする。
+        # 値の無い型番は「出品なし」か「—」と書き分ける（空欄を0円に見せない）
+        pr = (PRICES if PRICES and any(_has_price(PRICES.get(c)) for c, *_ in sizes)
+              else None)
+        _AFF_SEEN.clear()
+        if pr:
+            _table(sizes, kg, pr)          # 先に1度作って、提携リンクを出すかどうかを確かめる
+            note += _price_note(PMETA, srcs)
 
         body = re.search(r"(<table class=\"sizes\">.*?</table>)", s, re.S)
         if not body:
@@ -134,13 +255,15 @@ def main():
             body = PLACEHOLDER.search(s)
             if not body:
                 print("  [飛ばす] 表も差し込み位置も見つかりません:", slug); continue
-            block = _table(sizes, kg) + '\n<p class="note">%s</p>' % note
+            block = _table(sizes, kg, pr) + '\n<p class="note">%s</p>' % note
             io.open(p, "w", encoding="utf-8").write(s[:body.start()] + block + s[body.end():])
             print("  %-34s %3d型番%s ← 表を新しく作りました"
                   % (slug, len(sizes), "（全型番）" if complete else ""))
             n += 1
             continue
-        s2 = s[:body.start(1)] + _table(sizes, kg) + s[body.end(1):]
+        s2 = s[:body.start(1)] + _table(sizes, kg, pr) + s[body.end(1):]
+        # 価格の注記は2段落目（クレジット）を持つので、前回分を先に外す
+        s2 = re.sub(r'\n<p class="note pc-credit">.*?</p>', "", s2, flags=re.S)
 
         # 表のすぐ下の注記も作り直す。
         # 掲載が全型番かどうかと、床耐荷重の列を出すかどうかで文面が変わる。
@@ -149,9 +272,16 @@ def main():
                              "雛形を変えたなら、このスクリプトも直してください。" % slug)
         s2 = NOTE_RE.sub(lambda m: '<p class="note">%s</p>' % note, s2, count=1)
 
+        # 価格の列のためのCSS。列があるときだけ置き、無いときは外す
+        s2 = re.sub(re.escape(PRICE_CSS_BEG) + r".*?" + re.escape(PRICE_CSS_END) + r"\n?",
+                    "", s2, flags=re.S)
+        if pr and "</style>" in s2:
+            s2 = s2.replace("</style>", PRICE_CSS + "</style>", 1)
+
         if s2 != s:
             io.open(p, "w", encoding="utf-8").write(s2)
-            print("  %-34s %3d型番%s" % (slug, len(sizes), "（全型番）" if complete else ""))
+            print("  %-34s %3d型番%s%s" % (slug, len(sizes), "（全型番）" if complete else "",
+                                          "・価格あり" if pr else ""))
             n += 1
     print("[製品ページのサイズ表] %d ページを更新しました" % n)
     return 0

@@ -19,3 +19,7 @@ tools/_to_delete/
 _ledger/
 # 記事の原稿（.md）。公開リポジトリなので下書きは上げない。publish-article.py の入力
 _output/
+# 価格APIのキー（楽天・Yahoo!）。公開リポジトリなので絶対に上げない（2026-12-07）
+tools/_secrets.json
+# 価格の照合の控え（採用・除外した出品名）。点検用で公開しない
+tools/_prices_audit.json

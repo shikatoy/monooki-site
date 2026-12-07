@@ -36,6 +36,7 @@
     if (c.indexOf(' aff-quiz ') >= 0) return 'quiz_result';  /* 診断の結果 */
     if (c.indexOf(' hero-photo ') >= 0) return 'hero_photo'; /* 製品ページの写真 */
     if (c.indexOf(' shop ') >= 0) return 'product_exit';     /* 製品ページの出口 */
+    if (c.indexOf(' pc-link ') >= 0) return 'price_cell';    /* サイズ表の実売価格（2026-12-07） */
     if (a.closest && a.closest('.rel-ad-list')) return 'article_tail';
     return 'other';
   }
@@ -61,8 +62,13 @@
     try {
       var t = e.target;
       var a = (t && t.closest) ? t.closest('a[href]') : null;
-      if (!a || !/valuecommerce\.com/.test(a.href)) return;
-      var d = adDest(a.href);
+      if (!a) return;
+      var isPrice = (' ' + (a.getAttribute('class') || '') + ' ').indexOf(' pc-link ') >= 0;
+      if (!isPrice && !/valuecommerce\.com/.test(a.href)) return;
+      var d = isPrice
+        ? { series: (a.getAttribute('data-code') || '').slice(0, 100),
+            cat: a.getAttribute('data-src') === 'yahoo' ? 'yh' : 'rk' }
+        : adDest(a.href);
       gtag('event', 'affiliate_click', {
         page_path: location.pathname,
         page_type: adPageType(location.pathname),
@@ -336,6 +342,13 @@
     { content: ''; position: absolute; left: 0; right: 0;
     top: 50%; transform: translateY(-50%); height: 24px; }
   .crumbs { line-height: 2; }
+/* AUTO_PRICE_CSS_START */
+  /* ───── サイズ表の実売価格（tools/build-product-sizes.py が生成） ───── */
+  .sizes td.pc { white-space: nowrap; }
+  .sizes td.pc a { text-decoration: none; border-bottom: 1px solid var(--linesoft); }
+  .sizes td.pc a:hover { color: var(--rust); border-bottom-color: currentColor; }
+  .sizes td.pc small { display: block; font-size: 11px; color: var(--mute); line-height: 1.5; }
+/* AUTO_PRICE_CSS_END */
 /* TABLESCROLL_START */
   /* 画面が狭いとき、表は自分の箱の中で横に流す。ページごと横にずれるのを防ぐ。
      折り返さないのは、折り返すとシリーズ名や型番が1文字ずつ縦に並ぶため。
@@ -404,102 +417,105 @@
 
       <table class="sizes">
         <thead>
-          <tr><th>型番</th><th>間口 W</th><th>奥行 D</th><th>高さ H</th></tr>
+          <tr><th>型番</th><th>間口 W</th><th>奥行 D</th><th>高さ H</th><th>実売の最安</th></tr>
         </thead>
         <tbody>
-          <tr><td>ESF-0805Y</td><td>800</td><td>513</td><td>1,114</td></tr>
-          <tr><td>ESF-0805D</td><td>800</td><td>513</td><td>1,614</td></tr>
-          <tr><td>ESF-0805A</td><td>800</td><td>513</td><td>1,914</td></tr>
-          <tr><td>ESF-0807Y</td><td>800</td><td>750</td><td>1,113</td></tr>
-          <tr><td>ESF-0807D</td><td>800</td><td>750</td><td>1,613</td></tr>
-          <tr><td>ESF-0807A</td><td>800</td><td>750</td><td>1,913</td></tr>
-          <tr><td>ESF-1005Y</td><td>1,050</td><td>513</td><td>1,114</td></tr>
-          <tr><td>ESF-1005G</td><td>1,050</td><td>513</td><td>1,314</td></tr>
-          <tr><td>ESF-1005D</td><td>1,050</td><td>513</td><td>1,614</td></tr>
-          <tr><td>ESF-1005A</td><td>1,050</td><td>513</td><td>1,914</td></tr>
-          <tr><td>ESF-1006Y</td><td>1,050</td><td>650</td><td>1,113</td></tr>
-          <tr><td>ESF-1006G</td><td>1,050</td><td>650</td><td>1,313</td></tr>
-          <tr><td>ESF-1006D</td><td>1,050</td><td>650</td><td>1,613</td></tr>
-          <tr><td>ESF-1006A</td><td>1,050</td><td>650</td><td>1,913</td></tr>
-          <tr><td>ESF-1007Y</td><td>1,050</td><td>750</td><td>1,113</td></tr>
-          <tr><td>ESF-1007G</td><td>1,050</td><td>750</td><td>1,313</td></tr>
-          <tr><td>ESF-1007D</td><td>1,050</td><td>750</td><td>1,613</td></tr>
-          <tr><td>ESF-1007A</td><td>1,050</td><td>750</td><td>1,913</td></tr>
-          <tr><td>ESF-1205Y</td><td>1,200</td><td>513</td><td>1,114</td></tr>
-          <tr><td>ESF-1205G</td><td>1,200</td><td>513</td><td>1,314</td></tr>
-          <tr><td>ESF-1205D</td><td>1,200</td><td>513</td><td>1,614</td></tr>
-          <tr><td>ESF-1205A</td><td>1,200</td><td>513</td><td>1,914</td></tr>
-          <tr><td>ESF-1206Y</td><td>1,200</td><td>650</td><td>1,113</td></tr>
-          <tr><td>ESF-1206G</td><td>1,200</td><td>650</td><td>1,313</td></tr>
-          <tr><td>ESF-1206D</td><td>1,200</td><td>650</td><td>1,613</td></tr>
-          <tr><td>ESF-1206A</td><td>1,200</td><td>650</td><td>1,913</td></tr>
-          <tr><td>ESF-1207Y</td><td>1,200</td><td>750</td><td>1,113</td></tr>
-          <tr><td>ESF-1207G</td><td>1,200</td><td>750</td><td>1,313</td></tr>
-          <tr><td>ESF-1207D</td><td>1,200</td><td>750</td><td>1,613</td></tr>
-          <tr><td>ESF-1207A</td><td>1,200</td><td>750</td><td>1,913</td></tr>
-          <tr><td>ESF-1305Y</td><td>1,350</td><td>513</td><td>1,114</td></tr>
-          <tr><td>ESF-1305G</td><td>1,350</td><td>513</td><td>1,314</td></tr>
-          <tr><td>ESF-1305D</td><td>1,350</td><td>513</td><td>1,614</td></tr>
-          <tr><td>ESF-1305A</td><td>1,350</td><td>513</td><td>1,914</td></tr>
-          <tr><td>ESF-1306Y</td><td>1,350</td><td>650</td><td>1,113</td></tr>
-          <tr><td>ESF-1306G</td><td>1,350</td><td>650</td><td>1,313</td></tr>
-          <tr><td>ESF-1306D</td><td>1,350</td><td>650</td><td>1,613</td></tr>
-          <tr><td>ESF-1306A</td><td>1,350</td><td>650</td><td>1,913</td></tr>
-          <tr><td>ESF-1307Y</td><td>1,350</td><td>750</td><td>1,113</td></tr>
-          <tr><td>ESF-1307G</td><td>1,350</td><td>750</td><td>1,313</td></tr>
-          <tr><td>ESF-1307D</td><td>1,350</td><td>750</td><td>1,613</td></tr>
-          <tr><td>ESF-1307A</td><td>1,350</td><td>750</td><td>1,913</td></tr>
-          <tr><td>ESF-1309A</td><td>1,350</td><td>900</td><td>1,913</td></tr>
-          <tr><td>ESF-1505Y</td><td>1,500</td><td>513</td><td>1,114</td></tr>
-          <tr><td>ESF-1505G</td><td>1,500</td><td>513</td><td>1,314</td></tr>
-          <tr><td>ESF-1505D</td><td>1,500</td><td>513</td><td>1,614</td></tr>
-          <tr><td>ESF-1505A</td><td>1,500</td><td>513</td><td>1,914</td></tr>
-          <tr><td>ESF-1506Y</td><td>1,500</td><td>650</td><td>1,113</td></tr>
-          <tr><td>ESF-1506G</td><td>1,500</td><td>650</td><td>1,313</td></tr>
-          <tr><td>ESF-1506D</td><td>1,500</td><td>650</td><td>1,613</td></tr>
-          <tr><td>ESF-1506A</td><td>1,500</td><td>650</td><td>1,913</td></tr>
-          <tr><td>ESF-1507Y</td><td>1,500</td><td>750</td><td>1,113</td></tr>
-          <tr><td>ESF-1507G</td><td>1,500</td><td>750</td><td>1,313</td></tr>
-          <tr><td>ESF-1507D</td><td>1,500</td><td>750</td><td>1,613</td></tr>
-          <tr><td>ESF-1507A</td><td>1,500</td><td>750</td><td>1,913</td></tr>
-          <tr><td>ESF-1509D</td><td>1,500</td><td>900</td><td>1,613</td></tr>
-          <tr><td>ESF-1509A</td><td>1,500</td><td>900</td><td>1,913</td></tr>
-          <tr><td>ESF-1605Y</td><td>1,650</td><td>513</td><td>1,114</td></tr>
-          <tr><td>ESF-1605G</td><td>1,650</td><td>513</td><td>1,314</td></tr>
-          <tr><td>ESF-1605D</td><td>1,650</td><td>513</td><td>1,614</td></tr>
-          <tr><td>ESF-1605A</td><td>1,650</td><td>513</td><td>1,914</td></tr>
-          <tr><td>ESF-1606Y</td><td>1,650</td><td>650</td><td>1,113</td></tr>
-          <tr><td>ESF-1606G</td><td>1,650</td><td>650</td><td>1,313</td></tr>
-          <tr><td>ESF-1606D</td><td>1,650</td><td>650</td><td>1,613</td></tr>
-          <tr><td>ESF-1606A</td><td>1,650</td><td>650</td><td>1,913</td></tr>
-          <tr><td>ESF-1607Y</td><td>1,650</td><td>750</td><td>1,113</td></tr>
-          <tr><td>ESF-1607G</td><td>1,650</td><td>750</td><td>1,313</td></tr>
-          <tr><td>ESF-1607D</td><td>1,650</td><td>750</td><td>1,613</td></tr>
-          <tr><td>ESF-1607A</td><td>1,650</td><td>750</td><td>1,913</td></tr>
-          <tr><td>ESF-1609D</td><td>1,650</td><td>900</td><td>1,613</td></tr>
-          <tr><td>ESF-1609A</td><td>1,650</td><td>900</td><td>1,913</td></tr>
-          <tr><td>ESF-1805Y</td><td>1,800</td><td>513</td><td>1,114</td></tr>
-          <tr><td>ESF-1805G</td><td>1,800</td><td>513</td><td>1,314</td></tr>
-          <tr><td>ESF-1805D</td><td>1,800</td><td>513</td><td>1,614</td></tr>
-          <tr><td>ESF-1805A</td><td>1,800</td><td>513</td><td>1,914</td></tr>
-          <tr><td>ESF-1806Y</td><td>1,800</td><td>650</td><td>1,113</td></tr>
-          <tr><td>ESF-1806G</td><td>1,800</td><td>650</td><td>1,313</td></tr>
-          <tr><td>ESF-1806D</td><td>1,800</td><td>650</td><td>1,613</td></tr>
-          <tr><td>ESF-1806A</td><td>1,800</td><td>650</td><td>1,913</td></tr>
-          <tr><td>ESF-1807Y</td><td>1,800</td><td>750</td><td>1,113</td></tr>
-          <tr><td>ESF-1807G</td><td>1,800</td><td>750</td><td>1,313</td></tr>
-          <tr><td>ESF-1807D</td><td>1,800</td><td>750</td><td>1,613</td></tr>
-          <tr><td>ESF-1807A</td><td>1,800</td><td>750</td><td>1,913</td></tr>
-          <tr><td>ESF-1809A</td><td>1,800</td><td>900</td><td>1,913</td></tr>
-          <tr><td>ESF-1906A</td><td>1,950</td><td>650</td><td>1,913</td></tr>
-          <tr><td>ESF-1907A</td><td>1,950</td><td>750</td><td>1,913</td></tr>
-          <tr><td>ESF-1909A</td><td>1,950</td><td>900</td><td>1,913</td></tr>
-          <tr><td>ESF-2106A</td><td>2,100</td><td>650</td><td>1,913</td></tr>
-          <tr><td>ESF-2107A</td><td>2,100</td><td>750</td><td>1,913</td></tr>
-          <tr><td>ESF-2109A</td><td>2,100</td><td>900</td><td>1,913</td></tr>
+          <tr><td>ESF-0805Y</td><td>800</td><td>513</td><td>1,114</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/yd07sa-00611.html" rel="nofollow" target="_blank" data-code="ESF-0805Y" data-src="yahoo">38,690円</a><small>本体・18件</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/exis/esf-0805y-1.html" rel="nofollow" target="_blank" data-code="ESF-0805Y" data-src="yahoo">51,000円</a><small>組立込・2件</small></td></tr>
+          <tr><td>ESF-0805D</td><td>800</td><td>513</td><td>1,614</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo220909-030-000002-i.html" rel="nofollow" target="_blank" data-code="ESF-0805D" data-src="yahoo">46,400円</a><small>本体・16件</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/exis/esf-0805d-1.html" rel="nofollow" target="_blank" data-code="ESF-0805D" data-src="yahoo">58,500円</a><small>組立込・2件</small></td></tr>
+          <tr><td>ESF-0805A</td><td>800</td><td>513</td><td>1,914</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/yd07sa-00613.html" rel="nofollow" target="_blank" data-code="ESF-0805A" data-src="yahoo">50,190円</a><small>本体・18件</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/exis/esf-0805a-1.html" rel="nofollow" target="_blank" data-code="ESF-0805A" data-src="yahoo">63,500円</a><small>組立込・2件</small></td></tr>
+          <tr><td>ESF-0807Y</td><td>800</td><td>750</td><td>1,113</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo220909-030-000004-i.html" rel="nofollow" target="_blank" data-code="ESF-0807Y" data-src="yahoo">46,400円</a><small>本体・16件</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/exis/esf-0807y-1.html" rel="nofollow" target="_blank" data-code="ESF-0807Y" data-src="yahoo">57,500円</a><small>組立込・2件</small></td></tr>
+          <tr><td>ESF-0807D</td><td>800</td><td>750</td><td>1,613</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo220909-030-000005-i.html" rel="nofollow" target="_blank" data-code="ESF-0807D" data-src="yahoo">51,200円</a><small>本体・16件</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/exis/esf-0807d-1.html" rel="nofollow" target="_blank" data-code="ESF-0807D" data-src="yahoo">64,200円</a><small>組立込・2件</small></td></tr>
+          <tr><td>ESF-0807A</td><td>800</td><td>750</td><td>1,913</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo220909-030-000006-i.html" rel="nofollow" target="_blank" data-code="ESF-0807A" data-src="yahoo">56,001円</a><small>本体・16件</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/exis/esf-0807a-1.html" rel="nofollow" target="_blank" data-code="ESF-0807A" data-src="yahoo">70,300円</a><small>組立込・2件</small></td></tr>
+          <tr><td>ESF-1005Y</td><td>1,050</td><td>513</td><td>1,114</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/yd07sa-00617.html" rel="nofollow" target="_blank" data-code="ESF-1005Y" data-src="yahoo">54,490円</a><small>本体・15件</small></td></tr>
+          <tr><td>ESF-1005G</td><td>1,050</td><td>513</td><td>1,314</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo220909-030-000012-i.html" rel="nofollow" target="_blank" data-code="ESF-1005G" data-src="yahoo">60,300円</a><small>本体・13件</small></td></tr>
+          <tr><td>ESF-1005D</td><td>1,050</td><td>513</td><td>1,614</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo220909-030-000017-i.html" rel="nofollow" target="_blank" data-code="ESF-1005D" data-src="yahoo">65,300円</a><small>本体・14件</small></td></tr>
+          <tr><td>ESF-1005A</td><td>1,050</td><td>513</td><td>1,914</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/yd07sa-00620.html" rel="nofollow" target="_blank" data-code="ESF-1005A" data-src="yahoo">71,090円</a><small>本体・15件</small></td></tr>
+          <tr><td>ESF-1006Y</td><td>1,050</td><td>650</td><td>1,113</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo250917-030-000033-l.html" rel="nofollow" target="_blank" data-code="ESF-1006Y" data-src="yahoo">59,600円</a><small>本体・10件</small></td></tr>
+          <tr><td>ESF-1006G</td><td>1,050</td><td>650</td><td>1,313</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo250917-030-000038-l.html" rel="nofollow" target="_blank" data-code="ESF-1006G" data-src="yahoo">66,000円</a><small>本体・10件</small></td></tr>
+          <tr><td>ESF-1006D</td><td>1,050</td><td>650</td><td>1,613</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/yd07sa-00677.html" rel="nofollow" target="_blank" data-code="ESF-1006D" data-src="yahoo">71,090円</a><small>本体・10件</small></td></tr>
+          <tr><td>ESF-1006A</td><td>1,050</td><td>650</td><td>1,913</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo250917-030-000048-l.html" rel="nofollow" target="_blank" data-code="ESF-1006A" data-src="yahoo">76,800円</a><small>本体・10件</small></td></tr>
+          <tr><td>ESF-1007Y</td><td>1,050</td><td>750</td><td>1,113</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo220909-030-000047-i.html" rel="nofollow" target="_blank" data-code="ESF-1007Y" data-src="yahoo">61,000円</a><small>本体・13件・地域限定なら56,130円〜</small></td></tr>
+          <tr><td>ESF-1007G</td><td>1,050</td><td>750</td><td>1,313</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo220909-030-000052-i.html" rel="nofollow" target="_blank" data-code="ESF-1007G" data-src="yahoo">67,500円</a><small>本体・15件</small></td></tr>
+          <tr><td>ESF-1007D</td><td>1,050</td><td>750</td><td>1,613</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo220909-030-000057-i.html" rel="nofollow" target="_blank" data-code="ESF-1007D" data-src="yahoo">73,200円</a><small>本体・13件</small></td></tr>
+          <tr><td>ESF-1007A</td><td>1,050</td><td>750</td><td>1,913</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo220909-030-000062-i.html" rel="nofollow" target="_blank" data-code="ESF-1007A" data-src="yahoo">79,000円</a><small>本体・13件</small></td></tr>
+          <tr><td>ESF-1205Y</td><td>1,200</td><td>513</td><td>1,114</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo220909-030-000067-i.html" rel="nofollow" target="_blank" data-code="ESF-1205Y" data-src="yahoo">57,400円</a><small>本体・13件</small></td></tr>
+          <tr><td>ESF-1205G</td><td>1,200</td><td>513</td><td>1,314</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/yd07sa-00626.html" rel="nofollow" target="_blank" data-code="ESF-1205G" data-src="yahoo">63,890円</a><small>本体・15件</small></td></tr>
+          <tr><td>ESF-1205D</td><td>1,200</td><td>513</td><td>1,614</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo220909-030-000077-i.html" rel="nofollow" target="_blank" data-code="ESF-1205D" data-src="yahoo">68,900円</a><small>本体・12件</small></td></tr>
+          <tr><td>ESF-1205A</td><td>1,200</td><td>513</td><td>1,914</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/yd07sa-00628.html" rel="nofollow" target="_blank" data-code="ESF-1205A" data-src="yahoo">74,691円</a><small>本体・14件</small></td></tr>
+          <tr><td>ESF-1206Y</td><td>1,200</td><td>650</td><td>1,113</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/yd07sa-00679.html" rel="nofollow" target="_blank" data-code="ESF-1206Y" data-src="yahoo">62,390円</a><small>本体・10件</small></td></tr>
+          <tr><td>ESF-1206G</td><td>1,200</td><td>650</td><td>1,313</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/yd07sa-00680.html" rel="nofollow" target="_blank" data-code="ESF-1206G" data-src="yahoo">68,890円</a><small>本体・10件</small></td></tr>
+          <tr><td>ESF-1206D</td><td>1,200</td><td>650</td><td>1,613</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/yd07sa-00681.html" rel="nofollow" target="_blank" data-code="ESF-1206D" data-src="yahoo">74,691円</a><small>本体・10件</small></td></tr>
+          <tr><td>ESF-1206A</td><td>1,200</td><td>650</td><td>1,913</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/yd07sa-00682.html" rel="nofollow" target="_blank" data-code="ESF-1206A" data-src="yahoo">81,090円</a><small>本体・10件</small></td></tr>
+          <tr><td>ESF-1207Y</td><td>1,200</td><td>750</td><td>1,113</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/yd07sa-00629.html" rel="nofollow" target="_blank" data-code="ESF-1207Y" data-src="yahoo">63,890円</a><small>本体・15件</small></td></tr>
+          <tr><td>ESF-1207G</td><td>1,200</td><td>750</td><td>1,313</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo220909-030-000112-i.html" rel="nofollow" target="_blank" data-code="ESF-1207G" data-src="yahoo">71,100円</a><small>本体・13件</small></td></tr>
+          <tr><td>ESF-1207D</td><td>1,200</td><td>750</td><td>1,613</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/yd07sa-00631.html" rel="nofollow" target="_blank" data-code="ESF-1207D" data-src="yahoo">76,789円</a><small>本体・15件</small></td></tr>
+          <tr><td>ESF-1207A</td><td>1,200</td><td>750</td><td>1,913</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo220909-030-000122-i.html" rel="nofollow" target="_blank" data-code="ESF-1207A" data-src="yahoo">83,200円</a><small>本体・13件</small></td></tr>
+          <tr><td>ESF-1305Y</td><td>1,350</td><td>513</td><td>1,114</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo220909-030-000127-i.html" rel="nofollow" target="_blank" data-code="ESF-1305Y" data-src="yahoo">62,400円</a><small>本体・13件</small></td></tr>
+          <tr><td>ESF-1305G</td><td>1,350</td><td>513</td><td>1,314</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo220909-030-000132-i.html" rel="nofollow" target="_blank" data-code="ESF-1305G" data-src="yahoo">69,600円</a><small>本体・13件</small></td></tr>
+          <tr><td>ESF-1305D</td><td>1,350</td><td>513</td><td>1,614</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo220909-030-000137-i.html" rel="nofollow" target="_blank" data-code="ESF-1305D" data-src="yahoo">76,100円</a><small>本体・15件</small></td></tr>
+          <tr><td>ESF-1305A</td><td>1,350</td><td>513</td><td>1,914</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo220909-030-000142-i.html" rel="nofollow" target="_blank" data-code="ESF-1305A" data-src="yahoo">82,500円</a><small>本体・13件</small></td></tr>
+          <tr><td>ESF-1306Y</td><td>1,350</td><td>650</td><td>1,113</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/yd07sa-00683.html" rel="nofollow" target="_blank" data-code="ESF-1306Y" data-src="yahoo">70,291円</a><small>本体・10件</small></td></tr>
+          <tr><td>ESF-1306G</td><td>1,350</td><td>650</td><td>1,313</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo250917-030-000078-l.html" rel="nofollow" target="_blank" data-code="ESF-1306G" data-src="yahoo">77,500円</a><small>本体・10件</small></td></tr>
+          <tr><td>ESF-1306D</td><td>1,350</td><td>650</td><td>1,613</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo250917-030-000083-l.html" rel="nofollow" target="_blank" data-code="ESF-1306D" data-src="yahoo">83,200円</a><small>本体・10件</small></td></tr>
+          <tr><td>ESF-1306A</td><td>1,350</td><td>650</td><td>1,913</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo250917-030-000088-l.html" rel="nofollow" target="_blank" data-code="ESF-1306A" data-src="yahoo">89,600円</a><small>本体・10件</small></td></tr>
+          <tr><td>ESF-1307Y</td><td>1,350</td><td>750</td><td>1,113</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/yd07sa-00637.html" rel="nofollow" target="_blank" data-code="ESF-1307Y" data-src="yahoo">71,090円</a><small>本体・15件</small></td></tr>
+          <tr><td>ESF-1307G</td><td>1,350</td><td>750</td><td>1,313</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo220909-030-000172-i.html" rel="nofollow" target="_blank" data-code="ESF-1307G" data-src="yahoo">78,900円</a><small>本体・15件</small></td></tr>
+          <tr><td>ESF-1307D</td><td>1,350</td><td>750</td><td>1,613</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo220909-030-000177-i.html" rel="nofollow" target="_blank" data-code="ESF-1307D" data-src="yahoo">85,300円</a><small>本体・14件</small></td></tr>
+          <tr><td>ESF-1307A</td><td>1,350</td><td>750</td><td>1,913</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo220909-030-000182-i.html" rel="nofollow" target="_blank" data-code="ESF-1307A" data-src="yahoo">92,500円</a><small>本体・13件</small></td></tr>
+          <tr><td>ESF-1309A</td><td>1,350</td><td>900</td><td>1,913</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo220909-030-000187-i.html" rel="nofollow" target="_blank" data-code="ESF-1309A" data-src="yahoo">100,400円</a><small>本体・14件</small></td></tr>
+          <tr><td>ESF-1505Y</td><td>1,500</td><td>513</td><td>1,114</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo220909-030-000192-i.html" rel="nofollow" target="_blank" data-code="ESF-1505Y" data-src="yahoo">66,000円</a><small>本体・13件</small></td></tr>
+          <tr><td>ESF-1505G</td><td>1,500</td><td>513</td><td>1,314</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo220909-030-000197-i.html" rel="nofollow" target="_blank" data-code="ESF-1505G" data-src="yahoo">73,900円</a><small>本体・13件</small></td></tr>
+          <tr><td>ESF-1505D</td><td>1,500</td><td>513</td><td>1,614</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo220909-030-000202-i.html" rel="nofollow" target="_blank" data-code="ESF-1505D" data-src="yahoo">79,600円</a><small>本体・13件</small></td></tr>
+          <tr><td>ESF-1505A</td><td>1,500</td><td>513</td><td>1,914</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo220909-030-000207-i.html" rel="nofollow" target="_blank" data-code="ESF-1505A" data-src="yahoo">87,500円</a><small>本体・15件</small></td></tr>
+          <tr><td>ESF-1506Y</td><td>1,500</td><td>650</td><td>1,113</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo250917-030-000093-l.html" rel="nofollow" target="_blank" data-code="ESF-1506Y" data-src="yahoo">73,200円</a><small>本体・10件</small></td></tr>
+          <tr><td>ESF-1506G</td><td>1,500</td><td>650</td><td>1,313</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo250917-030-000098-l.html" rel="nofollow" target="_blank" data-code="ESF-1506G" data-src="yahoo">81,000円</a><small>本体・10件</small></td></tr>
+          <tr><td>ESF-1506D</td><td>1,500</td><td>650</td><td>1,613</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo250917-030-000103-l.html" rel="nofollow" target="_blank" data-code="ESF-1506D" data-src="yahoo">86,800円</a><small>本体・10件</small></td></tr>
+          <tr><td>ESF-1506A</td><td>1,500</td><td>650</td><td>1,913</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo250917-030-000108-l.html" rel="nofollow" target="_blank" data-code="ESF-1506A" data-src="yahoo">94,700円</a><small>本体・10件</small></td></tr>
+          <tr><td>ESF-1507Y</td><td>1,500</td><td>750</td><td>1,113</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo220909-030-000232-i.html" rel="nofollow" target="_blank" data-code="ESF-1507Y" data-src="yahoo">75,400円</a><small>本体・13件</small></td></tr>
+          <tr><td>ESF-1507G</td><td>1,500</td><td>750</td><td>1,313</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo220909-030-000237-i.html" rel="nofollow" target="_blank" data-code="ESF-1507G" data-src="yahoo">83,900円</a><small>本体・14件</small></td></tr>
+          <tr><td>ESF-1507D</td><td>1,500</td><td>750</td><td>1,613</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo220909-030-000242-i.html" rel="nofollow" target="_blank" data-code="ESF-1507D" data-src="yahoo">90,400円</a><small>本体・13件</small></td></tr>
+          <tr><td>ESF-1507A</td><td>1,500</td><td>750</td><td>1,913</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo220909-030-000247-i.html" rel="nofollow" target="_blank" data-code="ESF-1507A" data-src="yahoo">98,300円</a><small>本体・14件</small></td></tr>
+          <tr><td>ESF-1509D</td><td>1,500</td><td>900</td><td>1,613</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo220909-030-000252-i.html" rel="nofollow" target="_blank" data-code="ESF-1509D" data-src="yahoo">98,300円</a><small>本体・15件</small></td></tr>
+          <tr><td>ESF-1509A</td><td>1,500</td><td>900</td><td>1,913</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo220909-030-000257-i.html" rel="nofollow" target="_blank" data-code="ESF-1509A" data-src="yahoo">106,200円</a><small>本体・13件</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/exis/esf-1509a-1.html" rel="nofollow" target="_blank" data-code="ESF-1509A" data-src="yahoo">121,500円</a><small>組立込・1件</small></td></tr>
+          <tr><td>ESF-1605Y</td><td>1,650</td><td>513</td><td>1,114</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/yd07sa-00652.html" rel="nofollow" target="_blank" data-code="ESF-1605Y" data-src="yahoo">71,790円</a><small>本体・15件</small></td></tr>
+          <tr><td>ESF-1605G</td><td>1,650</td><td>513</td><td>1,314</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo220909-030-000267-i.html" rel="nofollow" target="_blank" data-code="ESF-1605G" data-src="yahoo">79,600円</a><small>本体・12件</small></td></tr>
+          <tr><td>ESF-1605D</td><td>1,650</td><td>513</td><td>1,614</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo220909-030-000272-i.html" rel="nofollow" target="_blank" data-code="ESF-1605D" data-src="yahoo">86,800円</a><small>本体・13件</small></td></tr>
+          <tr><td>ESF-1605A</td><td>1,650</td><td>513</td><td>1,914</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo220909-030-000277-i.html" rel="nofollow" target="_blank" data-code="ESF-1605A" data-src="yahoo">94,700円</a><small>本体・13件</small></td></tr>
+          <tr><td>ESF-1606Y</td><td>1,650</td><td>650</td><td>1,113</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo250917-030-000113-l.html" rel="nofollow" target="_blank" data-code="ESF-1606Y" data-src="yahoo">78,900円</a><small>本体・10件</small></td></tr>
+          <tr><td>ESF-1606G</td><td>1,650</td><td>650</td><td>1,313</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo250917-030-000118-l.html" rel="nofollow" target="_blank" data-code="ESF-1606G" data-src="yahoo">86,000円</a><small>本体・10件</small></td></tr>
+          <tr><td>ESF-1606D</td><td>1,650</td><td>650</td><td>1,613</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo250917-030-000123-l.html" rel="nofollow" target="_blank" data-code="ESF-1606D" data-src="yahoo">93,900円</a><small>本体・10件</small></td></tr>
+          <tr><td>ESF-1606A</td><td>1,650</td><td>650</td><td>1,913</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo250917-030-000128-l.html" rel="nofollow" target="_blank" data-code="ESF-1606A" data-src="yahoo">101,800円</a><small>本体・10件</small></td></tr>
+          <tr><td>ESF-1607Y</td><td>1,650</td><td>750</td><td>1,113</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo220909-030-000302-i.html" rel="nofollow" target="_blank" data-code="ESF-1607Y" data-src="yahoo">81,000円</a><small>本体・15件</small></td></tr>
+          <tr><td>ESF-1607G</td><td>1,650</td><td>750</td><td>1,313</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo220909-030-000307-i.html" rel="nofollow" target="_blank" data-code="ESF-1607G" data-src="yahoo">88,900円</a><small>本体・13件</small></td></tr>
+          <tr><td>ESF-1607D</td><td>1,650</td><td>750</td><td>1,613</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo220909-030-000312-i.html" rel="nofollow" target="_blank" data-code="ESF-1607D" data-src="yahoo">96,800円</a><small>本体・15件</small></td></tr>
+          <tr><td>ESF-1607A</td><td>1,650</td><td>750</td><td>1,913</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo220909-030-000317-i.html" rel="nofollow" target="_blank" data-code="ESF-1607A" data-src="yahoo">105,400円</a><small>本体・13件</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/exis/esf-1607a-1.html" rel="nofollow" target="_blank" data-code="ESF-1607A" data-src="yahoo">120,700円</a><small>組立込・1件</small></td></tr>
+          <tr><td>ESF-1609D</td><td>1,650</td><td>900</td><td>1,613</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo220909-030-000322-i.html" rel="nofollow" target="_blank" data-code="ESF-1609D" data-src="yahoo">104,700円</a><small>本体・14件</small></td></tr>
+          <tr><td>ESF-1609A</td><td>1,650</td><td>900</td><td>1,913</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo220909-030-000327-i.html" rel="nofollow" target="_blank" data-code="ESF-1609A" data-src="yahoo">114,000円</a><small>本体・14件</small></td></tr>
+          <tr><td>ESF-1805Y</td><td>1,800</td><td>513</td><td>1,114</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo220909-030-000332-i.html" rel="nofollow" target="_blank" data-code="ESF-1805Y" data-src="yahoo">73,900円</a><small>本体・13件</small></td></tr>
+          <tr><td>ESF-1805G</td><td>1,800</td><td>513</td><td>1,314</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo220909-030-000337-i.html" rel="nofollow" target="_blank" data-code="ESF-1805G" data-src="yahoo">83,900円</a><small>本体・15件</small></td></tr>
+          <tr><td>ESF-1805D</td><td>1,800</td><td>513</td><td>1,614</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo220909-030-000342-i.html" rel="nofollow" target="_blank" data-code="ESF-1805D" data-src="yahoo">91,100円</a><small>本体・13件</small></td></tr>
+          <tr><td>ESF-1805A</td><td>1,800</td><td>513</td><td>1,914</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo220909-030-000347-i.html" rel="nofollow" target="_blank" data-code="ESF-1805A" data-src="yahoo">99,000円</a><small>本体・13件</small></td></tr>
+          <tr><td>ESF-1806Y</td><td>1,800</td><td>650</td><td>1,113</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo250917-030-000133-l.html" rel="nofollow" target="_blank" data-code="ESF-1806Y" data-src="yahoo">81,000円</a><small>本体・10件</small></td></tr>
+          <tr><td>ESF-1806G</td><td>1,800</td><td>650</td><td>1,313</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo250917-030-000138-l.html" rel="nofollow" target="_blank" data-code="ESF-1806G" data-src="yahoo">90,400円</a><small>本体・10件</small></td></tr>
+          <tr><td>ESF-1806D</td><td>1,800</td><td>650</td><td>1,613</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo250917-030-000143-l.html" rel="nofollow" target="_blank" data-code="ESF-1806D" data-src="yahoo">99,000円</a><small>本体・10件</small></td></tr>
+          <tr><td>ESF-1806A</td><td>1,800</td><td>650</td><td>1,913</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo250917-030-000148-l.html" rel="nofollow" target="_blank" data-code="ESF-1806A" data-src="yahoo">106,800円</a><small>本体・10件</small></td></tr>
+          <tr><td>ESF-1807Y</td><td>1,800</td><td>750</td><td>1,113</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo220909-030-000372-i.html" rel="nofollow" target="_blank" data-code="ESF-1807Y" data-src="yahoo">83,900円</a><small>本体・13件</small></td></tr>
+          <tr><td>ESF-1807G</td><td>1,800</td><td>750</td><td>1,313</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo220909-030-000377-i.html" rel="nofollow" target="_blank" data-code="ESF-1807G" data-src="yahoo">93,200円</a><small>本体・15件</small></td></tr>
+          <tr><td>ESF-1807D</td><td>1,800</td><td>750</td><td>1,613</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo220909-030-000382-i.html" rel="nofollow" target="_blank" data-code="ESF-1807D" data-src="yahoo">102,600円</a><small>本体・13件</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/exis/esf-1807d-1.html" rel="nofollow" target="_blank" data-code="ESF-1807D" data-src="yahoo">117,900円</a><small>組立込・1件</small></td></tr>
+          <tr><td>ESF-1807A</td><td>1,800</td><td>750</td><td>1,913</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo220909-030-000387-i.html" rel="nofollow" target="_blank" data-code="ESF-1807A" data-src="yahoo">110,600円</a><small>本体・14件</small></td></tr>
+          <tr><td>ESF-1809A</td><td>1,800</td><td>900</td><td>1,913</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/yd07sa-00670.html" rel="nofollow" target="_blank" data-code="ESF-1809A" data-src="yahoo">119,890円</a><small>本体・12件</small></td></tr>
+          <tr><td>ESF-1906A</td><td>1,950</td><td>650</td><td>1,913</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/yd07sa-00699.html" rel="nofollow" target="_blank" data-code="ESF-1906A" data-src="yahoo">111,290円</a><small>本体・10件</small></td></tr>
+          <tr><td>ESF-1907A</td><td>1,950</td><td>750</td><td>1,913</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo220909-030-000402-i.html" rel="nofollow" target="_blank" data-code="ESF-1907A" data-src="yahoo">114,900円</a><small>本体・15件</small></td></tr>
+          <tr><td>ESF-1909A</td><td>1,950</td><td>900</td><td>1,913</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/yd07sa-00672.html" rel="nofollow" target="_blank" data-code="ESF-1909A" data-src="yahoo">124,191円</a><small>本体・11件</small></td></tr>
+          <tr><td>ESF-2106A</td><td>2,100</td><td>650</td><td>1,913</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo250917-030-000158-l.html" rel="nofollow" target="_blank" data-code="ESF-2106A" data-src="yahoo">116,300円</a><small>本体・10件</small></td></tr>
+          <tr><td>ESF-2107A</td><td>2,100</td><td>750</td><td>1,913</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/yodo220909-030-000417-i.html" rel="nofollow" target="_blank" data-code="ESF-2107A" data-src="yahoo">121,300円</a><small>本体・16件</small></td></tr>
+          <tr><td>ESF-2109A</td><td>2,100</td><td>900</td><td>1,913</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/yodo250917-030-000027-l.html" rel="nofollow" target="_blank" data-code="ESF-2109A" data-src="yahoo">130,526円</a><small>本体・6件</small></td></tr>
         </tbody>
       </table>
-<p class="note">全 90 型番を掲載しています。寸法は本体の外寸（mm）です。実際の設置高さは、基礎ブロック分（基本 高さ約10cm）を足した値になります。</p>
+<p class="note">全 90 型番を掲載しています。寸法は本体の外寸（mm）です。実際の設置高さは、基礎ブロック分（基本 高さ約10cm）を足した値になります。実売の最安は、Yahoo!ショッピングに出品されているもののうち、型番が一致するものの最安値です（同じ型番で多雪型・豪雪型が選べるものは一般型。2026-12-07 時点、税込）。全国に配送できる出品から出し、地域限定の出品のほうが安いときは添えています。送料は出品ごとに異なります。工事を一緒に頼むことが条件の値段は含みません。価格のリンクは各販売店の商品ページです。</p>
+<p class="note pc-credit"><!-- Begin Yahoo! JAPAN Web Services Attribution Snippet -->
+<span style="margin:15px 15px 15px 15px"><a href="https://developer.yahoo.co.jp/sitemap/">Webサービス by Yahoo! JAPAN</a></span>
+<!-- End Yahoo! JAPAN Web Services Attribution Snippet --></p>
 
       <!-- INNER_START -->
       <h2>内寸と開口部</h2>

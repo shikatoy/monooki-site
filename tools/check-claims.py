@@ -130,6 +130,19 @@ def expected(cid, rows):
     if m:
         k, v = m.group(1), int(m.group(2))
         return len({r["maker"] for r in rows if r[k] == v})
+    # 確認申請・固定資産税の記事（2026-12-07）。外寸で当てはめる
+    if cid in ("law_nagano", "law_kagawa", "area_over10"):
+        n = 0
+        for p in C.load_products():
+            for code, w, d, h in p["sizes"]:
+                if cid == "law_nagano":
+                    ok = (d <= 1000 and h <= 2300 and w * d <= 5000000) or h <= 1400
+                elif cid == "law_kagawa":
+                    ok = d <= 1000 and w <= 2000 and h <= 2300
+                else:
+                    ok = w * d > 10000000
+                n += 1 if ok else 0
+        return n
     # シリーズ単位: codes_<id> / fp_<id> / fpmulti_<id>
     # <id> は index.html の PRODUCTS の id（t-nd など）。+ でつないで合算できる
     m = re.fullmatch(r"(codes|fp|fpmulti)_([a-z0-9+-]+)", cid)
@@ -183,6 +196,21 @@ def main():
     # 2026-10-29 まで製品索引の行が手書きのままで、実数が34製品・1,141型番に
     # なっても「全18製品」と書いたままだった。build-llms.py が毎回書き直す形に
     # したが、その生成は publish.sh で警告どまりなので、ここでも数える。
+    # 製品一覧ページの <title>。2026-12-07 に「全18製品」のまま（実数34）と分かった。
+    # 検索結果にそのまま出る文字なので、ここでも数える。
+    pp = os.path.join(ROOT, "products", "index.html")
+    if os.path.exists(pp):
+        s = io.open(pp, encoding="utf-8").read()
+        m = re.search(r"<title>[^<]*?全([0-9,]+)製品", s)
+        exp = expected("series_all", rows)
+        if not m:
+            bad.append(("products/index.html", "series_all（題名に製品数が無い）", 0, exp or 0))
+        else:
+            n += 1
+            got = int(m.group(1).replace(",", ""))
+            if got != exp:
+                bad.append(("products/index.html", "series_all（題名）", got, exp))
+
     lp = os.path.join(ROOT, "llms.txt")
     if os.path.exists(lp):
         s = io.open(lp, encoding="utf-8").read()

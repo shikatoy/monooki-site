@@ -34,6 +34,7 @@ ORDER = [
     ("AUTO_DOORFIG_CSS",  "pair"),    # build-door-figure.py
     ("AUTO_PEINTE_CSS",   "pair"),    # build-peinte-patterns.py
     ("AUTO_SHOP_CSS",     "pair"),    # build-shop-links.py
+    ("AUTO_PRICE_CSS",    "pair"),    # build-product-sizes.py（実売価格の列。2026-12-07）
     ("AUTO_PLINK_CSS",    "pair"),    # build-product-mentions.py
     ("AUTO_XLINK_CSS",    "pair"),    # build-crosslinks.py
     ("AUTO_RELATED_CSS",  "pair"),    # build-article-links.py

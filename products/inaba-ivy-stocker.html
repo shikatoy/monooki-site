@@ -36,6 +36,7 @@
     if (c.indexOf(' aff-quiz ') >= 0) return 'quiz_result';  /* 診断の結果 */
     if (c.indexOf(' hero-photo ') >= 0) return 'hero_photo'; /* 製品ページの写真 */
     if (c.indexOf(' shop ') >= 0) return 'product_exit';     /* 製品ページの出口 */
+    if (c.indexOf(' pc-link ') >= 0) return 'price_cell';    /* サイズ表の実売価格（2026-12-07） */
     if (a.closest && a.closest('.rel-ad-list')) return 'article_tail';
     return 'other';
   }
@@ -61,8 +62,13 @@
     try {
       var t = e.target;
       var a = (t && t.closest) ? t.closest('a[href]') : null;
-      if (!a || !/valuecommerce\.com/.test(a.href)) return;
-      var d = adDest(a.href);
+      if (!a) return;
+      var isPrice = (' ' + (a.getAttribute('class') || '') + ' ').indexOf(' pc-link ') >= 0;
+      if (!isPrice && !/valuecommerce\.com/.test(a.href)) return;
+      var d = isPrice
+        ? { series: (a.getAttribute('data-code') || '').slice(0, 100),
+            cat: a.getAttribute('data-src') === 'yahoo' ? 'yh' : 'rk' }
+        : adDest(a.href);
       gtag('event', 'affiliate_click', {
         page_path: location.pathname,
         page_type: adPageType(location.pathname),
@@ -322,6 +328,13 @@
   .shop:hover .shop-go { background:var(--ink); }
   .shop img[height='1'] { position:absolute; left:0; top:0; width:1px !important; height:1px !important; opacity:0; }
 /* AUTO_SHOP_CSS_END */
+/* AUTO_PRICE_CSS_START */
+  /* ───── サイズ表の実売価格（tools/build-product-sizes.py が生成） ───── */
+  .sizes td.pc { white-space: nowrap; }
+  .sizes td.pc a { text-decoration: none; border-bottom: 1px solid var(--linesoft); }
+  .sizes td.pc a:hover { color: var(--rust); border-bottom-color: currentColor; }
+  .sizes td.pc small { display: block; font-size: 11px; color: var(--mute); line-height: 1.5; }
+/* AUTO_PRICE_CSS_END */
 /* TABLESCROLL_START */
   /* 画面が狭いとき、表は自分の箱の中で横に流す。ページごと横にずれるのを防ぐ。
      折り返さないのは、折り返すとシリーズ名や型番が1文字ずつ縦に並ぶため。
@@ -388,41 +401,44 @@
 
       <table class="sizes">
         <thead>
-          <tr><th>型番</th><th>間口 W</th><th>奥行 D</th><th>高さ H</th></tr>
+          <tr><th>型番</th><th>間口 W</th><th>奥行 D</th><th>高さ H</th><th>実売の最安</th></tr>
         </thead>
         <tbody>
-          <tr><td>BJX-065A</td><td>600</td><td>515</td><td>903</td></tr>
-          <tr><td>BJX-065C</td><td>600</td><td>515</td><td>1,303</td></tr>
-          <tr><td>BJX-065D</td><td>600</td><td>515</td><td>1,603</td></tr>
-          <tr><td>BJX-065E</td><td>600</td><td>515</td><td>1,903</td></tr>
-          <tr><td>BJX-067D</td><td>600</td><td>755</td><td>1,603</td></tr>
-          <tr><td>BJX-067E</td><td>600</td><td>755</td><td>1,903</td></tr>
-          <tr><td>BJX-095A</td><td>900</td><td>515</td><td>903</td></tr>
-          <tr><td>BJX-095C</td><td>900</td><td>515</td><td>1,303</td></tr>
-          <tr><td>BJX-095D</td><td>900</td><td>515</td><td>1,603</td></tr>
-          <tr><td>BJX-095E</td><td>900</td><td>515</td><td>1,903</td></tr>
-          <tr><td>BJX-097D</td><td>900</td><td>755</td><td>1,603</td></tr>
-          <tr><td>BJX-097E</td><td>900</td><td>755</td><td>1,903</td></tr>
-          <tr><td>BJX-099D</td><td>900</td><td>905</td><td>1,603</td></tr>
-          <tr><td>BJX-099E</td><td>900</td><td>905</td><td>1,903</td></tr>
-          <tr><td>BJX-115A</td><td>1,100</td><td>515</td><td>903</td></tr>
-          <tr><td>BJX-115C</td><td>1,100</td><td>515</td><td>1,303</td></tr>
-          <tr><td>BJX-115D</td><td>1,100</td><td>515</td><td>1,603</td></tr>
-          <tr><td>BJX-115E</td><td>1,100</td><td>515</td><td>1,903</td></tr>
-          <tr><td>BJX-117D</td><td>1,100</td><td>755</td><td>1,603</td></tr>
-          <tr><td>BJX-117E</td><td>1,100</td><td>755</td><td>1,903</td></tr>
-          <tr><td>BJX-119D</td><td>1,100</td><td>905</td><td>1,603</td></tr>
-          <tr><td>BJX-119E</td><td>1,100</td><td>905</td><td>1,903</td></tr>
-          <tr><td>BJX-135C</td><td>1,320</td><td>515</td><td>1,303</td></tr>
-          <tr><td>BJX-135D</td><td>1,320</td><td>515</td><td>1,603</td></tr>
-          <tr><td>BJX-135E</td><td>1,320</td><td>515</td><td>1,903</td></tr>
-          <tr><td>BJX-137D</td><td>1,320</td><td>755</td><td>1,603</td></tr>
-          <tr><td>BJX-137E</td><td>1,320</td><td>755</td><td>1,903</td></tr>
-          <tr><td>BJX-139D</td><td>1,320</td><td>905</td><td>1,603</td></tr>
-          <tr><td>BJX-139E</td><td>1,320</td><td>905</td><td>1,903</td></tr>
+          <tr><td>BJX-065A</td><td>600</td><td>515</td><td>903</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/inaba20210910-0002-z.html" rel="nofollow" target="_blank" data-code="BJX-065A" data-src="yahoo">37,422円</a><small>本体・20件</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-065a.html" rel="nofollow" target="_blank" data-code="BJX-065A" data-src="yahoo">53,592円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-065C</td><td>600</td><td>515</td><td>1,303</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/inaba20210910-0007-z.html" rel="nofollow" target="_blank" data-code="BJX-065C" data-src="yahoo">38,115円</a><small>本体・20件</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-065c.html" rel="nofollow" target="_blank" data-code="BJX-065C" data-src="yahoo">54,340円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-065D</td><td>600</td><td>515</td><td>1,603</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-00435.html" rel="nofollow" target="_blank" data-code="BJX-065D" data-src="yahoo">43,490円</a><small>本体・20件・地域限定なら42,966円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-065d.html" rel="nofollow" target="_blank" data-code="BJX-065D" data-src="yahoo">60,676円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-065E</td><td>600</td><td>515</td><td>1,903</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-00438.html" rel="nofollow" target="_blank" data-code="BJX-065E" data-src="yahoo">47,690円</a><small>本体・20件・地域限定なら47,124円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-065e.html" rel="nofollow" target="_blank" data-code="BJX-065E" data-src="yahoo">66,264円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-067D</td><td>600</td><td>755</td><td>1,603</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-00439.html" rel="nofollow" target="_blank" data-code="BJX-067D" data-src="yahoo">49,790円</a><small>本体・20件・地域限定なら49,203円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-067d.html" rel="nofollow" target="_blank" data-code="BJX-067D" data-src="yahoo">68,508円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-067E</td><td>600</td><td>755</td><td>1,903</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-00440.html" rel="nofollow" target="_blank" data-code="BJX-067E" data-src="yahoo">53,990円</a><small>本体・20件・地域限定なら53,361円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-067e.html" rel="nofollow" target="_blank" data-code="BJX-067E" data-src="yahoo">74,096円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-095A</td><td>900</td><td>515</td><td>903</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-00441.html" rel="nofollow" target="_blank" data-code="BJX-095A" data-src="yahoo">45,590円</a><small>本体・20件・地域限定なら45,045円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-095a.html" rel="nofollow" target="_blank" data-code="BJX-095A" data-src="yahoo">62,920円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-095C</td><td>900</td><td>515</td><td>1,303</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-00442.html" rel="nofollow" target="_blank" data-code="BJX-095C" data-src="yahoo">46,290円</a><small>本体・20件・地域限定なら45,738円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-095c.html" rel="nofollow" target="_blank" data-code="BJX-095C" data-src="yahoo">63,668円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-095D</td><td>900</td><td>515</td><td>1,603</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-00443.html" rel="nofollow" target="_blank" data-code="BJX-095D" data-src="yahoo">49,790円</a><small>本体・20件・地域限定なら49,203円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-095d.html" rel="nofollow" target="_blank" data-code="BJX-095D" data-src="yahoo">68,508円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-095E</td><td>900</td><td>515</td><td>1,903</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-00444.html" rel="nofollow" target="_blank" data-code="BJX-095E" data-src="yahoo">55,390円</a><small>本体・20件・地域限定なら54,747円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-095e.html" rel="nofollow" target="_blank" data-code="BJX-095E" data-src="yahoo">75,592円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-097D</td><td>900</td><td>755</td><td>1,603</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-00445.html" rel="nofollow" target="_blank" data-code="BJX-097D" data-src="yahoo">56,090円</a><small>本体・20件・地域限定なら55,440円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-097d.html" rel="nofollow" target="_blank" data-code="BJX-097D" data-src="yahoo">76,340円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-097E</td><td>900</td><td>755</td><td>1,903</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-00446.html" rel="nofollow" target="_blank" data-code="BJX-097E" data-src="yahoo">61,790円</a><small>本体・20件・地域限定なら60,984円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-097e.html" rel="nofollow" target="_blank" data-code="BJX-097E" data-src="yahoo">83,424円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-099D</td><td>900</td><td>905</td><td>1,603</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-00447.html" rel="nofollow" target="_blank" data-code="BJX-099D" data-src="yahoo">59,590円</a><small>本体・20件・地域限定なら58,905円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-099d.html" rel="nofollow" target="_blank" data-code="BJX-099D" data-src="yahoo">81,180円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-099E</td><td>900</td><td>905</td><td>1,903</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-00448.html" rel="nofollow" target="_blank" data-code="BJX-099E" data-src="yahoo">66,690円</a><small>本体・20件・地域限定なら65,835円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-099e.html" rel="nofollow" target="_blank" data-code="BJX-099E" data-src="yahoo">88,660円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-115A</td><td>1,100</td><td>515</td><td>903</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-00449.html" rel="nofollow" target="_blank" data-code="BJX-115A" data-src="yahoo">49,090円</a><small>本体・20件・地域限定なら48,510円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-115a.html" rel="nofollow" target="_blank" data-code="BJX-115A" data-src="yahoo">67,760円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-115C</td><td>1,100</td><td>515</td><td>1,303</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-00450.html" rel="nofollow" target="_blank" data-code="BJX-115C" data-src="yahoo">49,790円</a><small>本体・20件・地域限定なら49,203円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-115c.html" rel="nofollow" target="_blank" data-code="BJX-115C" data-src="yahoo">68,508円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-115D</td><td>1,100</td><td>515</td><td>1,603</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-00451.html" rel="nofollow" target="_blank" data-code="BJX-115D" data-src="yahoo">53,990円</a><small>本体・20件・地域限定なら53,361円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-115d.html" rel="nofollow" target="_blank" data-code="BJX-115D" data-src="yahoo">74,096円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-115E</td><td>1,100</td><td>515</td><td>1,903</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-00452.html" rel="nofollow" target="_blank" data-code="BJX-115E" data-src="yahoo">60,391円</a><small>本体・20件・地域限定なら59,598円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-115e.html" rel="nofollow" target="_blank" data-code="BJX-115E" data-src="yahoo">81,928円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-117D</td><td>1,100</td><td>755</td><td>1,603</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-00453.html" rel="nofollow" target="_blank" data-code="BJX-117D" data-src="yahoo">61,790円</a><small>本体・20件・地域限定なら60,984円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-117d.html" rel="nofollow" target="_blank" data-code="BJX-117D" data-src="yahoo">83,424円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-117E</td><td>1,100</td><td>755</td><td>1,903</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-00454.html" rel="nofollow" target="_blank" data-code="BJX-117E" data-src="yahoo">67,390円</a><small>本体・20件・地域限定なら66,528円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-117e.html" rel="nofollow" target="_blank" data-code="BJX-117E" data-src="yahoo">89,408円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-119D</td><td>1,100</td><td>905</td><td>1,603</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-00455.html" rel="nofollow" target="_blank" data-code="BJX-119D" data-src="yahoo">68,091円</a><small>本体・20件・地域限定なら67,221円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-119d.html" rel="nofollow" target="_blank" data-code="BJX-119D" data-src="yahoo">90,156円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-119E</td><td>1,100</td><td>905</td><td>1,903</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-00456.html" rel="nofollow" target="_blank" data-code="BJX-119E" data-src="yahoo">74,390円</a><small>本体・20件・地域限定なら73,458円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-119e.html" rel="nofollow" target="_blank" data-code="BJX-119E" data-src="yahoo">97,988円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-135C</td><td>1,320</td><td>515</td><td>1,303</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-00457.html" rel="nofollow" target="_blank" data-code="BJX-135C" data-src="yahoo">52,589円</a><small>本体・17件・地域限定なら51,975円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-135c.html" rel="nofollow" target="_blank" data-code="BJX-135C" data-src="yahoo">71,500円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-135D</td><td>1,320</td><td>515</td><td>1,603</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-00458.html" rel="nofollow" target="_blank" data-code="BJX-135D" data-src="yahoo">58,890円</a><small>本体・17件・地域限定なら58,212円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-135d.html" rel="nofollow" target="_blank" data-code="BJX-135D" data-src="yahoo">79,332円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-135E</td><td>1,320</td><td>515</td><td>1,903</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-00459.html" rel="nofollow" target="_blank" data-code="BJX-135E" data-src="yahoo">63,190円</a><small>本体・17件・地域限定なら62,370円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-135e.html" rel="nofollow" target="_blank" data-code="BJX-135E" data-src="yahoo">84,920円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-137D</td><td>1,320</td><td>755</td><td>1,603</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-00460.html" rel="nofollow" target="_blank" data-code="BJX-137D" data-src="yahoo">67,390円</a><small>本体・17件・地域限定なら66,528円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-137d.html" rel="nofollow" target="_blank" data-code="BJX-137D" data-src="yahoo">89,408円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-137E</td><td>1,320</td><td>755</td><td>1,903</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-00461.html" rel="nofollow" target="_blank" data-code="BJX-137E" data-src="yahoo">72,990円</a><small>本体・17件・地域限定なら72,072円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-137e.html" rel="nofollow" target="_blank" data-code="BJX-137E" data-src="yahoo">96,492円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-139D</td><td>1,320</td><td>905</td><td>1,603</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-00462.html" rel="nofollow" target="_blank" data-code="BJX-139D" data-src="yahoo">72,990円</a><small>本体・17件・地域限定なら72,072円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-139d.html" rel="nofollow" target="_blank" data-code="BJX-139D" data-src="yahoo">96,492円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>BJX-139E</td><td>1,320</td><td>905</td><td>1,903</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/inaba20210910-0123-z.html" rel="nofollow" target="_blank" data-code="BJX-139E" data-src="yahoo">80,700円</a><small>本体・17件・地域限定なら79,695円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/bjx-139e.html" rel="nofollow" target="_blank" data-code="BJX-139E" data-src="yahoo">105,820円</a><small>組立込・1件・地域限定</small></td></tr>
         </tbody>
       </table>
-<p class="note">全 29 型番を掲載しています。寸法は本体の外寸（mm）です。実際の設置高さは、基礎ブロック分（基本 高さ約10cm）を足した値になります。</p>
+<p class="note">全 29 型番を掲載しています。寸法は本体の外寸（mm）です。実際の設置高さは、基礎ブロック分（基本 高さ約10cm）を足した値になります。実売の最安は、Yahoo!ショッピングに出品されているもののうち、型番が一致するものの最安値です（同じ型番で多雪型・豪雪型が選べるものは一般型。2026-12-07 時点、税込）。全国に配送できる出品から出し、地域限定の出品のほうが安いときは添えています。送料は出品ごとに異なります。工事を一緒に頼むことが条件の値段は含みません。価格のリンクは各販売店の商品ページです。</p>
+<p class="note pc-credit"><!-- Begin Yahoo! JAPAN Web Services Attribution Snippet -->
+<span style="margin:15px 15px 15px 15px"><a href="https://developer.yahoo.co.jp/sitemap/">Webサービス by Yahoo! JAPAN</a></span>
+<!-- End Yahoo! JAPAN Web Services Attribution Snippet --></p>
 
         <h2>設置にあたって</h2>
 

@@ -36,6 +36,7 @@
     if (c.indexOf(' aff-quiz ') >= 0) return 'quiz_result';  /* 診断の結果 */
     if (c.indexOf(' hero-photo ') >= 0) return 'hero_photo'; /* 製品ページの写真 */
     if (c.indexOf(' shop ') >= 0) return 'product_exit';     /* 製品ページの出口 */
+    if (c.indexOf(' pc-link ') >= 0) return 'price_cell';    /* サイズ表の実売価格（2026-12-07） */
     if (a.closest && a.closest('.rel-ad-list')) return 'article_tail';
     return 'other';
   }
@@ -61,8 +62,13 @@
     try {
       var t = e.target;
       var a = (t && t.closest) ? t.closest('a[href]') : null;
-      if (!a || !/valuecommerce\.com/.test(a.href)) return;
-      var d = adDest(a.href);
+      if (!a) return;
+      var isPrice = (' ' + (a.getAttribute('class') || '') + ' ').indexOf(' pc-link ') >= 0;
+      if (!isPrice && !/valuecommerce\.com/.test(a.href)) return;
+      var d = isPrice
+        ? { series: (a.getAttribute('data-code') || '').slice(0, 100),
+            cat: a.getAttribute('data-src') === 'yahoo' ? 'yh' : 'rk' }
+        : adDest(a.href);
       gtag('event', 'affiliate_click', {
         page_path: location.pathname,
         page_type: adPageType(location.pathname),
@@ -352,6 +358,13 @@
   .shop-none { margin:32px 0 0; padding:14px 16px; border:1px dashed var(--linesoft);
     background:#f4f4f4; font-size:13px; line-height:2; color:var(--mute); }
 /* AUTO_SHOP_CSS_END */
+/* AUTO_PRICE_CSS_START */
+  /* ───── サイズ表の実売価格（tools/build-product-sizes.py が生成） ───── */
+  .sizes td.pc { white-space: nowrap; }
+  .sizes td.pc a { text-decoration: none; border-bottom: 1px solid var(--linesoft); }
+  .sizes td.pc a:hover { color: var(--rust); border-bottom-color: currentColor; }
+  .sizes td.pc small { display: block; font-size: 11px; color: var(--mute); line-height: 1.5; }
+/* AUTO_PRICE_CSS_END */
 /* TABLESCROLL_START */
   /* 画面が狭いとき、表は自分の箱の中で横に流す。ページごと横にずれるのを防ぐ。
      折り返さないのは、折り返すとシリーズ名や型番が1文字ずつ縦に並ぶため。
@@ -416,32 +429,35 @@
 
       <table class="sizes">
         <thead>
-          <tr><th>型番</th><th>間口 W</th><th>奥行 D</th><th>高さ H</th></tr>
+          <tr><th>型番</th><th>間口 W</th><th>奥行 D</th><th>高さ H</th><th>実売の最安</th></tr>
         </thead>
         <tbody>
-          <tr><td>LOD-1811H</td><td>1,863</td><td>1,162</td><td>2,361</td></tr>
-          <tr><td>LOD-1815H</td><td>1,863</td><td>1,512</td><td>2,360</td></tr>
-          <tr><td>LOD-1818H</td><td>1,863</td><td>1,863</td><td>2,359</td></tr>
-          <tr><td>LOD-1822H</td><td>1,863</td><td>2,213</td><td>2,358</td></tr>
-          <tr><td>LOD-1825H</td><td>1,863</td><td>2,564</td><td>2,356</td></tr>
-          <tr><td>LOD-1829H</td><td>1,863</td><td>2,914</td><td>2,356</td></tr>
-          <tr><td>LOD-2211H</td><td>2,213</td><td>1,162</td><td>2,361</td></tr>
-          <tr><td>LOD-2215H</td><td>2,213</td><td>1,512</td><td>2,360</td></tr>
-          <tr><td>LOD-2218H</td><td>2,213</td><td>1,863</td><td>2,359</td></tr>
-          <tr><td>LOD-2222H</td><td>2,213</td><td>2,213</td><td>2,359</td></tr>
-          <tr><td>LOD-2225H</td><td>2,213</td><td>2,564</td><td>2,356</td></tr>
-          <tr><td>LOD-2229H</td><td>2,213</td><td>2,914</td><td>2,356</td></tr>
-          <tr><td>LOD-2518H</td><td>2,564</td><td>1,863</td><td>2,359</td></tr>
-          <tr><td>LOD-2522H</td><td>2,564</td><td>2,213</td><td>2,359</td></tr>
-          <tr><td>LOD-2525H</td><td>2,564</td><td>2,564</td><td>2,356</td></tr>
-          <tr><td>LOD-2529H</td><td>2,564</td><td>2,914</td><td>2,356</td></tr>
-          <tr><td>LOD-2918H</td><td>2,914</td><td>1,863</td><td>2,359</td></tr>
-          <tr><td>LOD-2922H</td><td>2,914</td><td>2,213</td><td>2,358</td></tr>
-          <tr><td>LOD-2925H</td><td>2,914</td><td>2,564</td><td>2,356</td></tr>
-          <tr><td>LOD-2929H</td><td>2,914</td><td>2,914</td><td>2,356</td></tr>
+          <tr><td>LOD-1811H</td><td>1,863</td><td>1,162</td><td>2,361</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/loc-1811hd-k.html" rel="nofollow" target="_blank" data-code="LOD-1811H" data-src="yahoo">200,475円</a><small>本体・17件・地域限定なら198,990円〜</small></td></tr>
+          <tr><td>LOD-1815H</td><td>1,863</td><td>1,512</td><td>2,360</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/yd07sa-01065.html" rel="nofollow" target="_blank" data-code="LOD-1815H" data-src="yahoo">209,190円</a><small>本体・23件</small></td></tr>
+          <tr><td>LOD-1818H</td><td>1,863</td><td>1,863</td><td>2,359</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/yd07sa-01067.html" rel="nofollow" target="_blank" data-code="LOD-1818H" data-src="yahoo">223,390円</a><small>本体・14件</small></td></tr>
+          <tr><td>LOD-1822H</td><td>1,863</td><td>2,213</td><td>2,358</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/yd07sa-01069.html" rel="nofollow" target="_blank" data-code="LOD-1822H" data-src="yahoo">239,890円</a><small>本体・23件</small></td></tr>
+          <tr><td>LOD-1825H</td><td>1,863</td><td>2,564</td><td>2,356</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/yd07sa-01071.html" rel="nofollow" target="_blank" data-code="LOD-1825H" data-src="yahoo">258,690円</a><small>本体・18件</small></td></tr>
+          <tr><td>LOD-1829H</td><td>1,863</td><td>2,914</td><td>2,356</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/loc-1829hd-k.html" rel="nofollow" target="_blank" data-code="LOD-1829H" data-src="yahoo">291,060円</a><small>本体・18件・地域限定なら288,904円〜</small></td></tr>
+          <tr><td>LOD-2211H</td><td>2,213</td><td>1,162</td><td>2,361</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/loc-2211hd-k.html" rel="nofollow" target="_blank" data-code="LOD-2211H" data-src="yahoo">209,385円</a><small>本体・17件・地域限定なら207,834円〜</small></td></tr>
+          <tr><td>LOD-2215H</td><td>2,213</td><td>1,512</td><td>2,360</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/yd07sa-01077.html" rel="nofollow" target="_blank" data-code="LOD-2215H" data-src="yahoo">218,890円</a><small>本体・23件</small></td></tr>
+          <tr><td>LOD-2218H</td><td>2,213</td><td>1,863</td><td>2,359</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/yd07sa-01079.html" rel="nofollow" target="_blank" data-code="LOD-2218H" data-src="yahoo">239,890円</a><small>本体・23件</small></td></tr>
+          <tr><td>LOD-2222H</td><td>2,213</td><td>2,213</td><td>2,359</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/lod-2222hd-k.html" rel="nofollow" target="_blank" data-code="LOD-2222H" data-src="yahoo">273,983円</a><small>本体・16件・地域限定なら271,953円〜</small></td></tr>
+          <tr><td>LOD-2225H</td><td>2,213</td><td>2,564</td><td>2,356</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/loc-2225hd-k.html" rel="nofollow" target="_blank" data-code="LOD-2225H" data-src="yahoo">300,713円</a><small>本体・18件・地域限定なら298,485円〜</small></td></tr>
+          <tr><td>LOD-2229H</td><td>2,213</td><td>2,914</td><td>2,356</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/loc-2229hd-k.html" rel="nofollow" target="_blank" data-code="LOD-2229H" data-src="yahoo">311,108円</a><small>本体・18件・地域限定なら308,803円〜</small></td></tr>
+          <tr><td>LOD-2518H</td><td>2,564</td><td>1,863</td><td>2,359</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/yd07sa-01087.html" rel="nofollow" target="_blank" data-code="LOD-2518H" data-src="yahoo">245,191円</a><small>本体・23件</small></td></tr>
+          <tr><td>LOD-2522H</td><td>2,564</td><td>2,213</td><td>2,359</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/yd07sa-01089.html" rel="nofollow" target="_blank" data-code="LOD-2522H" data-src="yahoo">282,690円</a><small>本体・24件</small></td></tr>
+          <tr><td>LOD-2525H</td><td>2,564</td><td>2,564</td><td>2,356</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/loc-2525hd-k.html" rel="nofollow" target="_blank" data-code="LOD-2525H" data-src="yahoo">311,850円</a><small>本体・18件・地域限定なら309,540円〜</small></td></tr>
+          <tr><td>LOD-2529H</td><td>2,564</td><td>2,914</td><td>2,356</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/loc-2529hd-k.html" rel="nofollow" target="_blank" data-code="LOD-2529H" data-src="yahoo">328,928円</a><small>本体・18件・地域限定なら326,491円〜</small></td></tr>
+          <tr><td>LOD-2918H</td><td>2,914</td><td>1,863</td><td>2,359</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/loc-2918hd-k.html" rel="nofollow" target="_blank" data-code="LOD-2918H" data-src="yahoo">275,468円</a><small>本体・23件・地域限定なら273,427円〜</small></td></tr>
+          <tr><td>LOD-2922H</td><td>2,914</td><td>2,213</td><td>2,358</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/loc-2922hd-k.html" rel="nofollow" target="_blank" data-code="LOD-2922H" data-src="yahoo">302,198円</a><small>本体・24件・地域限定なら299,959円〜</small></td></tr>
+          <tr><td>LOD-2925H</td><td>2,914</td><td>2,564</td><td>2,356</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/loc-2925hd-k.html" rel="nofollow" target="_blank" data-code="LOD-2925H" data-src="yahoo">321,503円</a><small>本体・19件・地域限定なら319,121円〜</small></td></tr>
+          <tr><td>LOD-2929H</td><td>2,914</td><td>2,914</td><td>2,356</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/loc-2929hd-k.html" rel="nofollow" target="_blank" data-code="LOD-2929H" data-src="yahoo">337,095円</a><small>本体・18件・地域限定なら334,598円〜</small></td></tr>
         </tbody>
       </table>
-<p class="note">全 20 型番を掲載しています。寸法は本体の外寸（mm）です。実際の設置高さは、基礎ブロック分（基本 高さ約10cm）を足した値になります。</p>
+<p class="note">全 20 型番を掲載しています。寸法は本体の外寸（mm）です。実際の設置高さは、基礎ブロック分（基本 高さ約10cm）を足した値になります。実売の最安は、Yahoo!ショッピングに出品されているもののうち、型番が一致するものの最安値です（同じ型番で多雪型・豪雪型が選べるものは一般型。2026-12-07 時点、税込）。全国に配送できる出品から出し、地域限定の出品のほうが安いときは添えています。送料は出品ごとに異なります。工事を一緒に頼むことが条件の値段は含みません。価格のリンクは各販売店の商品ページです。</p>
+<p class="note pc-credit"><!-- Begin Yahoo! JAPAN Web Services Attribution Snippet -->
+<span style="margin:15px 15px 15px 15px"><a href="https://developer.yahoo.co.jp/sitemap/">Webサービス by Yahoo! JAPAN</a></span>
+<!-- End Yahoo! JAPAN Web Services Attribution Snippet --></p>
 
       <!-- INNER_START -->
       <h2>内寸と開口部</h2>

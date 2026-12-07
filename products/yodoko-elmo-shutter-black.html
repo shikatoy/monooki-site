@@ -36,6 +36,7 @@
     if (c.indexOf(' aff-quiz ') >= 0) return 'quiz_result';  /* 診断の結果 */
     if (c.indexOf(' hero-photo ') >= 0) return 'hero_photo'; /* 製品ページの写真 */
     if (c.indexOf(' shop ') >= 0) return 'product_exit';     /* 製品ページの出口 */
+    if (c.indexOf(' pc-link ') >= 0) return 'price_cell';    /* サイズ表の実売価格（2026-12-07） */
     if (a.closest && a.closest('.rel-ad-list')) return 'article_tail';
     return 'other';
   }
@@ -61,8 +62,13 @@
     try {
       var t = e.target;
       var a = (t && t.closest) ? t.closest('a[href]') : null;
-      if (!a || !/valuecommerce\.com/.test(a.href)) return;
-      var d = adDest(a.href);
+      if (!a) return;
+      var isPrice = (' ' + (a.getAttribute('class') || '') + ' ').indexOf(' pc-link ') >= 0;
+      if (!isPrice && !/valuecommerce\.com/.test(a.href)) return;
+      var d = isPrice
+        ? { series: (a.getAttribute('data-code') || '').slice(0, 100),
+            cat: a.getAttribute('data-src') === 'yahoo' ? 'yh' : 'rk' }
+        : adDest(a.href);
       gtag('event', 'affiliate_click', {
         page_path: location.pathname,
         page_type: adPageType(location.pathname),
@@ -322,6 +328,13 @@
   .shop:hover .shop-go { background:var(--ink); }
   .shop img[height='1'] { position:absolute; left:0; top:0; width:1px !important; height:1px !important; opacity:0; }
 /* AUTO_SHOP_CSS_END */
+/* AUTO_PRICE_CSS_START */
+  /* ───── サイズ表の実売価格（tools/build-product-sizes.py が生成） ───── */
+  .sizes td.pc { white-space: nowrap; }
+  .sizes td.pc a { text-decoration: none; border-bottom: 1px solid var(--linesoft); }
+  .sizes td.pc a:hover { color: var(--rust); border-bottom-color: currentColor; }
+  .sizes td.pc small { display: block; font-size: 11px; color: var(--mute); line-height: 1.5; }
+/* AUTO_PRICE_CSS_END */
 /* TABLESCROLL_START */
   /* 画面が狭いとき、表は自分の箱の中で横に流す。ページごと横にずれるのを防ぐ。
      折り返さないのは、折り返すとシリーズ名や型番が1文字ずつ縦に並ぶため。
@@ -387,22 +400,25 @@
 
       <table class="sizes">
         <thead>
-          <tr><th>型番</th><th>間口 W</th><th>奥行 D</th><th>高さ H</th></tr>
+          <tr><th>型番</th><th>間口 W</th><th>奥行 D</th><th>高さ H</th><th>実売の最安</th></tr>
         </thead>
         <tbody>
-          <tr><td>LOD-1811H-BK</td><td>1,863</td><td>1,162</td><td>2,361</td></tr>
-          <tr><td>LOD-1825H-BK</td><td>1,863</td><td>2,564</td><td>2,356</td></tr>
-          <tr><td>LOD-1829H-BK</td><td>1,863</td><td>2,914</td><td>2,356</td></tr>
-          <tr><td>LOD-2211H-BK</td><td>2,213</td><td>1,162</td><td>2,361</td></tr>
-          <tr><td>LOD-2225H-BK</td><td>2,213</td><td>2,564</td><td>2,356</td></tr>
-          <tr><td>LOD-2229H-BK</td><td>2,213</td><td>2,914</td><td>2,356</td></tr>
-          <tr><td>LOD-2525H-BK</td><td>2,564</td><td>2,564</td><td>2,356</td></tr>
-          <tr><td>LOD-2529H-BK</td><td>2,564</td><td>2,914</td><td>2,356</td></tr>
-          <tr><td>LOD-2925H-BK</td><td>2,914</td><td>2,564</td><td>2,356</td></tr>
-          <tr><td>LOD-2929H-BK</td><td>2,914</td><td>2,914</td><td>2,356</td></tr>
+          <tr><td>LOD-1811H-BK</td><td>1,863</td><td>1,162</td><td>2,361</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/feel-so-nice-230/g-3906.html" rel="nofollow" target="_blank" data-code="LOD-1811H-BK" data-src="yahoo">204,930円</a><small>本体・13件・地域限定なら198,990円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-tama/10004123.html" rel="nofollow" target="_blank" data-code="LOD-1811H-BK" data-src="yahoo">271,700円</a><small>組立込・2件</small></td></tr>
+          <tr><td>LOD-1825H-BK</td><td>1,863</td><td>2,564</td><td>2,356</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/feel-so-nice-230/g-3914.html" rel="nofollow" target="_blank" data-code="LOD-1825H-BK" data-src="yahoo">277,750円</a><small>本体・13件・地域限定なら269,742円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-tama/10004124.html" rel="nofollow" target="_blank" data-code="LOD-1825H-BK" data-src="yahoo">374,400円</a><small>組立込・2件</small></td></tr>
+          <tr><td>LOD-1829H-BK</td><td>1,863</td><td>2,914</td><td>2,356</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/feel-so-nice-230/g-3922.html" rel="nofollow" target="_blank" data-code="LOD-1829H-BK" data-src="yahoo">297,440円</a><small>本体・13件・地域限定なら288,904円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-tama/10004125.html" rel="nofollow" target="_blank" data-code="LOD-1829H-BK" data-src="yahoo">401,900円</a><small>組立込・2件</small></td></tr>
+          <tr><td>LOD-2211H-BK</td><td>2,213</td><td>1,162</td><td>2,361</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/feel-so-nice-230/g-3930.html" rel="nofollow" target="_blank" data-code="LOD-2211H-BK" data-src="yahoo">213,950円</a><small>本体・13件・地域限定なら207,834円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-tama/10004126.html" rel="nofollow" target="_blank" data-code="LOD-2211H-BK" data-src="yahoo">284,800円</a><small>組立込・2件</small></td></tr>
+          <tr><td>LOD-2225H-BK</td><td>2,213</td><td>2,564</td><td>2,356</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/feel-so-nice-230/g-3938.html" rel="nofollow" target="_blank" data-code="LOD-2225H-BK" data-src="yahoo">307,340円</a><small>本体・13件・地域限定なら298,485円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-tama/10004127.html" rel="nofollow" target="_blank" data-code="LOD-2225H-BK" data-src="yahoo">412,700円</a><small>組立込・2件</small></td></tr>
+          <tr><td>LOD-2229H-BK</td><td>2,213</td><td>2,914</td><td>2,356</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/feel-so-nice-230/g-3946.html" rel="nofollow" target="_blank" data-code="LOD-2229H-BK" data-src="yahoo">318,010円</a><small>本体・13件・地域限定なら308,803円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-tama/10004128.html" rel="nofollow" target="_blank" data-code="LOD-2229H-BK" data-src="yahoo">429,000円</a><small>組立込・2件</small></td></tr>
+          <tr><td>LOD-2525H-BK</td><td>2,564</td><td>2,564</td><td>2,356</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/feel-so-nice-230/g-3954.html" rel="nofollow" target="_blank" data-code="LOD-2525H-BK" data-src="yahoo">318,780円</a><small>本体・13件・地域限定なら309,540円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-tama/10004129.html" rel="nofollow" target="_blank" data-code="LOD-2525H-BK" data-src="yahoo">428,100円</a><small>組立込・2件</small></td></tr>
+          <tr><td>LOD-2529H-BK</td><td>2,564</td><td>2,914</td><td>2,356</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/feel-so-nice-230/g-3962.html" rel="nofollow" target="_blank" data-code="LOD-2529H-BK" data-src="yahoo">336,160円</a><small>本体・13件・地域限定なら326,491円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-tama/10004130.html" rel="nofollow" target="_blank" data-code="LOD-2529H-BK" data-src="yahoo">452,800円</a><small>組立込・2件</small></td></tr>
+          <tr><td>LOD-2925H-BK</td><td>2,914</td><td>2,564</td><td>2,356</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/feel-so-nice-230/g-3970.html" rel="nofollow" target="_blank" data-code="LOD-2925H-BK" data-src="yahoo">328,570円</a><small>本体・13件・地域限定なら319,121円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-tama/10004131.html" rel="nofollow" target="_blank" data-code="LOD-2925H-BK" data-src="yahoo">442,100円</a><small>組立込・2件</small></td></tr>
+          <tr><td>LOD-2929H-BK</td><td>2,914</td><td>2,914</td><td>2,356</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/feel-so-nice-230/g-3978.html" rel="nofollow" target="_blank" data-code="LOD-2929H-BK" data-src="yahoo">344,520円</a><small>本体・13件・地域限定なら334,598円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-tama/10004132.html" rel="nofollow" target="_blank" data-code="LOD-2929H-BK" data-src="yahoo">464,900円</a><small>組立込・2件</small></td></tr>
         </tbody>
       </table>
-<p class="note">全 10 型番を掲載しています。寸法は本体の外寸（mm）です。実際の設置高さは、基礎ブロック分（基本 高さ約10cm）を足した値になります。</p>
+<p class="note">全 10 型番を掲載しています。寸法は本体の外寸（mm）です。実際の設置高さは、基礎ブロック分（基本 高さ約10cm）を足した値になります。実売の最安は、Yahoo!ショッピングに出品されているもののうち、型番が一致するものの最安値です（同じ型番で多雪型・豪雪型が選べるものは一般型。2026-12-07 時点、税込）。全国に配送できる出品から出し、地域限定の出品のほうが安いときは添えています。送料は出品ごとに異なります。工事を一緒に頼むことが条件の値段は含みません。価格のリンクは各販売店の商品ページです。</p>
+<p class="note pc-credit"><!-- Begin Yahoo! JAPAN Web Services Attribution Snippet -->
+<span style="margin:15px 15px 15px 15px"><a href="https://developer.yahoo.co.jp/sitemap/">Webサービス by Yahoo! JAPAN</a></span>
+<!-- End Yahoo! JAPAN Web Services Attribution Snippet --></p>
 
         <!-- STEPPAIRS_START -->
 

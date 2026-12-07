@@ -36,6 +36,7 @@
     if (c.indexOf(' aff-quiz ') >= 0) return 'quiz_result';  /* 診断の結果 */
     if (c.indexOf(' hero-photo ') >= 0) return 'hero_photo'; /* 製品ページの写真 */
     if (c.indexOf(' shop ') >= 0) return 'product_exit';     /* 製品ページの出口 */
+    if (c.indexOf(' pc-link ') >= 0) return 'price_cell';    /* サイズ表の実売価格（2026-12-07） */
     if (a.closest && a.closest('.rel-ad-list')) return 'article_tail';
     return 'other';
   }
@@ -61,8 +62,13 @@
     try {
       var t = e.target;
       var a = (t && t.closest) ? t.closest('a[href]') : null;
-      if (!a || !/valuecommerce\.com/.test(a.href)) return;
-      var d = adDest(a.href);
+      if (!a) return;
+      var isPrice = (' ' + (a.getAttribute('class') || '') + ' ').indexOf(' pc-link ') >= 0;
+      if (!isPrice && !/valuecommerce\.com/.test(a.href)) return;
+      var d = isPrice
+        ? { series: (a.getAttribute('data-code') || '').slice(0, 100),
+            cat: a.getAttribute('data-src') === 'yahoo' ? 'yh' : 'rk' }
+        : adDest(a.href);
       gtag('event', 'affiliate_click', {
         page_path: location.pathname,
         page_type: adPageType(location.pathname),
@@ -255,6 +261,15 @@
     </li>
     ═══════════════════════════════════════════ -->
     <ul class="card-list">
+
+      <li class="card">
+        <a class="card-inner" href="monooki-kakunin-shinsei-koteishisanzei.html">
+          <span class="card-date">2026-12-07<span class="card-tag">設置の実務</span></span>
+          <h2 class="card-title"><span class="pb">物置に</span><span class="pb">確認申請や固定資産税は</span><span class="pb">要る？</span><span class="pb"> 寸法と</span><span class="pb">基礎で</span><span class="pb">分かれる</span></h2>
+          <p class="card-desc">物置に建築確認と固定資産税がかかるかは、物差しが別です。確認申請は国が「人が入らない物置は建築物ではない」とし、寸法の線は自治体ごとに違います。固定資産税は面積ではなく基礎の作り方で決まります。3社の型番を自治体の線に当てはめて数えました。</p>
+          <span class="card-more">続きを読む <span class="arrow">→</span></span>
+        </a>
+      </li>
 
       <li class="card">
         <a class="card-inner" href="monooki-tire-bicycle-capacity.html">

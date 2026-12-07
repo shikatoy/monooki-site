@@ -96,6 +96,28 @@
 **「公式に記載がない」と書くときは、どの層まで見たかを数えること。**
 1層か2層しか見ていなければ、それは「見つけられなかった」であって「無い」ではありません。
 
+## 法令・税（2026-12-07）
+
+| 出どころ | URL | 中身 |
+|---|---|---|
+| 国土交通省 国住指第4544号（2015-02-27） | https://www.mlit.go.jp/common/001093081.pdf | 外から出し入れでき、人が入らない小規模な倉庫は建築物に該当しない。寸法の線は無い |
+| 長野県 K-001 小規模な倉庫の取扱い | https://www.pref.nagano.lg.jp/kenchiku/infra/kensetsu/kakunin/documents/k001_syoukibosouko.pdf | 奥行（有効寸法）1m以内かつ高さ2.3m以下で床面積5㎡以内、または高さ1.4m以下 |
+| 香川県 簡易な物置も建築物です | https://www.pref.kagawa.lg.jp/documents/15937/kaninamonooki.pdf | 奥行1.0m・幅2.0m・高さ2.3m以下は建築物とみなさない場合も。新築は全て、増築等は10㎡超、防火・準防火は全て確認申請 |
+| 水戸市 物置の固定資産税 | https://www.city.mito.lg.jp/page/2513.html | 3要件。ブロックで施工した基礎は課税、簡単な転倒防止だけなら対象外。面積に関係なし |
+
+- 自治体の線は一つではない。ほかに川口市・藤沢市・品川区・神奈川県・山梨県・所沢市・練馬区が資料を出している（未読）
+
+## 価格API（2026-12-07）
+
+| API | URL | 決め事 |
+|---|---|---|
+| 楽天市場 商品検索（2026-07-01 版） | https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20260701 | applicationId と accessKey が必須。Referer ヘッダーも要る。アプリは1年で期限切れ（延長ボタンあり） |
+| Yahoo!ショッピング 商品検索 v3 | https://shopping.yahooapis.jp/ShoppingWebService/V3/itemSearch | appid（Client ID）。affiliate_type=vc で提携リンク。クレジット表示が必須（規定のHTMLを改変しない） |
+
+- Yahoo!のクレジット：https://developer.yahoo.co.jp/attribution/ の規定HTMLをそのまま使う
+- 楽天のクレジット表示の規定は、2026-12-07 時点で楽天ウェブサービスのページが503で確認できていない。登録画面で確かめて直す
+- どちらも Claude の作業環境からは通信できない。取得は yuta さんの Mac のターミナルで行う
+
 ## PDFの読み方（この環境での手順）
 
 クラウド側の `bash` と `device_bash` は、3社のドメインすべてで**プロキシが403**を返します。

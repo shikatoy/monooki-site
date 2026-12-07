@@ -36,6 +36,7 @@
     if (c.indexOf(' aff-quiz ') >= 0) return 'quiz_result';  /* 診断の結果 */
     if (c.indexOf(' hero-photo ') >= 0) return 'hero_photo'; /* 製品ページの写真 */
     if (c.indexOf(' shop ') >= 0) return 'product_exit';     /* 製品ページの出口 */
+    if (c.indexOf(' pc-link ') >= 0) return 'price_cell';    /* サイズ表の実売価格（2026-12-07） */
     if (a.closest && a.closest('.rel-ad-list')) return 'article_tail';
     return 'other';
   }
@@ -61,8 +62,13 @@
     try {
       var t = e.target;
       var a = (t && t.closest) ? t.closest('a[href]') : null;
-      if (!a || !/valuecommerce\.com/.test(a.href)) return;
-      var d = adDest(a.href);
+      if (!a) return;
+      var isPrice = (' ' + (a.getAttribute('class') || '') + ' ').indexOf(' pc-link ') >= 0;
+      if (!isPrice && !/valuecommerce\.com/.test(a.href)) return;
+      var d = isPrice
+        ? { series: (a.getAttribute('data-code') || '').slice(0, 100),
+            cat: a.getAttribute('data-src') === 'yahoo' ? 'yh' : 'rk' }
+        : adDest(a.href);
       gtag('event', 'affiliate_click', {
         page_path: location.pathname,
         page_type: adPageType(location.pathname),
@@ -336,6 +342,13 @@
     { content: ''; position: absolute; left: 0; right: 0;
     top: 50%; transform: translateY(-50%); height: 24px; }
   .crumbs { line-height: 2; }
+/* AUTO_PRICE_CSS_START */
+  /* ───── サイズ表の実売価格（tools/build-product-sizes.py が生成） ───── */
+  .sizes td.pc { white-space: nowrap; }
+  .sizes td.pc a { text-decoration: none; border-bottom: 1px solid var(--linesoft); }
+  .sizes td.pc a:hover { color: var(--rust); border-bottom-color: currentColor; }
+  .sizes td.pc small { display: block; font-size: 11px; color: var(--mute); line-height: 1.5; }
+/* AUTO_PRICE_CSS_END */
 /* TABLESCROLL_START */
   /* 画面が狭いとき、表は自分の箱の中で横に流す。ページごと横にずれるのを防ぐ。
      折り返さないのは、折り返すとシリーズ名や型番が1文字ずつ縦に並ぶため。
@@ -403,56 +416,59 @@
 
       <table class="sizes">
         <thead>
-          <tr><th>型番</th><th>間口 W</th><th>奥行 D</th><th>高さ H</th><th>床耐荷重</th></tr>
+          <tr><th>型番</th><th>間口 W</th><th>奥行 D</th><th>高さ H</th><th>床耐荷重</th><th>実売の最安</th></tr>
         </thead>
         <tbody>
-          <tr><td>JN-2215</td><td>2,200</td><td>1,590</td><td>2,570</td><td>2,100kg</td></tr>
-          <tr><td>JNA-2215</td><td>2,200</td><td>1,590</td><td>2,570</td><td>2,100kg</td></tr>
-          <tr><td>JN-2219</td><td>2,200</td><td>1,922</td><td>2,570</td><td>2,540kg</td></tr>
-          <tr><td>JNA-2219</td><td>2,200</td><td>1,922</td><td>2,570</td><td>2,540kg</td></tr>
-          <tr><td>JN-2222</td><td>2,200</td><td>2,290</td><td>2,570</td><td>3,020kg</td></tr>
-          <tr><td>JNA-2222</td><td>2,200</td><td>2,290</td><td>2,570</td><td>3,020kg</td></tr>
-          <tr><td>JN-2515</td><td>2,532</td><td>1,590</td><td>2,570</td><td>2,420kg</td></tr>
-          <tr><td>JNA-2515</td><td>2,532</td><td>1,590</td><td>2,570</td><td>2,420kg</td></tr>
-          <tr><td>JN-2519</td><td>2,532</td><td>1,922</td><td>2,570</td><td>2,920kg</td></tr>
-          <tr><td>JNA-2519</td><td>2,532</td><td>1,922</td><td>2,570</td><td>2,920kg</td></tr>
-          <tr><td>JN-2522</td><td>2,532</td><td>2,290</td><td>2,570</td><td>3,480kg</td></tr>
-          <tr><td>JNA-2522</td><td>2,532</td><td>2,290</td><td>2,570</td><td>3,480kg</td></tr>
-          <tr><td>JN-2919</td><td>2,900</td><td>1,922</td><td>2,570</td><td>3,340kg</td></tr>
-          <tr><td>JNA-2919</td><td>2,900</td><td>1,922</td><td>2,570</td><td>3,340kg</td></tr>
-          <tr><td>JN-2922</td><td>2,900</td><td>2,290</td><td>2,570</td><td>3,980kg</td></tr>
-          <tr><td>JNA-2922</td><td>2,900</td><td>2,290</td><td>2,570</td><td>3,980kg</td></tr>
-          <tr><td>JN-2926</td><td>2,900</td><td>2,622</td><td>2,570</td><td>4,560kg</td></tr>
-          <tr><td>JNA-2926</td><td>2,900</td><td>2,622</td><td>2,570</td><td>4,560kg</td></tr>
-          <tr><td>JN-2929</td><td>2,900</td><td>2,990</td><td>2,570</td><td>5,200kg</td></tr>
-          <tr><td>JNA-2929</td><td>2,900</td><td>2,990</td><td>2,570</td><td>5,200kg</td></tr>
-          <tr><td>JN-3219</td><td>3,232</td><td>1,922</td><td>2,570</td><td>3,730kg</td></tr>
-          <tr><td>JN-3222</td><td>3,232</td><td>2,290</td><td>2,570</td><td>4,440kg</td></tr>
-          <tr><td>JN-3226</td><td>3,232</td><td>2,622</td><td>2,570</td><td>5,080kg</td></tr>
-          <tr><td>JN-3229</td><td>3,232</td><td>2,990</td><td>2,570</td><td>5,800kg</td></tr>
-          <tr><td>JN-4419</td><td>4,415</td><td>1,922</td><td>2,570</td><td>5,090kg</td></tr>
-          <tr><td>JNA-4419</td><td>4,415</td><td>1,922</td><td>2,570</td><td>5,090kg</td></tr>
-          <tr><td>JN-4422</td><td>4,415</td><td>2,290</td><td>2,570</td><td>6,070kg</td></tr>
-          <tr><td>JNA-4422</td><td>4,415</td><td>2,290</td><td>2,570</td><td>6,070kg</td></tr>
-          <tr><td>JN-4426</td><td>4,415</td><td>2,622</td><td>2,570</td><td>6,950kg</td></tr>
-          <tr><td>JNA-4426</td><td>4,415</td><td>2,622</td><td>2,570</td><td>6,950kg</td></tr>
-          <tr><td>JN-5019</td><td>5,079</td><td>1,922</td><td>2,570</td><td>5,860kg</td></tr>
-          <tr><td>JNA-5019</td><td>5,079</td><td>1,922</td><td>2,570</td><td>5,860kg</td></tr>
-          <tr><td>JN-5022</td><td>5,079</td><td>2,290</td><td>2,570</td><td>6,980kg</td></tr>
-          <tr><td>JNA-5022</td><td>5,079</td><td>2,290</td><td>2,570</td><td>6,980kg</td></tr>
-          <tr><td>JN-5026</td><td>5,079</td><td>2,622</td><td>2,570</td><td>7,990kg</td></tr>
-          <tr><td>JNA-5026</td><td>5,079</td><td>2,622</td><td>2,570</td><td>7,990kg</td></tr>
-          <tr><td>JN-5029</td><td>5,079</td><td>2,990</td><td>2,570</td><td>9,110kg</td></tr>
-          <tr><td>JNA-5029</td><td>5,079</td><td>2,990</td><td>2,570</td><td>9,110kg</td></tr>
-          <tr><td>JN-5822</td><td>5,815</td><td>2,290</td><td>2,570</td><td>7,990kg</td></tr>
-          <tr><td>JNA-5822</td><td>5,815</td><td>2,290</td><td>2,570</td><td>7,990kg</td></tr>
-          <tr><td>JN-5826</td><td>5,815</td><td>2,622</td><td>2,570</td><td>9,150kg</td></tr>
-          <tr><td>JNA-5826</td><td>5,815</td><td>2,622</td><td>2,570</td><td>9,150kg</td></tr>
-          <tr><td>JN-5829</td><td>5,815</td><td>2,990</td><td>2,570</td><td>10,400kg</td></tr>
-          <tr><td>JNA-5829</td><td>5,815</td><td>2,990</td><td>2,570</td><td>10,400kg</td></tr>
+          <tr><td>JN-2215</td><td>2,200</td><td>1,590</td><td>2,570</td><td>2,100kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/kiro2/64924101.html" rel="nofollow" target="_blank" data-code="JN-2215" data-src="yahoo">169,800円</a><small>本体・9件</small></td></tr>
+          <tr><td>JNA-2215</td><td>2,200</td><td>1,590</td><td>2,570</td><td>2,100kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/exis/jna-2215.html" rel="nofollow" target="_blank" data-code="JNA-2215" data-src="yahoo">181,700円</a><small>本体・11件</small></td></tr>
+          <tr><td>JN-2219</td><td>2,200</td><td>1,922</td><td>2,570</td><td>2,540kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/kiro2/64924301.html" rel="nofollow" target="_blank" data-code="JN-2219" data-src="yahoo">202,200円</a><small>本体・13件</small></td></tr>
+          <tr><td>JNA-2219</td><td>2,200</td><td>1,922</td><td>2,570</td><td>2,540kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/exis/jna-2219.html" rel="nofollow" target="_blank" data-code="JNA-2219" data-src="yahoo">214,300円</a><small>本体・11件</small></td></tr>
+          <tr><td>JN-2222</td><td>2,200</td><td>2,290</td><td>2,570</td><td>3,020kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/kiro2/64924401.html" rel="nofollow" target="_blank" data-code="JN-2222" data-src="yahoo">214,100円</a><small>本体・13件</small></td></tr>
+          <tr><td>JNA-2222</td><td>2,200</td><td>2,290</td><td>2,570</td><td>3,020kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/exis/jna-2222.html" rel="nofollow" target="_blank" data-code="JNA-2222" data-src="yahoo">227,700円</a><small>本体・11件</small></td></tr>
+          <tr><td>JN-2515</td><td>2,532</td><td>1,590</td><td>2,570</td><td>2,420kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/kiro/64924501.html" rel="nofollow" target="_blank" data-code="JN-2515" data-src="yahoo">190,900円</a><small>本体・14件</small></td></tr>
+          <tr><td>JNA-2515</td><td>2,532</td><td>1,590</td><td>2,570</td><td>2,420kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/exis/jna-2515.html" rel="nofollow" target="_blank" data-code="JNA-2515" data-src="yahoo">203,000円</a><small>本体・11件</small></td></tr>
+          <tr><td>JN-2519</td><td>2,532</td><td>1,922</td><td>2,570</td><td>2,920kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/kiro/18198001.html" rel="nofollow" target="_blank" data-code="JN-2519" data-src="yahoo">225,400円</a><small>本体・14件</small></td></tr>
+          <tr><td>JNA-2519</td><td>2,532</td><td>1,922</td><td>2,570</td><td>2,920kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/exis/jna-2519.html" rel="nofollow" target="_blank" data-code="JNA-2519" data-src="yahoo">238,300円</a><small>本体・11件</small></td></tr>
+          <tr><td>JN-2522</td><td>2,532</td><td>2,290</td><td>2,570</td><td>3,480kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/kiro2/18198401.html" rel="nofollow" target="_blank" data-code="JN-2522" data-src="yahoo">244,800円</a><small>本体・14件</small></td></tr>
+          <tr><td>JNA-2522</td><td>2,532</td><td>2,290</td><td>2,570</td><td>3,480kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/exis/jna-2522.html" rel="nofollow" target="_blank" data-code="JNA-2522" data-src="yahoo">258,900円</a><small>本体・11件</small></td></tr>
+          <tr><td>JN-2919</td><td>2,900</td><td>1,922</td><td>2,570</td><td>3,340kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/kiro/18198901.html" rel="nofollow" target="_blank" data-code="JN-2919" data-src="yahoo">250,200円</a><small>本体・13件</small></td></tr>
+          <tr><td>JNA-2919</td><td>2,900</td><td>1,922</td><td>2,570</td><td>3,340kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/exis/jna-2919.html" rel="nofollow" target="_blank" data-code="JNA-2919" data-src="yahoo">263,600円</a><small>本体・11件</small></td></tr>
+          <tr><td>JN-2922</td><td>2,900</td><td>2,290</td><td>2,570</td><td>3,980kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/kiro2/18199301.html" rel="nofollow" target="_blank" data-code="JN-2922" data-src="yahoo">278,200円</a><small>本体・13件</small></td></tr>
+          <tr><td>JNA-2922</td><td>2,900</td><td>2,290</td><td>2,570</td><td>3,980kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/exis/jna-2922.html" rel="nofollow" target="_blank" data-code="JNA-2922" data-src="yahoo">291,600円</a><small>本体・11件</small></td></tr>
+          <tr><td>JN-2926</td><td>2,900</td><td>2,622</td><td>2,570</td><td>4,560kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/kiro/64925101.html" rel="nofollow" target="_blank" data-code="JN-2926" data-src="yahoo">297,600円</a><small>本体・13件</small></td></tr>
+          <tr><td>JNA-2926</td><td>2,900</td><td>2,622</td><td>2,570</td><td>4,560kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/exis/jna-2926.html" rel="nofollow" target="_blank" data-code="JNA-2926" data-src="yahoo">313,500円</a><small>本体・11件</small></td></tr>
+          <tr><td>JN-2929</td><td>2,900</td><td>2,990</td><td>2,570</td><td>5,200kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/kiro2/50262001.html" rel="nofollow" target="_blank" data-code="JN-2929" data-src="yahoo">338,200円</a><small>本体・13件</small></td></tr>
+          <tr><td>JNA-2929</td><td>2,900</td><td>2,990</td><td>2,570</td><td>5,200kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/exis/jna-2929.html" rel="nofollow" target="_blank" data-code="JNA-2929" data-src="yahoo">354,100円</a><small>本体・11件</small></td></tr>
+          <tr><td>JN-3219</td><td>3,232</td><td>1,922</td><td>2,570</td><td>3,730kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/kiro2/18200601.html" rel="nofollow" target="_blank" data-code="JN-3219" data-src="yahoo">290,800円</a><small>本体・13件</small></td></tr>
+          <tr><td>JN-3222</td><td>3,232</td><td>2,290</td><td>2,570</td><td>4,440kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/kiro/64925301.html" rel="nofollow" target="_blank" data-code="JN-3222" data-src="yahoo">306,900円</a><small>本体・13件</small></td></tr>
+          <tr><td>JN-3226</td><td>3,232</td><td>2,622</td><td>2,570</td><td>5,080kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/kiro/18201601.html" rel="nofollow" target="_blank" data-code="JN-3226" data-src="yahoo">346,700円</a><small>本体・13件</small></td></tr>
+          <tr><td>JN-3229</td><td>3,232</td><td>2,990</td><td>2,570</td><td>5,800kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/kiro2/64925501.html" rel="nofollow" target="_blank" data-code="JN-3229" data-src="yahoo">402,700円</a><small>本体・13件</small></td></tr>
+          <tr><td>JN-4419</td><td>4,415</td><td>1,922</td><td>2,570</td><td>5,090kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/kiro2/64925601.html" rel="nofollow" target="_blank" data-code="JN-4419" data-src="yahoo">371,600円</a><small>本体・16件</small></td></tr>
+          <tr><td>JNA-4419</td><td>4,415</td><td>1,922</td><td>2,570</td><td>5,090kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/tb07sa-00237.html" rel="nofollow" target="_blank" data-code="JNA-4419" data-src="yahoo">413,790円</a><small>本体・10件</small></td></tr>
+          <tr><td>JN-4422</td><td>4,415</td><td>2,290</td><td>2,570</td><td>6,070kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/kiro/18202701.html" rel="nofollow" target="_blank" data-code="JN-4422" data-src="yahoo">388,700円</a><small>本体・16件</small></td></tr>
+          <tr><td>JNA-4422</td><td>4,415</td><td>2,290</td><td>2,570</td><td>6,070kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/tb07sa-00237-a.html" rel="nofollow" target="_blank" data-code="JNA-4422" data-src="yahoo">430,490円</a><small>本体・10件</small></td></tr>
+          <tr><td>JN-4426</td><td>4,415</td><td>2,622</td><td>2,570</td><td>6,950kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/kiro2/50263401.html" rel="nofollow" target="_blank" data-code="JN-4426" data-src="yahoo">439,800円</a><small>本体・16件</small></td></tr>
+          <tr><td>JNA-4426</td><td>4,415</td><td>2,622</td><td>2,570</td><td>6,950kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/tb07sa-00237-b.html" rel="nofollow" target="_blank" data-code="JNA-4426" data-src="yahoo">480,790円</a><small>本体・10件</small></td></tr>
+          <tr><td>JN-5019</td><td>5,079</td><td>1,922</td><td>2,570</td><td>5,860kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/kiro/64925901.html" rel="nofollow" target="_blank" data-code="JN-5019" data-src="yahoo">418,700円</a><small>本体・16件</small></td></tr>
+          <tr><td>JNA-5019</td><td>5,079</td><td>1,922</td><td>2,570</td><td>5,860kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/tb07sa-00238.html" rel="nofollow" target="_blank" data-code="JNA-5019" data-src="yahoo">463,390円</a><small>本体・10件</small></td></tr>
+          <tr><td>JN-5022</td><td>5,079</td><td>2,290</td><td>2,570</td><td>6,980kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/kiro2/18204201.html" rel="nofollow" target="_blank" data-code="JN-5022" data-src="yahoo">448,000円</a><small>本体・16件</small></td></tr>
+          <tr><td>JNA-5022</td><td>5,079</td><td>2,290</td><td>2,570</td><td>6,980kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/tb07sa-00238-a.html" rel="nofollow" target="_blank" data-code="JNA-5022" data-src="yahoo">492,190円</a><small>本体・10件</small></td></tr>
+          <tr><td>JN-5026</td><td>5,079</td><td>2,622</td><td>2,570</td><td>7,990kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/y-jyupro/jn-5026.html" rel="nofollow" target="_blank" data-code="JN-5026" data-src="yahoo">501,200円</a><small>本体・16件</small></td></tr>
+          <tr><td>JNA-5026</td><td>5,079</td><td>2,622</td><td>2,570</td><td>7,990kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/tb07sa-00238-b.html" rel="nofollow" target="_blank" data-code="JNA-5026" data-src="yahoo">544,490円</a><small>本体・10件</small></td></tr>
+          <tr><td>JN-5029</td><td>5,079</td><td>2,990</td><td>2,570</td><td>9,110kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/torikae-com/jn-5029.html" rel="nofollow" target="_blank" data-code="JN-5029" data-src="yahoo">529,900円</a><small>本体・16件</small></td></tr>
+          <tr><td>JNA-5029</td><td>5,079</td><td>2,990</td><td>2,570</td><td>9,110kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/takubo2016-527-q.html" rel="nofollow" target="_blank" data-code="JNA-5029" data-src="yahoo">572,700円</a><small>本体・10件</small></td></tr>
+          <tr><td>JN-5822</td><td>5,815</td><td>2,290</td><td>2,570</td><td>7,990kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/kiro/18205601.html" rel="nofollow" target="_blank" data-code="JN-5822" data-src="yahoo">503,900円</a><small>本体・16件</small></td></tr>
+          <tr><td>JNA-5822</td><td>5,815</td><td>2,290</td><td>2,570</td><td>7,990kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/tb07sa-00239.html" rel="nofollow" target="_blank" data-code="JNA-5822" data-src="yahoo">553,890円</a><small>本体・10件</small></td></tr>
+          <tr><td>JN-5826</td><td>5,815</td><td>2,622</td><td>2,570</td><td>9,150kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/kiro2/18206301.html" rel="nofollow" target="_blank" data-code="JN-5826" data-src="yahoo">564,600円</a><small>本体・16件</small></td></tr>
+          <tr><td>JNA-5826</td><td>5,815</td><td>2,622</td><td>2,570</td><td>9,150kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/takubo2016-535-q.html" rel="nofollow" target="_blank" data-code="JNA-5826" data-src="yahoo">613,600円</a><small>本体・10件</small></td></tr>
+          <tr><td>JN-5829</td><td>5,815</td><td>2,990</td><td>2,570</td><td>10,400kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/torikae-com/jn-5829.html" rel="nofollow" target="_blank" data-code="JN-5829" data-src="yahoo">613,100円</a><small>本体・16件</small></td></tr>
+          <tr><td>JNA-5829</td><td>5,815</td><td>2,990</td><td>2,570</td><td>10,400kg</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/tb07sa-00239-b.html" rel="nofollow" target="_blank" data-code="JNA-5829" data-src="yahoo">661,190円</a><small>本体・10件</small></td></tr>
         </tbody>
       </table>
-<p class="note">全 44 型番を掲載しています。寸法は本体の外寸（mm）です。実際の設置高さは、基礎ブロック分（基本 高さ約10cm）を足した値になります。床耐荷重はタクボ公式の型番ページに載っている値です。物置1棟あたりの合計で、面積あたりの値ではありません。</p>
+<p class="note">全 44 型番を掲載しています。寸法は本体の外寸（mm）です。実際の設置高さは、基礎ブロック分（基本 高さ約10cm）を足した値になります。床耐荷重はタクボ公式の型番ページに載っている値です。物置1棟あたりの合計で、面積あたりの値ではありません。実売の最安は、Yahoo!ショッピングに出品されているもののうち、型番が一致するものの最安値です（同じ型番で多雪型・豪雪型が選べるものは一般型。2026-12-07 時点、税込）。全国に配送できる出品から出し、地域限定の出品のほうが安いときは添えています。送料は出品ごとに異なります。工事を一緒に頼むことが条件の値段は含みません。価格のリンクは各販売店の商品ページです。</p>
+<p class="note pc-credit"><!-- Begin Yahoo! JAPAN Web Services Attribution Snippet -->
+<span style="margin:15px 15px 15px 15px"><a href="https://developer.yahoo.co.jp/sitemap/">Webサービス by Yahoo! JAPAN</a></span>
+<!-- End Yahoo! JAPAN Web Services Attribution Snippet --></p>
 
       <!-- INNER_START -->
       <h2>内寸と開口部</h2>

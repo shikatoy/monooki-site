@@ -96,6 +96,11 @@ def main():
     s2, k = re.subn(r"全\d+製品です", "全%d製品です" % len(prods), s2, count=1)
     if k != 1:
         print("[注意] リード文の製品数を見つけられませんでした。products/index.html を確認してください。")
+    # 見出し・説明文・og・構造化データの製品数も合わせる（2026-12-07 追加）。
+    # ここを直していなかったため、検索結果の題名が「全18製品」のまま
+    # 34製品になっても残っていた。「全n型番」（カードの札）には触れない。
+    s2 = re.sub(r"全\d+製品(?!です)", "全%d製品" % len(prods), s2)
+    s2 = re.sub(r"物置\d+製品の一覧", "物置%d製品の一覧" % len(prods), s2)
     if s2 != s:
         io.open(PAGE, "w", encoding="utf-8").write(s2)
     print("[製品一覧] %d 製品 / %d 区分 を書き出しました" % (len(prods), len(cats)))

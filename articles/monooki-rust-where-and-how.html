@@ -36,6 +36,7 @@
     if (c.indexOf(' aff-quiz ') >= 0) return 'quiz_result';  /* 診断の結果 */
     if (c.indexOf(' hero-photo ') >= 0) return 'hero_photo'; /* 製品ページの写真 */
     if (c.indexOf(' shop ') >= 0) return 'product_exit';     /* 製品ページの出口 */
+    if (c.indexOf(' pc-link ') >= 0) return 'price_cell';    /* サイズ表の実売価格（2026-12-07） */
     if (a.closest && a.closest('.rel-ad-list')) return 'article_tail';
     return 'other';
   }
@@ -61,8 +62,13 @@
     try {
       var t = e.target;
       var a = (t && t.closest) ? t.closest('a[href]') : null;
-      if (!a || !/valuecommerce\.com/.test(a.href)) return;
-      var d = adDest(a.href);
+      if (!a) return;
+      var isPrice = (' ' + (a.getAttribute('class') || '') + ' ').indexOf(' pc-link ') >= 0;
+      if (!isPrice && !/valuecommerce\.com/.test(a.href)) return;
+      var d = isPrice
+        ? { series: (a.getAttribute('data-code') || '').slice(0, 100),
+            cat: a.getAttribute('data-src') === 'yahoo' ? 'yh' : 'rk' }
+        : adDest(a.href);
       gtag('event', 'affiliate_click', {
         page_path: location.pathname,
         page_type: adPageType(location.pathname),
@@ -501,6 +507,7 @@
         <li><a href="homecenter-monooki-vs-major3.html"><span class="rel-txt"><span class="rel-kicker">機種の見方</span><span class="rel-name">ホームセンターの物置は、寸法で比べられるか</span></span><span class="rel-go">&rarr;</span></a></li>
         <li><a href="monooki-okenai-basho.html"><span class="rel-txt"><span class="rel-kicker">選び方</span><span class="rel-name">物置を設置できない場所。屋上とベランダは3社とも断っている</span></span><span class="rel-go">&rarr;</span></a></li>
         <li><a href="monooki-floor-load.html"><span class="rel-txt"><span class="rel-kicker">選び方</span><span class="rel-name">物置の床は何kgまで？ 3社とも公式に数値を出していました</span></span><span class="rel-go">&rarr;</span></a></li>
+        <li><a href="monooki-kakunin-shinsei-koteishisanzei.html"><span class="rel-txt"><span class="rel-kicker">設置の実務</span><span class="rel-name">物置に確認申請や固定資産税は要る？ 寸法と基礎で分かれる</span></span><span class="rel-go">&rarr;</span></a></li>
       </ul>
     </aside>
     <!-- AUTO_ARTREL_END -->

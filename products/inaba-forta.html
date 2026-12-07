@@ -36,6 +36,7 @@
     if (c.indexOf(' aff-quiz ') >= 0) return 'quiz_result';  /* 診断の結果 */
     if (c.indexOf(' hero-photo ') >= 0) return 'hero_photo'; /* 製品ページの写真 */
     if (c.indexOf(' shop ') >= 0) return 'product_exit';     /* 製品ページの出口 */
+    if (c.indexOf(' pc-link ') >= 0) return 'price_cell';    /* サイズ表の実売価格（2026-12-07） */
     if (a.closest && a.closest('.rel-ad-list')) return 'article_tail';
     return 'other';
   }
@@ -61,8 +62,13 @@
     try {
       var t = e.target;
       var a = (t && t.closest) ? t.closest('a[href]') : null;
-      if (!a || !/valuecommerce\.com/.test(a.href)) return;
-      var d = adDest(a.href);
+      if (!a) return;
+      var isPrice = (' ' + (a.getAttribute('class') || '') + ' ').indexOf(' pc-link ') >= 0;
+      if (!isPrice && !/valuecommerce\.com/.test(a.href)) return;
+      var d = isPrice
+        ? { series: (a.getAttribute('data-code') || '').slice(0, 100),
+            cat: a.getAttribute('data-src') === 'yahoo' ? 'yh' : 'rk' }
+        : adDest(a.href);
       gtag('event', 'affiliate_click', {
         page_path: location.pathname,
         page_type: adPageType(location.pathname),
@@ -336,6 +342,13 @@
     { content: ''; position: absolute; left: 0; right: 0;
     top: 50%; transform: translateY(-50%); height: 24px; }
   .crumbs { line-height: 2; }
+/* AUTO_PRICE_CSS_START */
+  /* ───── サイズ表の実売価格（tools/build-product-sizes.py が生成） ───── */
+  .sizes td.pc { white-space: nowrap; }
+  .sizes td.pc a { text-decoration: none; border-bottom: 1px solid var(--linesoft); }
+  .sizes td.pc a:hover { color: var(--rust); border-bottom-color: currentColor; }
+  .sizes td.pc small { display: block; font-size: 11px; color: var(--mute); line-height: 1.5; }
+/* AUTO_PRICE_CSS_END */
 /* TABLESCROLL_START */
   /* 画面が狭いとき、表は自分の箱の中で横に流す。ページごと横にずれるのを防ぐ。
      折り返さないのは、折り返すとシリーズ名や型番が1文字ずつ縦に並ぶため。
@@ -404,84 +417,87 @@
 
       <table class="sizes">
         <thead>
-          <tr><th>型番</th><th>間口 W</th><th>奥行 D</th><th>高さ H</th></tr>
+          <tr><th>型番</th><th>間口 W</th><th>奥行 D</th><th>高さ H</th><th>実売の最安</th></tr>
         </thead>
         <tbody>
-          <tr><td>FS-1409S</td><td>1,370</td><td>950</td><td>2,085</td></tr>
-          <tr><td>FS-1414S</td><td>1,370</td><td>1,370</td><td>2,085</td></tr>
-          <tr><td>FS-1415S</td><td>1,370</td><td>1,530</td><td>2,085</td></tr>
-          <tr><td>FS-1418S</td><td>1,370</td><td>1,790</td><td>2,085</td></tr>
-          <tr><td>FS-1422S</td><td>1,370</td><td>2,210</td><td>2,085</td></tr>
-          <tr><td>FS-1426S</td><td>1,370</td><td>2,630</td><td>2,085</td></tr>
-          <tr><td>FS-1509S</td><td>1,530</td><td>950</td><td>2,085</td></tr>
-          <tr><td>FS-1514S</td><td>1,530</td><td>1,370</td><td>2,085</td></tr>
-          <tr><td>FS-1515S</td><td>1,530</td><td>1,530</td><td>2,085</td></tr>
-          <tr><td>FS-1518S</td><td>1,530</td><td>1,790</td><td>2,085</td></tr>
-          <tr><td>FS-1522S</td><td>1,530</td><td>2,210</td><td>2,085</td></tr>
-          <tr><td>FS-1526S</td><td>1,530</td><td>2,630</td><td>2,085</td></tr>
-          <tr><td>FS-1809S</td><td>1,790</td><td>950</td><td>2,085</td></tr>
-          <tr><td>FS-1814S</td><td>1,790</td><td>1,370</td><td>2,085</td></tr>
-          <tr><td>FS-1814H</td><td>1,790</td><td>1,370</td><td>2,385</td></tr>
-          <tr><td>FS-1815S</td><td>1,790</td><td>1,530</td><td>2,085</td></tr>
-          <tr><td>FS-1815H</td><td>1,790</td><td>1,530</td><td>2,385</td></tr>
-          <tr><td>FS-1818S</td><td>1,790</td><td>1,790</td><td>2,085</td></tr>
-          <tr><td>FS-1818H</td><td>1,790</td><td>1,790</td><td>2,385</td></tr>
-          <tr><td>FS-1822S</td><td>1,790</td><td>2,210</td><td>2,085</td></tr>
-          <tr><td>FS-1822H</td><td>1,790</td><td>2,210</td><td>2,385</td></tr>
-          <tr><td>FS-1826S</td><td>1,790</td><td>2,630</td><td>2,085</td></tr>
-          <tr><td>FS-1826H</td><td>1,790</td><td>2,630</td><td>2,385</td></tr>
-          <tr><td>FS-2209S</td><td>2,210</td><td>950</td><td>2,085</td></tr>
-          <tr><td>FS-2214S</td><td>2,210</td><td>1,370</td><td>2,085</td></tr>
-          <tr><td>FS-2214H</td><td>2,210</td><td>1,370</td><td>2,385</td></tr>
-          <tr><td>FS-2215S</td><td>2,210</td><td>1,530</td><td>2,085</td></tr>
-          <tr><td>FS-2215H</td><td>2,210</td><td>1,530</td><td>2,385</td></tr>
-          <tr><td>FS-2218S</td><td>2,210</td><td>1,790</td><td>2,085</td></tr>
-          <tr><td>FS-2218H</td><td>2,210</td><td>1,790</td><td>2,385</td></tr>
-          <tr><td>FS-2222S</td><td>2,210</td><td>2,210</td><td>2,085</td></tr>
-          <tr><td>FS-2222H</td><td>2,210</td><td>2,210</td><td>2,385</td></tr>
-          <tr><td>FS-2226S</td><td>2,210</td><td>2,630</td><td>2,085</td></tr>
-          <tr><td>FS-2226H</td><td>2,210</td><td>2,630</td><td>2,385</td></tr>
-          <tr><td>FS-2230S</td><td>2,210</td><td>3,050</td><td>2,085</td></tr>
-          <tr><td>FS-2230H</td><td>2,210</td><td>3,050</td><td>2,385</td></tr>
-          <tr><td>FS-2609S</td><td>2,630</td><td>950</td><td>2,085</td></tr>
-          <tr><td>FS-2614S</td><td>2,630</td><td>1,370</td><td>2,085</td></tr>
-          <tr><td>FS-2614H</td><td>2,630</td><td>1,370</td><td>2,385</td></tr>
-          <tr><td>FS-2615S</td><td>2,630</td><td>1,530</td><td>2,085</td></tr>
-          <tr><td>FS-2615H</td><td>2,630</td><td>1,530</td><td>2,385</td></tr>
-          <tr><td>FS-2618S</td><td>2,630</td><td>1,790</td><td>2,085</td></tr>
-          <tr><td>FS-2618H</td><td>2,630</td><td>1,790</td><td>2,385</td></tr>
-          <tr><td>FS-2622S</td><td>2,630</td><td>2,210</td><td>2,085</td></tr>
-          <tr><td>FS-2622H</td><td>2,630</td><td>2,210</td><td>2,385</td></tr>
-          <tr><td>FS-2626S</td><td>2,630</td><td>2,630</td><td>2,085</td></tr>
-          <tr><td>FS-2626H</td><td>2,630</td><td>2,630</td><td>2,385</td></tr>
-          <tr><td>FS-2630S</td><td>2,630</td><td>3,050</td><td>2,085</td></tr>
-          <tr><td>FS-2630H</td><td>2,630</td><td>3,050</td><td>2,385</td></tr>
-          <tr><td>FS-3009S</td><td>3,050</td><td>950</td><td>2,085</td></tr>
-          <tr><td>FS-3014S</td><td>3,050</td><td>1,370</td><td>2,085</td></tr>
-          <tr><td>FS-3015S</td><td>3,050</td><td>1,530</td><td>2,085</td></tr>
-          <tr><td>FS-3018S</td><td>3,050</td><td>1,790</td><td>2,085</td></tr>
-          <tr><td>FS-3018H</td><td>3,050</td><td>1,790</td><td>2,385</td></tr>
-          <tr><td>FS-3022S</td><td>3,050</td><td>2,210</td><td>2,085</td></tr>
-          <tr><td>FS-3022H</td><td>3,050</td><td>2,210</td><td>2,385</td></tr>
-          <tr><td>FS-3026S</td><td>3,050</td><td>2,630</td><td>2,085</td></tr>
-          <tr><td>FS-3026H</td><td>3,050</td><td>2,630</td><td>2,385</td></tr>
-          <tr><td>FS-3030S</td><td>3,050</td><td>3,050</td><td>2,085</td></tr>
-          <tr><td>FS-3030H</td><td>3,050</td><td>3,050</td><td>2,385</td></tr>
-          <tr><td>FS-3518S</td><td>3,470</td><td>1,790</td><td>2,085</td></tr>
-          <tr><td>FS-3518H</td><td>3,470</td><td>1,790</td><td>2,385</td></tr>
-          <tr><td>FS-3522S</td><td>3,470</td><td>2,210</td><td>2,085</td></tr>
-          <tr><td>FS-3522H</td><td>3,470</td><td>2,210</td><td>2,385</td></tr>
-          <tr><td>FS-3526S</td><td>3,470</td><td>2,630</td><td>2,085</td></tr>
-          <tr><td>FS-3526H</td><td>3,470</td><td>2,630</td><td>2,385</td></tr>
-          <tr><td>FS-3618H</td><td>3,580</td><td>1,790</td><td>2,385</td></tr>
-          <tr><td>FS-3622H</td><td>3,580</td><td>2,210</td><td>2,385</td></tr>
-          <tr><td>FS-3626H</td><td>3,580</td><td>2,630</td><td>2,385</td></tr>
-          <tr><td>FS-4418H</td><td>4,420</td><td>1,790</td><td>2,385</td></tr>
-          <tr><td>FS-4422H</td><td>4,420</td><td>2,210</td><td>2,385</td></tr>
-          <tr><td>FS-5218H</td><td>5,260</td><td>1,790</td><td>2,385</td></tr>
+          <tr><td>FS-1409S</td><td>1,370</td><td>950</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-01323.html" rel="nofollow" target="_blank" data-code="FS-1409S" data-src="yahoo">115,590円</a><small>本体・18件・地域限定なら113,855円〜</small></td></tr>
+          <tr><td>FS-1414S</td><td>1,370</td><td>1,370</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-01326.html" rel="nofollow" target="_blank" data-code="FS-1414S" data-src="yahoo">130,490円</a><small>本体・11件・地域限定なら128,524円〜</small></td></tr>
+          <tr><td>FS-1415S</td><td>1,370</td><td>1,530</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-01329.html" rel="nofollow" target="_blank" data-code="FS-1415S" data-src="yahoo">136,890円</a><small>本体・11件・地域限定なら134,810円〜</small></td></tr>
+          <tr><td>FS-1418S</td><td>1,370</td><td>1,790</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-01332.html" rel="nofollow" target="_blank" data-code="FS-1418S" data-src="yahoo">150,290円</a><small>本体・11件・地域限定なら148,082円〜</small></td></tr>
+          <tr><td>FS-1422S</td><td>1,370</td><td>2,210</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-01335.html" rel="nofollow" target="_blank" data-code="FS-1422S" data-src="yahoo">167,390円</a><small>本体・11件・地域限定なら164,846円〜</small></td></tr>
+          <tr><td>FS-1426S</td><td>1,370</td><td>2,630</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-01338.html" rel="nofollow" target="_blank" data-code="FS-1426S" data-src="yahoo">188,590円</a><small>本体・11件・地域限定なら185,801円〜</small></td></tr>
+          <tr><td>FS-1509S</td><td>1,530</td><td>950</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/inaba20210910-0966-z.html" rel="nofollow" target="_blank" data-code="FS-1509S" data-src="yahoo">115,130円</a><small>本体・17件</small></td></tr>
+          <tr><td>FS-1514S</td><td>1,530</td><td>1,370</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-01344.html" rel="nofollow" target="_blank" data-code="FS-1514S" data-src="yahoo">138,290円</a><small>本体・10件・地域限定なら136,207円〜</small></td></tr>
+          <tr><td>FS-1515S</td><td>1,530</td><td>1,530</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-01347.html" rel="nofollow" target="_blank" data-code="FS-1515S" data-src="yahoo">146,089円</a><small>本体・11件・地域限定なら143,891円〜</small></td></tr>
+          <tr><td>FS-1518S</td><td>1,530</td><td>1,790</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-01350.html" rel="nofollow" target="_blank" data-code="FS-1518S" data-src="yahoo">156,690円</a><small>本体・12件・地域限定なら154,368円〜</small></td></tr>
+          <tr><td>FS-1522S</td><td>1,530</td><td>2,210</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-01353.html" rel="nofollow" target="_blank" data-code="FS-1522S" data-src="yahoo">173,790円</a><small>本体・11件・地域限定なら171,132円〜</small></td></tr>
+          <tr><td>FS-1526S</td><td>1,530</td><td>2,630</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-01356.html" rel="nofollow" target="_blank" data-code="FS-1526S" data-src="yahoo">200,690円</a><small>本体・11件・地域限定なら197,675円〜</small></td></tr>
+          <tr><td>FS-1809S</td><td>1,790</td><td>950</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-01359.html" rel="nofollow" target="_blank" data-code="FS-1809S" data-src="yahoo">124,089円</a><small>本体・17件・地域限定なら122,237円〜</small></td></tr>
+          <tr><td>FS-1814S</td><td>1,790</td><td>1,370</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-01362.html" rel="nofollow" target="_blank" data-code="FS-1814S" data-src="yahoo">141,791円</a><small>本体・13件・地域限定なら139,700円〜</small></td></tr>
+          <tr><td>FS-1814H</td><td>1,790</td><td>1,370</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/inaba20210910-1060-z.html" rel="nofollow" target="_blank" data-code="FS-1814H" data-src="yahoo">167,883円</a><small>本体・9件・地域限定なら165,544円〜</small></td></tr>
+          <tr><td>FS-1815S</td><td>1,790</td><td>1,530</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-01368.html" rel="nofollow" target="_blank" data-code="FS-1815S" data-src="yahoo">153,190円</a><small>本体・10件・地域限定なら150,876円〜</small></td></tr>
+          <tr><td>FS-1815H</td><td>1,790</td><td>1,530</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/inaba20210910-1097-z.html" rel="nofollow" target="_blank" data-code="FS-1815H" data-src="yahoo">177,442円</a><small>本体・9件・地域限定なら175,323円〜</small></td></tr>
+          <tr><td>FS-1818S</td><td>1,790</td><td>1,790</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/inaba20210910-1162-z.html" rel="nofollow" target="_blank" data-code="FS-1818S" data-src="yahoo">168,566円</a><small>本体・10件・地域限定なら166,243円〜</small></td></tr>
+          <tr><td>FS-1818H</td><td>1,790</td><td>1,790</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/inaba20210910-1144-z.html" rel="nofollow" target="_blank" data-code="FS-1818H" data-src="yahoo">202,704円</a><small>本体・9件・地域限定なら201,168円〜</small></td></tr>
+          <tr><td>FS-1822S</td><td>1,790</td><td>2,210</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/inaba20210910-1206-z.html" rel="nofollow" target="_blank" data-code="FS-1822S" data-src="yahoo">191,780円</a><small>本体・10件・地域限定なら189,992円〜</small></td></tr>
+          <tr><td>FS-1822H</td><td>1,790</td><td>2,210</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/inaba20210910-1180-z.html" rel="nofollow" target="_blank" data-code="FS-1822H" data-src="yahoo">220,456円</a><small>本体・9件・地域限定なら219,329円〜</small></td></tr>
+          <tr><td>FS-1826S</td><td>1,790</td><td>2,630</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/inaba20210910-1251-z.html" rel="nofollow" target="_blank" data-code="FS-1826S" data-src="yahoo">223,187円</a><small>本体・10件・地域限定なら222,123円〜</small></td></tr>
+          <tr><td>FS-1826H</td><td>1,790</td><td>2,630</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/inaba20210910-1230-z.html" rel="nofollow" target="_blank" data-code="FS-1826H" data-src="yahoo">247,766円</a><small>本体・9件・地域限定なら247,269円〜</small></td></tr>
+          <tr><td>FS-2209S</td><td>2,210</td><td>950</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-01392.html" rel="nofollow" target="_blank" data-code="FS-2209S" data-src="yahoo">143,190円</a><small>本体・17件・地域限定なら141,097円〜</small></td></tr>
+          <tr><td>FS-2214S</td><td>2,210</td><td>1,370</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-01395.html" rel="nofollow" target="_blank" data-code="FS-2214S" data-src="yahoo">152,490円</a><small>本体・13件・地域限定なら150,177円〜</small></td></tr>
+          <tr><td>FS-2214H</td><td>2,210</td><td>1,370</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/inaba20210910-1281-z.html" rel="nofollow" target="_blank" data-code="FS-2214H" data-src="yahoo">184,269円</a><small>本体・9件・地域限定なら182,308円〜</small></td></tr>
+          <tr><td>FS-2215S</td><td>2,210</td><td>1,530</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-01401.html" rel="nofollow" target="_blank" data-code="FS-2215S" data-src="yahoo">160,990円</a><small>本体・10件・地域限定なら158,559円〜</small></td></tr>
+          <tr><td>FS-2215H</td><td>2,210</td><td>1,530</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/inaba20210910-1317-z.html" rel="nofollow" target="_blank" data-code="FS-2215H" data-src="yahoo">192,463円</a><small>本体・8件・地域限定なら190,690円〜</small></td></tr>
+          <tr><td>FS-2218S</td><td>2,210</td><td>1,790</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/diy-tool/i13-2689.html" rel="nofollow" target="_blank" data-code="FS-2218S" data-src="yahoo">180,172円</a><small>本体・11件・地域限定なら178,117円〜</small></td></tr>
+          <tr><td>FS-2218H</td><td>2,210</td><td>1,790</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/inaba20210910-1366-z.html" rel="nofollow" target="_blank" data-code="FS-2218H" data-src="yahoo">206,118円</a><small>本体・10件・地域限定なら204,660円〜</small></td></tr>
+          <tr><td>FS-2222S</td><td>2,210</td><td>2,210</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-01413.html" rel="nofollow" target="_blank" data-code="FS-2222S" data-src="yahoo">218,390円</a><small>本体・10件・地域限定なら215,138円〜</small></td></tr>
+          <tr><td>FS-2222H</td><td>2,210</td><td>2,210</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/inaba20210910-1403-z.html" rel="nofollow" target="_blank" data-code="FS-2222H" data-src="yahoo">239,573円</a><small>本体・10件・地域限定なら238,887円〜</small></td></tr>
+          <tr><td>FS-2226S</td><td>2,210</td><td>2,630</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-01419.html" rel="nofollow" target="_blank" data-code="FS-2226S" data-src="yahoo">247,490円</a><small>本体・10件・地域限定なら243,776円〜</small></td></tr>
+          <tr><td>FS-2226H</td><td>2,210</td><td>2,630</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/inaba20210910-1452-z.html" rel="nofollow" target="_blank" data-code="FS-2226H" data-src="yahoo">262,104円</a><small>本体・10件・地域限定なら261,937円〜</small></td></tr>
+          <tr><td>FS-2230S</td><td>2,210</td><td>3,050</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sungarden-exterior/sg161131.html" rel="nofollow" target="_blank" data-code="FS-2230S" data-src="yahoo">268,800円</a><small>本体・10件・地域限定なら264,731円〜</small></td></tr>
+          <tr><td>FS-2230H</td><td>2,210</td><td>3,050</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/inaba20210910-1500-z.html" rel="nofollow" target="_blank" data-code="FS-2230H" data-src="yahoo">284,635円</a><small>本体・10件</small></td></tr>
+          <tr><td>FS-2609S</td><td>2,630</td><td>950</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-01431.html" rel="nofollow" target="_blank" data-code="FS-2609S" data-src="yahoo">158,090円</a><small>本体・18件・地域限定なら155,765円〜</small></td></tr>
+          <tr><td>FS-2614S</td><td>2,630</td><td>1,370</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/inaba2021-0608-60-c.html" rel="nofollow" target="_blank" data-code="FS-2614S" data-src="yahoo">179,488円</a><small>本体・12件・地域限定なら177,419円〜</small></td></tr>
+          <tr><td>FS-2614H</td><td>2,630</td><td>1,370</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/inaba20210910-1551-z.html" rel="nofollow" target="_blank" data-code="FS-2614H" data-src="yahoo">207,483円</a><small>本体・10件・地域限定なら206,057円〜</small></td></tr>
+          <tr><td>FS-2615S</td><td>2,630</td><td>1,530</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-01440.html" rel="nofollow" target="_blank" data-code="FS-2615S" data-src="yahoo">189,390円</a><small>本体・10件・地域限定なら186,499円〜</small></td></tr>
+          <tr><td>FS-2615H</td><td>2,630</td><td>1,530</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-01443.html" rel="nofollow" target="_blank" data-code="FS-2615H" data-src="yahoo">216,290円</a><small>本体・10件・地域限定なら213,042円〜</small></td></tr>
+          <tr><td>FS-2618S</td><td>2,630</td><td>1,790</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/inaba20210910-1579-z.html" rel="nofollow" target="_blank" data-code="FS-2618S" data-src="yahoo">210,729円</a><small>本体・12件</small></td></tr>
+          <tr><td>FS-2618H</td><td>2,630</td><td>1,790</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/inaba20210910-1575-z.html" rel="nofollow" target="_blank" data-code="FS-2618H" data-src="yahoo">236,159円</a><small>本体・10件・地域限定なら235,394円〜</small></td></tr>
+          <tr><td>FS-2622S</td><td>2,630</td><td>2,210</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-01452.html" rel="nofollow" target="_blank" data-code="FS-2622S" data-src="yahoo">246,090円</a><small>本体・11件・地域限定なら242,379円〜</small></td></tr>
+          <tr><td>FS-2622H</td><td>2,630</td><td>2,210</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-01455.html" rel="nofollow" target="_blank" data-code="FS-2622H" data-src="yahoo">275,889円</a><small>本体・11件・地域限定なら271,716円〜</small></td></tr>
+          <tr><td>FS-2626S</td><td>2,630</td><td>2,630</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-01458.html" rel="nofollow" target="_blank" data-code="FS-2626S" data-src="yahoo">271,591円</a><small>本体・11件・地域限定なら267,525円〜</small></td></tr>
+          <tr><td>FS-2626H</td><td>2,630</td><td>2,630</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-01461.html" rel="nofollow" target="_blank" data-code="FS-2626H" data-src="yahoo">299,990円</a><small>本体・13件・地域限定なら295,465円〜</small></td></tr>
+          <tr><td>FS-2630S</td><td>2,630</td><td>3,050</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-01464.html" rel="nofollow" target="_blank" data-code="FS-2630S" data-src="yahoo">297,889円</a><small>本体・11件・地域限定なら293,370円〜</small></td></tr>
+          <tr><td>FS-2630H</td><td>2,630</td><td>3,050</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sungarden-exterior/sg161160.html" rel="nofollow" target="_blank" data-code="FS-2630H" data-src="yahoo">324,100円</a><small>本体・11件・地域限定なら319,214円〜</small></td></tr>
+          <tr><td>FS-3009S</td><td>3,050</td><td>950</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-01470.html" rel="nofollow" target="_blank" data-code="FS-3009S" data-src="yahoo">179,390円</a><small>本体・14件・地域限定なら176,720円〜</small></td></tr>
+          <tr><td>FS-3014S</td><td>3,050</td><td>1,370</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-01473.html" rel="nofollow" target="_blank" data-code="FS-3014S" data-src="yahoo">214,190円</a><small>本体・10件・地域限定なら210,947円〜</small></td></tr>
+          <tr><td>FS-3015S</td><td>3,050</td><td>1,530</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-01476.html" rel="nofollow" target="_blank" data-code="FS-3015S" data-src="yahoo">222,690円</a><small>本体・10件・地域限定なら219,329円〜</small></td></tr>
+          <tr><td>FS-3018S</td><td>3,050</td><td>1,790</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/inaba20210910-1676-z.html" rel="nofollow" target="_blank" data-code="FS-3018S" data-src="yahoo">239,573円</a><small>本体・10件・地域限定なら238,887円〜</small></td></tr>
+          <tr><td>FS-3018H</td><td>3,050</td><td>1,790</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-01482.html" rel="nofollow" target="_blank" data-code="FS-3018H" data-src="yahoo">276,590円</a><small>本体・12件・地域限定なら272,415円〜</small></td></tr>
+          <tr><td>FS-3022S</td><td>3,050</td><td>2,210</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-01485.html" rel="nofollow" target="_blank" data-code="FS-3022S" data-src="yahoo">273,791円</a><small>本体・10件・地域限定なら269,621円〜</small></td></tr>
+          <tr><td>FS-3022H</td><td>3,050</td><td>2,210</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/inaba20210910-1687-z.html" rel="nofollow" target="_blank" data-code="FS-3022H" data-src="yahoo">305,118円</a><small>本体・10件</small></td></tr>
+          <tr><td>FS-3026S</td><td>3,050</td><td>2,630</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-01491.html" rel="nofollow" target="_blank" data-code="FS-3026S" data-src="yahoo">312,090円</a><small>本体・11件・地域限定なら307,340円〜</small></td></tr>
+          <tr><td>FS-3026H</td><td>3,050</td><td>2,630</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sungarden-exterior/sg161184.html" rel="nofollow" target="_blank" data-code="FS-3026H" data-src="yahoo">334,100円</a><small>本体・10件・地域限定なら328,993円〜</small></td></tr>
+          <tr><td>FS-3030S</td><td>3,050</td><td>3,050</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-01497.html" rel="nofollow" target="_blank" data-code="FS-3030S" data-src="yahoo">347,590円</a><small>本体・10件・地域限定なら340,500円〜</small></td></tr>
+          <tr><td>FS-3030H</td><td>3,050</td><td>3,050</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib07sa-01500.html" rel="nofollow" target="_blank" data-code="FS-3030H" data-src="yahoo">377,290円</a><small>本体・10件・地域限定なら370,000円〜</small></td></tr>
+          <tr><td>FS-3518S</td><td>3,470</td><td>1,790</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sungarden-exterior/sg161193.html" rel="nofollow" target="_blank" data-code="FS-3518S" data-src="yahoo">276,600円</a><small>本体・15件・地域限定なら271,270円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/fs-3518s.html" rel="nofollow" target="_blank" data-code="FS-3518S" data-src="yahoo">339,020円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FS-3518H</td><td>3,470</td><td>1,790</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-01505.html" rel="nofollow" target="_blank" data-code="FS-3518H" data-src="yahoo">307,789円</a><small>本体・15件・地域限定なら301,762円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-tama/10001801.html" rel="nofollow" target="_blank" data-code="FS-3518H" data-src="yahoo">391,300円</a><small>組立込・2件・地域限定なら377,432円〜</small></td></tr>
+          <tr><td>FS-3522S</td><td>3,470</td><td>2,210</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-01507.html" rel="nofollow" target="_blank" data-code="FS-3522S" data-src="yahoo">305,691円</a><small>本体・15件・地域限定なら299,683円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-tama/10001802.html" rel="nofollow" target="_blank" data-code="FS-3522S" data-src="yahoo">387,900円</a><small>組立込・2件・地域限定なら340,080円〜</small></td></tr>
+          <tr><td>FS-3522H</td><td>3,470</td><td>2,210</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sungarden-exterior/sg161199.html" rel="nofollow" target="_blank" data-code="FS-3522H" data-src="yahoo">344,700円</a><small>本体・15件・地域限定なら337,798円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-tama/10001803.html" rel="nofollow" target="_blank" data-code="FS-3522H" data-src="yahoo">438,000円</a><small>組立込・2件・地域限定なら421,828円〜</small></td></tr>
+          <tr><td>FS-3526S</td><td>3,470</td><td>2,630</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sungarden-exterior/sg161201.html" rel="nofollow" target="_blank" data-code="FS-3526S" data-src="yahoo">352,500円</a><small>本体・15件・地域限定なら345,421円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/fs-3526s.html" rel="nofollow" target="_blank" data-code="FS-3526S" data-src="yahoo">432,256円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FS-3526H</td><td>3,470</td><td>2,630</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-01513.html" rel="nofollow" target="_blank" data-code="FS-3526H" data-src="yahoo">388,690円</a><small>本体・15件・地域限定なら380,764円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-tama/10001805.html" rel="nofollow" target="_blank" data-code="FS-3526H" data-src="yahoo">493,400円</a><small>組立込・2件・地域限定なら475,904円〜</small></td></tr>
+          <tr><td>FS-3618H</td><td>3,580</td><td>1,790</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sungarden-exterior/sg161205.html" rel="nofollow" target="_blank" data-code="FS-3618H" data-src="yahoo">344,700円</a><small>本体・12件・地域限定なら337,798円〜</small></td></tr>
+          <tr><td>FS-3622H</td><td>3,580</td><td>2,210</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib07sa-01518.html" rel="nofollow" target="_blank" data-code="FS-3622H" data-src="yahoo">375,890円</a><small>本体・12件・地域限定なら368,290円〜</small></td></tr>
+          <tr><td>FS-3626H</td><td>3,580</td><td>2,630</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/inaba20210910-1803-z.html" rel="nofollow" target="_blank" data-code="FS-3626H" data-src="yahoo">406,697円</a><small>本体・12件・地域限定なら405,712円〜</small></td></tr>
+          <tr><td>FS-4418H</td><td>4,420</td><td>1,790</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sungarden-exterior/sg161214.html" rel="nofollow" target="_blank" data-code="FS-4418H" data-src="yahoo">392,200円</a><small>本体・12件・地域限定なら384,229円〜</small></td></tr>
+          <tr><td>FS-4422H</td><td>4,420</td><td>2,210</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/inaba20210910-1823-z.html" rel="nofollow" target="_blank" data-code="FS-4422H" data-src="yahoo">419,669円</a><small>本体・12件・地域限定なら418,879円〜</small></td></tr>
+          <tr><td>FS-5218H</td><td>5,260</td><td>1,790</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/inaba20210910-1833-z.html" rel="nofollow" target="_blank" data-code="FS-5218H" data-src="yahoo">436,738円</a><small>本体・14件</small></td></tr>
         </tbody>
       </table>
-<p class="note">全 72 型番を掲載しています。寸法は本体の外寸（mm）です。実際の設置高さは、基礎ブロック分（基本 高さ約10cm）を足した値になります。</p>
+<p class="note">全 72 型番を掲載しています。寸法は本体の外寸（mm）です。実際の設置高さは、基礎ブロック分（基本 高さ約10cm）を足した値になります。実売の最安は、Yahoo!ショッピングに出品されているもののうち、型番が一致するものの最安値です（同じ型番で多雪型・豪雪型が選べるものは一般型。2026-12-07 時点、税込）。全国に配送できる出品から出し、地域限定の出品のほうが安いときは添えています。送料は出品ごとに異なります。工事を一緒に頼むことが条件の値段は含みません。価格のリンクは各販売店の商品ページです。</p>
+<p class="note pc-credit"><!-- Begin Yahoo! JAPAN Web Services Attribution Snippet -->
+<span style="margin:15px 15px 15px 15px"><a href="https://developer.yahoo.co.jp/sitemap/">Webサービス by Yahoo! JAPAN</a></span>
+<!-- End Yahoo! JAPAN Web Services Attribution Snippet --></p>
 
         <!-- STEPPAIRS_START -->
 

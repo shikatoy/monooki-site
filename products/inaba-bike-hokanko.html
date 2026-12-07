@@ -36,6 +36,7 @@
     if (c.indexOf(' aff-quiz ') >= 0) return 'quiz_result';  /* 診断の結果 */
     if (c.indexOf(' hero-photo ') >= 0) return 'hero_photo'; /* 製品ページの写真 */
     if (c.indexOf(' shop ') >= 0) return 'product_exit';     /* 製品ページの出口 */
+    if (c.indexOf(' pc-link ') >= 0) return 'price_cell';    /* サイズ表の実売価格（2026-12-07） */
     if (a.closest && a.closest('.rel-ad-list')) return 'article_tail';
     return 'other';
   }
@@ -61,8 +62,13 @@
     try {
       var t = e.target;
       var a = (t && t.closest) ? t.closest('a[href]') : null;
-      if (!a || !/valuecommerce\.com/.test(a.href)) return;
-      var d = adDest(a.href);
+      if (!a) return;
+      var isPrice = (' ' + (a.getAttribute('class') || '') + ' ').indexOf(' pc-link ') >= 0;
+      if (!isPrice && !/valuecommerce\.com/.test(a.href)) return;
+      var d = isPrice
+        ? { series: (a.getAttribute('data-code') || '').slice(0, 100),
+            cat: a.getAttribute('data-src') === 'yahoo' ? 'yh' : 'rk' }
+        : adDest(a.href);
       gtag('event', 'affiliate_click', {
         page_path: location.pathname,
         page_type: adPageType(location.pathname),
@@ -335,6 +341,13 @@
     { content: ''; position: absolute; left: 0; right: 0;
     top: 50%; transform: translateY(-50%); height: 24px; }
   .crumbs { line-height: 2; }
+/* AUTO_PRICE_CSS_START */
+  /* ───── サイズ表の実売価格（tools/build-product-sizes.py が生成） ───── */
+  .sizes td.pc { white-space: nowrap; }
+  .sizes td.pc a { text-decoration: none; border-bottom: 1px solid var(--linesoft); }
+  .sizes td.pc a:hover { color: var(--rust); border-bottom-color: currentColor; }
+  .sizes td.pc small { display: block; font-size: 11px; color: var(--mute); line-height: 1.5; }
+/* AUTO_PRICE_CSS_END */
 /* TABLESCROLL_START */
   /* 画面が狭いとき、表は自分の箱の中で横に流す。ページごと横にずれるのを防ぐ。
      折り返さないのは、折り返すとシリーズ名や型番が1文字ずつ縦に並ぶため。
@@ -403,43 +416,46 @@
 
       <table class="sizes">
         <thead>
-          <tr><th>型番</th><th>間口 W</th><th>奥行 D</th><th>高さ H</th></tr>
+          <tr><th>型番</th><th>間口 W</th><th>奥行 D</th><th>高さ H</th><th>実売の最安</th></tr>
         </thead>
         <tbody>
-          <tr><td>FM-1422SD</td><td>1,370</td><td>2,210</td><td>2,085</td></tr>
-          <tr><td>FM-1422HD</td><td>1,370</td><td>2,210</td><td>2,385</td></tr>
-          <tr><td>FM-1422HY</td><td>1,370</td><td>2,210</td><td>2,385</td></tr>
-          <tr><td>FM-1426SD</td><td>1,370</td><td>2,630</td><td>2,085</td></tr>
-          <tr><td>FM-1426HD</td><td>1,370</td><td>2,630</td><td>2,385</td></tr>
-          <tr><td>FM-1426HY</td><td>1,370</td><td>2,630</td><td>2,385</td></tr>
-          <tr><td>FM-1526SD</td><td>1,530</td><td>2,630</td><td>2,085</td></tr>
-          <tr><td>FM-1526HD</td><td>1,530</td><td>2,630</td><td>2,385</td></tr>
-          <tr><td>FM-1530SD</td><td>1,530</td><td>3,050</td><td>2,085</td></tr>
-          <tr><td>FM-1530HD</td><td>1,530</td><td>3,050</td><td>2,385</td></tr>
-          <tr><td>FM-1826SD</td><td>1,790</td><td>2,630</td><td>2,085</td></tr>
-          <tr><td>FM-1826HD</td><td>1,790</td><td>2,630</td><td>2,385</td></tr>
-          <tr><td>FM-1826HY</td><td>1,790</td><td>2,630</td><td>2,385</td></tr>
-          <tr><td>FM-1830SD</td><td>1,790</td><td>3,050</td><td>2,085</td></tr>
-          <tr><td>FM-1830HD</td><td>1,790</td><td>3,050</td><td>2,385</td></tr>
-          <tr><td>FM-1830HY</td><td>1,790</td><td>3,050</td><td>2,385</td></tr>
-          <tr><td>FM-2226SD</td><td>2,210</td><td>2,630</td><td>2,085</td></tr>
-          <tr><td>FM-2226HD</td><td>2,210</td><td>2,630</td><td>2,385</td></tr>
-          <tr><td>FM-2226HY</td><td>2,210</td><td>2,630</td><td>2,385</td></tr>
-          <tr><td>FM-2230SD</td><td>2,210</td><td>3,050</td><td>2,085</td></tr>
-          <tr><td>FM-2230HD</td><td>2,210</td><td>3,050</td><td>2,385</td></tr>
-          <tr><td>FM-2230HY</td><td>2,210</td><td>3,050</td><td>2,385</td></tr>
-          <tr><td>FM-2235SD</td><td>2,210</td><td>3,470</td><td>2,085</td></tr>
-          <tr><td>FM-2235HD</td><td>2,210</td><td>3,470</td><td>2,385</td></tr>
-          <tr><td>FM-2235HY</td><td>2,210</td><td>3,470</td><td>2,385</td></tr>
-          <tr><td>FM-2626SD</td><td>2,630</td><td>2,630</td><td>2,085</td></tr>
-          <tr><td>FM-2626HD</td><td>2,630</td><td>2,630</td><td>2,385</td></tr>
-          <tr><td>FM-2630SD</td><td>2,630</td><td>3,050</td><td>2,085</td></tr>
-          <tr><td>FM-2630HD</td><td>2,630</td><td>3,050</td><td>2,385</td></tr>
-          <tr><td>FM-2635SD</td><td>2,630</td><td>3,470</td><td>2,085</td></tr>
-          <tr><td>FM-2635HD</td><td>2,630</td><td>3,470</td><td>2,385</td></tr>
+          <tr><td>FM-1422SD</td><td>1,370</td><td>2,210</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib34-fm1422sda.html" rel="nofollow" target="_blank" data-code="FM-1422SD" data-src="yahoo">186,390円</a><small>本体・17件・地域限定なら172,260円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/wasou/fm-1422sd-s.html" rel="nofollow" target="_blank" data-code="FM-1422SD" data-src="yahoo">172,260円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-1422HD</td><td>1,370</td><td>2,210</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/inaba20210910-2851-z.html" rel="nofollow" target="_blank" data-code="FM-1422HD" data-src="yahoo">200,000円</a><small>本体・18件・地域限定なら184,800円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/wasou/fm-1422hd-s.html" rel="nofollow" target="_blank" data-code="FM-1422HD" data-src="yahoo">184,800円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-1422HY</td><td>1,370</td><td>2,210</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/inaba20210910-3283-z.html" rel="nofollow" target="_blank" data-code="FM-1422HY" data-src="yahoo">254,200円</a><small>本体・7件・地域限定なら246,015円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/fm-1422hy.html" rel="nofollow" target="_blank" data-code="FM-1422HY" data-src="yahoo">323,540円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-1426SD</td><td>1,370</td><td>2,630</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib34-fm1426sda.html" rel="nofollow" target="_blank" data-code="FM-1426SD" data-src="yahoo">197,800円</a><small>本体・18件・地域限定なら182,820円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/wasou/fm-1426sd-s.html" rel="nofollow" target="_blank" data-code="FM-1426SD" data-src="yahoo">182,820円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-1426HD</td><td>1,370</td><td>2,630</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib34-fm1426hda.html" rel="nofollow" target="_blank" data-code="FM-1426HD" data-src="yahoo">215,690円</a><small>本体・17件・地域限定なら199,320円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/wasou/fm-1426hd-s.html" rel="nofollow" target="_blank" data-code="FM-1426HD" data-src="yahoo">199,320円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-1426HY</td><td>1,370</td><td>2,630</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/inaba20210910-3286-z.html" rel="nofollow" target="_blank" data-code="FM-1426HY" data-src="yahoo">281,400円</a><small>本体・7件・地域限定なら272,349円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/fm-1426hy.html" rel="nofollow" target="_blank" data-code="FM-1426HY" data-src="yahoo">358,764円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-1526SD</td><td>1,530</td><td>2,630</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib34-fm1526sda.html" rel="nofollow" target="_blank" data-code="FM-1526SD" data-src="yahoo">204,990円</a><small>本体・18件・地域限定なら189,420円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/wasou/fm-1526sd-s.html" rel="nofollow" target="_blank" data-code="FM-1526SD" data-src="yahoo">189,420円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-1526HD</td><td>1,530</td><td>2,630</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib34-fm1526hda.html" rel="nofollow" target="_blank" data-code="FM-1526HD" data-src="yahoo">222,091円</a><small>本体・17件・地域限定なら205,260円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/wasou/fm-1526hd-s.html" rel="nofollow" target="_blank" data-code="FM-1526HD" data-src="yahoo">205,260円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-1530SD</td><td>1,530</td><td>3,050</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib34-fm1530sda.html" rel="nofollow" target="_blank" data-code="FM-1530SD" data-src="yahoo">219,990円</a><small>本体・17件・地域限定なら203,280円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/wasou/fm-1530sd-s.html" rel="nofollow" target="_blank" data-code="FM-1530SD" data-src="yahoo">203,280円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-1530HD</td><td>1,530</td><td>3,050</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib34-fm1530hda.html" rel="nofollow" target="_blank" data-code="FM-1530HD" data-src="yahoo">237,890円</a><small>本体・17件・地域限定なら219,780円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/wasou/fm-1530hd-s.html" rel="nofollow" target="_blank" data-code="FM-1530HD" data-src="yahoo">219,780円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-1826SD</td><td>1,790</td><td>2,630</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib34-fm1826sda.html" rel="nofollow" target="_blank" data-code="FM-1826SD" data-src="yahoo">219,290円</a><small>本体・10件・地域限定なら202,620円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/wasou/fm-1826sd-s.html" rel="nofollow" target="_blank" data-code="FM-1826SD" data-src="yahoo">202,620円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-1826HD</td><td>1,790</td><td>2,630</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib34-fm1826hda.html" rel="nofollow" target="_blank" data-code="FM-1826HD" data-src="yahoo">236,391円</a><small>本体・10件・地域限定なら218,460円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/wasou/fm-1826hd-s.html" rel="nofollow" target="_blank" data-code="FM-1826HD" data-src="yahoo">218,460円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-1826HY</td><td>1,790</td><td>2,630</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/inaba20210910-3287-z.html" rel="nofollow" target="_blank" data-code="FM-1826HY" data-src="yahoo">320,800円</a><small>本体・6件</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/fm-1826hy.html" rel="nofollow" target="_blank" data-code="FM-1826HY" data-src="yahoo">408,804円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-1830SD</td><td>1,790</td><td>3,050</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib34-fm1830sda.html" rel="nofollow" target="_blank" data-code="FM-1830SD" data-src="yahoo">227,890円</a><small>本体・10件・地域限定なら210,540円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/wasou/fm-1830sd-s.html" rel="nofollow" target="_blank" data-code="FM-1830SD" data-src="yahoo">210,540円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-1830HD</td><td>1,790</td><td>3,050</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib34-fm1830hda.html" rel="nofollow" target="_blank" data-code="FM-1830HD" data-src="yahoo">248,590円</a><small>本体・10件・地域限定なら229,680円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/wasou/fm-1830hd-s.html" rel="nofollow" target="_blank" data-code="FM-1830HD" data-src="yahoo">229,680円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-1830HY</td><td>1,790</td><td>3,050</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/inaba20210910-3291-z.html" rel="nofollow" target="_blank" data-code="FM-1830HY" data-src="yahoo">343,800円</a><small>本体・6件</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/fm-1830hy.html" rel="nofollow" target="_blank" data-code="FM-1830HY" data-src="yahoo">438,040円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-2226SD</td><td>2,210</td><td>2,630</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib34-fm2226sda.html" rel="nofollow" target="_blank" data-code="FM-2226SD" data-src="yahoo">238,591円</a><small>本体・10件・地域限定なら220,440円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/wasou/fm-2226sd-s.html" rel="nofollow" target="_blank" data-code="FM-2226SD" data-src="yahoo">220,440円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-2226HD</td><td>2,210</td><td>2,630</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib34-fm2226hda.html" rel="nofollow" target="_blank" data-code="FM-2226HD" data-src="yahoo">260,690円</a><small>本体・10件・地域限定なら240,900円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/wasou/fm-2226hd-s.html" rel="nofollow" target="_blank" data-code="FM-2226HD" data-src="yahoo">240,900円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-2226HY</td><td>2,210</td><td>2,630</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/inaba20210910-3295-z.html" rel="nofollow" target="_blank" data-code="FM-2226HY" data-src="yahoo">363,800円</a><small>本体・6件</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/fm-2226hy.html" rel="nofollow" target="_blank" data-code="FM-2226HY" data-src="yahoo">463,584円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-2230SD</td><td>2,210</td><td>3,050</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib34-fm2230sda.html" rel="nofollow" target="_blank" data-code="FM-2230SD" data-src="yahoo">254,290円</a><small>本体・10件・地域限定なら234,960円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/wasou/fm-2230sd-s.html" rel="nofollow" target="_blank" data-code="FM-2230SD" data-src="yahoo">234,960円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-2230HD</td><td>2,210</td><td>3,050</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib34-fm2230hda.html" rel="nofollow" target="_blank" data-code="FM-2230HD" data-src="yahoo">277,190円</a><small>本体・10件・地域限定なら256,080円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/wasou/fm-2230hd-s.html" rel="nofollow" target="_blank" data-code="FM-2230HD" data-src="yahoo">256,080円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-2230HY</td><td>2,210</td><td>3,050</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/iisakura39/inaba20210910-3299-z.html" rel="nofollow" target="_blank" data-code="FM-2230HY" data-src="yahoo">401,463円</a><small>本体・6件</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/fm-2230hy.html" rel="nofollow" target="_blank" data-code="FM-2230HY" data-src="yahoo">498,408円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-2235SD</td><td>2,210</td><td>3,470</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib34-fm2235sd.html" rel="nofollow" target="_blank" data-code="FM-2235SD" data-src="yahoo">272,190円</a><small>本体・19件・地域限定なら251,460円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-tama/10001942.html" rel="nofollow" target="_blank" data-code="FM-2235SD" data-src="yahoo">398,200円</a><small>組立込・2件・地域限定なら251,460円〜</small></td></tr>
+          <tr><td>FM-2235HD</td><td>2,210</td><td>3,470</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib34-fm2235hd.html" rel="nofollow" target="_blank" data-code="FM-2235HD" data-src="yahoo">294,990円</a><small>本体・19件・地域限定なら272,580円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-tama/10001943.html" rel="nofollow" target="_blank" data-code="FM-2235HD" data-src="yahoo">428,200円</a><small>組立込・2件・地域限定なら272,580円〜</small></td></tr>
+          <tr><td>FM-2235HY</td><td>2,210</td><td>3,470</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/clover8888/inaba20210910-3304-z.html" rel="nofollow" target="_blank" data-code="FM-2235HY" data-src="yahoo">402,956円</a><small>本体・6件</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/tac-online/fm-2235hy.html" rel="nofollow" target="_blank" data-code="FM-2235HY" data-src="yahoo">536,824円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-2626SD</td><td>2,630</td><td>2,630</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib34-fm2626sda.html" rel="nofollow" target="_blank" data-code="FM-2626SD" data-src="yahoo">259,290円</a><small>本体・13件・地域限定なら239,580円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/wasou/fm-2626sd-s.html" rel="nofollow" target="_blank" data-code="FM-2626SD" data-src="yahoo">239,580円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-2626HD</td><td>2,630</td><td>2,630</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib34-fm2626hda.html" rel="nofollow" target="_blank" data-code="FM-2626HD" data-src="yahoo">280,690円</a><small>本体・13件・地域限定なら259,380円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/wasou/fm-2626hd-s.html" rel="nofollow" target="_blank" data-code="FM-2626HD" data-src="yahoo">259,380円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-2630SD</td><td>2,630</td><td>3,050</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib34-fm2630sda.html" rel="nofollow" target="_blank" data-code="FM-2630SD" data-src="yahoo">277,190円</a><small>本体・13件・地域限定なら256,080円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/wasou/fm-2630sd-s.html" rel="nofollow" target="_blank" data-code="FM-2630SD" data-src="yahoo">256,080円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-2630HD</td><td>2,630</td><td>3,050</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib34-fm2630hda.html" rel="nofollow" target="_blank" data-code="FM-2630HD" data-src="yahoo">297,190円</a><small>本体・11件・地域限定なら274,560円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/wasou/fm-2630hd-s.html" rel="nofollow" target="_blank" data-code="FM-2630HD" data-src="yahoo">274,560円</a><small>組立込・1件・地域限定</small></td></tr>
+          <tr><td>FM-2635SD</td><td>2,630</td><td>3,470</td><td>2,085</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-gstyle/ib34-fm2635sd.html" rel="nofollow" target="_blank" data-code="FM-2635SD" data-src="yahoo">295,689円</a><small>本体・19件・地域限定なら273,240円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-tama/10001952.html" rel="nofollow" target="_blank" data-code="FM-2635SD" data-src="yahoo">431,200円</a><small>組立込・2件・地域限定なら273,240円〜</small></td></tr>
+          <tr><td>FM-2635HD</td><td>2,630</td><td>3,470</td><td>2,385</td><td class="pc"><a class="pc-link" href="https://store.shopping.yahoo.co.jp/sjg-f/ib34-fm2635hd.html" rel="nofollow" target="_blank" data-code="FM-2635HD" data-src="yahoo">321,490円</a><small>本体・19件・地域限定なら297,000円〜</small><a class="pc-link" href="https://store.shopping.yahoo.co.jp/ex-tama/10001953.html" rel="nofollow" target="_blank" data-code="FM-2635HD" data-src="yahoo">464,800円</a><small>組立込・2件・地域限定なら297,000円〜</small></td></tr>
         </tbody>
       </table>
-<p class="note">全 31 型番を掲載しています。寸法は本体の外寸（mm）です。実際の設置高さは、基礎ブロック分（基本 高さ約10cm）を足した値になります。</p>
+<p class="note">全 31 型番を掲載しています。寸法は本体の外寸（mm）です。実際の設置高さは、基礎ブロック分（基本 高さ約10cm）を足した値になります。実売の最安は、Yahoo!ショッピングに出品されているもののうち、型番が一致するものの最安値です（同じ型番で多雪型・豪雪型が選べるものは一般型。2026-12-07 時点、税込）。全国に配送できる出品から出し、地域限定の出品のほうが安いときは添えています。送料は出品ごとに異なります。工事を一緒に頼むことが条件の値段は含みません。価格のリンクは各販売店の商品ページです。</p>
+<p class="note pc-credit"><!-- Begin Yahoo! JAPAN Web Services Attribution Snippet -->
+<span style="margin:15px 15px 15px 15px"><a href="https://developer.yahoo.co.jp/sitemap/">Webサービス by Yahoo! JAPAN</a></span>
+<!-- End Yahoo! JAPAN Web Services Attribution Snippet --></p>
 
         <h2>設置にあたって</h2>
 

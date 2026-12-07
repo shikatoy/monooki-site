@@ -36,6 +36,7 @@
     if (c.indexOf(' aff-quiz ') >= 0) return 'quiz_result';  /* 診断の結果 */
     if (c.indexOf(' hero-photo ') >= 0) return 'hero_photo'; /* 製品ページの写真 */
     if (c.indexOf(' shop ') >= 0) return 'product_exit';     /* 製品ページの出口 */
+    if (c.indexOf(' pc-link ') >= 0) return 'price_cell';    /* サイズ表の実売価格（2026-12-07） */
     if (a.closest && a.closest('.rel-ad-list')) return 'article_tail';
     return 'other';
   }
@@ -61,8 +62,13 @@
     try {
       var t = e.target;
       var a = (t && t.closest) ? t.closest('a[href]') : null;
-      if (!a || !/valuecommerce\.com/.test(a.href)) return;
-      var d = adDest(a.href);
+      if (!a) return;
+      var isPrice = (' ' + (a.getAttribute('class') || '') + ' ').indexOf(' pc-link ') >= 0;
+      if (!isPrice && !/valuecommerce\.com/.test(a.href)) return;
+      var d = isPrice
+        ? { series: (a.getAttribute('data-code') || '').slice(0, 100),
+            cat: a.getAttribute('data-src') === 'yahoo' ? 'yh' : 'rk' }
+        : adDest(a.href);
       gtag('event', 'affiliate_click', {
         page_path: location.pathname,
         page_type: adPageType(location.pathname),
@@ -1654,6 +1660,10 @@ const PRODUCT_PAGES = {
    スキーマ: { date:'YYYY-MM-DD', tag:'分類ラベル', title:'題', lead:'導入文（1〜2文）', url:'articles/スラッグ.html' }
    合わせて articles/index.html・sitemap.xml・llms.txt にも追記すること。 */
 const ARTICLES = [
+  { date:'2026-12-07', tag:'設置の実務',
+    title:'物置に確認申請や固定資産税は要る？ 寸法と基礎で分かれる',
+    lead:'物置に建築確認と固定資産税がかかるかは、物差しが別です。確認申請は国が「人が入らない物置は建築物ではない」とし、寸法の線は自治体ごとに違います。',
+    url:'articles/monooki-kakunin-shinsei-koteishisanzei.html' },
   { date:'2026-10-19', tag:'選び方',
     title:'雪の多い地域向けにすると、物置の寸法は変わるのか',
     lead:'一般型から多雪型・豪雪型に変えると、間口や高さは変わるのか。3社の公式ページでは寸法は変わりませんでした。',
