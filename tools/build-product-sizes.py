@@ -143,6 +143,12 @@ def _price_note(meta, srcs):
     # 提携リンクかどうかで文を変える。提携していないのに「広告」と書かない（2026-12-07）
     if True in _AFF_SEEN:
         note += "価格のリンクは提携リンク（<b>広告</b>）です。"
+        # バリューコマースの表示計測の画像。MyLink は1本ごとに付けるが、
+        # 価格リンクは1ページに最大70本ほどあるので、ページに1つだけ置く（2026-12-08）
+        vc = AFF.get("yahoo_vc") or {}
+        if vc.get("sid") and vc.get("pid"):
+            note += ('<img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=%s&amp;pid=%s" '
+                     'height="1" width="0" border="0" alt="">' % (vc["sid"], vc["pid"]))
     else:
         note += "価格のリンクは各販売店の商品ページです。"
     cr = []
