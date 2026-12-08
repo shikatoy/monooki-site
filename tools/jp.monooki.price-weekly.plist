@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>jp.monooki.price-weekly</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>-lc</string>
+    <!-- スクリプトを実行せず bash に読ませる（jp.monooki.daily-check と同じ理由。
+         ~/Documents 配下は com.apple.provenance が付き、launchd から直接 exec すると弾かれる） -->
+    <string>bash "$HOME/Documents/monooki-site/tools/price-weekly.sh"</string>
+  </array>
+
+  <!-- 毎週月曜 6:07。取得に約40分。Mac が眠っていて逃したときは、起きたあとに1回走る -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Weekday</key><integer>1</integer>
+    <key>Hour</key><integer>6</integer>
+    <key>Minute</key><integer>7</integer>
+  </dict>
+
+  <key>RunAtLoad</key>
+  <false/>
+
+  <key>StandardOutPath</key>
+  <string>/tmp/monooki-price-weekly.out</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/monooki-price-weekly.err</string>
+</dict>
+</plist>

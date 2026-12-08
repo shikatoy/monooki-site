@@ -167,7 +167,8 @@ def main():
             # 行き先がカテゴリ全体の一覧になっていて、目当ての機種に着かないため。
             # エルモシャッターのページは、ここでエルモの写真（YDMO320071）も一緒に外れる。
             # 扉の形が違う機種の写真が「エルモシャッター」として出ていた（2026-10-19）
-            s = re.sub(r'<a[^>]*ck\.jp\.ap\.valuecommerce[^>]*>.*?</a>\s*', "", s, flags=re.S)
+            # サイズ表の価格リンク（a.pc-link）は build-product-sizes.py のものなので外さない
+            s = re.sub(r'<a(?![^>]*pc-link)[^>]*ck\.jp\.ap\.valuecommerce[^>]*>.*?</a>\s*', "", s, flags=re.S)
             if 'class="shop-none"' not in s and '<aside class="cta">' in s:
                 s = s.replace('<aside class="cta">', BEG + NOTE + END + "\n\n        " +
                               '<aside class="cta">', 1)
@@ -188,10 +189,13 @@ def main():
         href = vc(dest_url(cat, code))
 
         # 既にあるリンクは href を差し替える（写真はそのまま）
-        n = len(re.findall(r'href="//ck\.jp\.ap\.valuecommerce\.com[^"]*"', s))
+        # サイズ表の価格リンク（a.pc-link）は型番ごとに行き先が違うので触らない。
+        # 2026-12-07 の公開では、ここが価格リンク 1,415 本の行き先を
+        # すべてシリーズの一覧に書き換えていた（2026-12-08 に直した）
+        OURS = r'(<a\b(?![^>]*pc-link)[^>]*?)href="//ck\.jp\.ap\.valuecommerce\.com[^"]*"'
+        n = len(re.findall(OURS, s))
         if n:
-            s = re.sub(r'href="//ck\.jp\.ap\.valuecommerce\.com[^"]*"',
-                       'href="%s"' % href.replace("\\", "\\\\"), s)
+            s = re.sub(OURS, lambda m: m.group(1) + 'href="%s"' % href, s)
             note = "href を %d 本そろえた" % n
             # 文言もそろえる（2026-10-30）。
             # それまで href だけ差し替えていたため、文言の決まりを直しても

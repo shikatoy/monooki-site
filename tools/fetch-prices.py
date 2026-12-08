@@ -345,7 +345,7 @@ def main():
           % (sum(stats.values()), "（%d 型番中、途中で打ち切り）" % len(rows) if stopped else "",
              stats["ok"], stats["none"], stats["error"]))
     report(data)
-    return 0
+    return 3 if stopped else 0          # 打ち切ったことを price-weekly.sh に伝える
 
 
 if __name__ == "__main__":

@@ -109,6 +109,21 @@ if compgen -G "$REPO/.git/index.lock*" >/dev/null; then
     echo "[中止] .git/index.lock を消せませんでした。手で削除してください。"; exit 1; }
 fi
 
+# 実売価格が古くなっていないか（2026-12-08）
+# 週次の自動更新（tools/price-weekly.sh）が止まっていても、ページは前の価格のまま出つづけ、
+# 注記の「○月○日時点」だけが古くなる。14日を超えたら知らせる（公開は止めない）
+python3 - "$REPO/data/prices.json" <<'PY' || true
+import datetime, json, sys
+try:
+    d = json.load(open(sys.argv[1]))["_meta"]["fetched_at"]
+except Exception:
+    sys.exit(0)
+age = (datetime.date.today() - datetime.date.fromisoformat(d)).days
+if age > 14:
+    print("[警告] 実売価格が %d 日前（%s）のままです。週次の自動更新が止まっていないか、"
+          "tools/price-weekly.log を見てください。" % (age, d))
+PY
+
 CHANGED=$(git status --porcelain -- "${TARGETS[@]}")
 # push していないコミットの数。push に失敗した回の取り残しを拾う
 AHEAD=$(git rev-list --count '@{u}..HEAD' 2>/dev/null || echo 0)

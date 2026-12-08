@@ -92,7 +92,13 @@ def load_prices():
     if not os.path.exists(PRICES_PATH):
         return {}, {}
     j = json.load(io.open(PRICES_PATH, encoding="utf-8"))
-    return j.get("codes") or {}, j.get("_meta") or {}
+    meta = j.get("_meta") or {}
+    # 注記に「○月○日時点」と書くので、その日に取れた型番だけ出す（2026-12-08）
+    # 取得に失敗した型番は前回の値が残っているが、日付が違うので載せない
+    day = meta.get("fetched_at")
+    codes = {c: e for c, e in (j.get("codes") or {}).items()
+             if not day or e.get("fetched") == day}
+    return codes, meta
 
 
 def _yen(v):
