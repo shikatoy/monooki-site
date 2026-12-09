@@ -50,6 +50,15 @@ def count_products():
     return len(re.findall(r"id:'[^']+'", blk))
 
 
+def count_codes():
+    """掲載している型番の総数。手で書いた「全1,117型番」が残っていた（2026-12-09）"""
+    import importlib.util
+    sp = importlib.util.spec_from_file_location(
+        "c", os.path.join(os.path.dirname(os.path.abspath(__file__)), "_common_page.py"))
+    c = importlib.util.module_from_spec(sp); sp.loader.exec_module(c)
+    return format(sum(len(p["sizes"]) for p in c.load_products()), ",")
+
+
 def check_log():
     """更新履歴に、この表に無い廃盤・入替が増えていないか見る。
        台帳は 2026-10-16 に index.html から data/update-log.json へ移した"""
@@ -222,7 +231,7 @@ def build():
         <tr><td class="l">タクボ</td><td class="l">公式インフォメーションに、生産終了・廃番の告知が見当たらない。新製品の発表はあるが、旧機種を置き換えるとは書かれていない</td></tr>
       </tbody>
     </table>
-    <p class="sec-p">そのため、いま使っている物置が現行かどうかは、<b>メーカーの現行ラインアップに載っているかどうかで見るのが確実</b>です。イナバの場合は、載っていても「※在庫限り※」と添えられていれば、そこで終わります。型番から引くなら<a href="codes.html">型番から探す</a>に3社の全1,117型番を並べています。ここに無ければ、生産が終わっている可能性があります。</p>
+    <p class="sec-p">そのため、いま使っている物置が現行かどうかは、<b>メーカーの現行ラインアップに載っているかどうかで見るのが確実</b>です。イナバの場合は、載っていても「※在庫限り※」と添えられていれば、そこで終わります。型番から引くなら<a href="codes.html">型番から探す</a>に3社の全<span data-claim="codes_all">%(ncodes)s</span>型番を並べています。ここに無ければ、生産が終わっている可能性があります。</p>
 
     <div class="cta">
       <p class="cta-label">Next — 次に</p>
@@ -253,7 +262,7 @@ def build():
 
 </body>
 </html>
-""" % dict(h1=esc(h1), site=NAME, desc=esc(desc), url=url, siteurl=SITE, nprod=count_products(),
+""" % dict(h1=esc(h1), site=NAME, desc=esc(desc), url=url, siteurl=SITE, nprod=count_products(), ncodes=count_codes(),
            style=style, extra=EXTRA,
            coll=json.dumps(coll, ensure_ascii=False, indent=2),
            crumb=json.dumps(crumb, ensure_ascii=False, indent=2),
