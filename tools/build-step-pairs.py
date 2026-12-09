@@ -58,7 +58,7 @@ def steps(szs, ax, fixed):
             rec = out[(a, b)]
             rec[0] += 1
             if ax != "h":
-                dz = area(sb["w"], sb["d"]) - area(sa["w"], sa["d"])
+                dz = area(sb["bw"], sb["bd"]) - area(sa["bw"], sa["bd"])   # 床面積は本体で
                 rec[1] = dz if rec[1] is None else min(rec[1], dz)
                 rec[2] = dz if rec[2] is None else max(rec[2], dz)
     return out
@@ -120,7 +120,9 @@ def table(ax, jp, rows):
 
 
 def section(p):
-    szs = [dict(code=c, w=w, d=d, h=h) for c, w, d, h in p["sizes"]]
+    body = C.load_body()
+    szs = [dict(code=c, w=w, d=d, h=h, bw=body.get(c, (w, d))[0], bd=body.get(c, (w, d))[1])
+           for c, w, d, h in p["sizes"]]
     blocks, total, got = [], 0, set()
     for ax, jp, fixed in AX:
         raw = steps(szs, ax, fixed)

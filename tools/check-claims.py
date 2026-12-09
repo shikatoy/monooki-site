@@ -130,11 +130,14 @@ def expected(cid, rows):
     if m:
         k, v = m.group(1), int(m.group(2))
         return len({r["maker"] for r in rows if r[k] == v})
-    # 確認申請・固定資産税の記事（2026-12-07）。外寸で当てはめる
+    # 確認申請・固定資産税の記事（2026-12-07）。本体（土台回り）の寸法で当てはめる。
+    # 床面積や「奥行1m」は建物の本体の話なので、屋根の出は含めない（2026-12-09）
     if cid in ("law_nagano", "law_kagawa", "area_over10"):
         n = 0
+        body = C.load_body()
         for p in C.load_products():
             for code, w, d, h in p["sizes"]:
+                w, d = body.get(code, (w, d))
                 if cid == "law_nagano":
                     ok = (d <= 1000 and h <= 2300 and w * d <= 5000000) or h <= 1400
                 elif cid == "law_kagawa":

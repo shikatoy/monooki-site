@@ -77,7 +77,7 @@ def block(p, rows):
         "<th class=\"l\">他社のシリーズ</th><th class=\"l\">%s のいちばん近い型番</th>"
         "<th class=\"l\">相手のいちばん近い型番</th><th>重なる組</th>"
         "</tr></thead><tbody>%s</tbody></table></div>\n"
-        "        <p class=\"note\">寸法は本体の外寸（mm、間口×奥行×高さ）です。"
+        "        <p class=\"note\">寸法は間口と奥行が屋根を含む外形（mm、間口×奥行×高さ）です。"
         "扉の形や有効開口は別なので、置き換えられるという意味ではありません。"
         "「重なる組」は、この許容差に収まる型番の組み合わせの数です。</p>\n"
         % (TOL_WD, TOL_H, C.esc(p["name"]), "".join(tr)))

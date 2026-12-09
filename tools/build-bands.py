@@ -86,8 +86,8 @@ def area_line(rows):
     ar = sorted({r["w"] * r["d"] / 1e6 for r in rows})
     lo, hi = ar[0], ar[-1]
     if abs(hi - lo) < 0.005:
-        return "本体の外寸から計算した設置面積は <b>約%.2f ㎡</b> です。" % lo
-    return ("本体の外寸から計算した設置面積は <b>約%.2f〜%.2f ㎡</b> です。" % (lo, hi))
+        return "屋根を含む外形から計算した設置面積は <b>約%.2f ㎡</b> です。" % lo
+    return ("屋根を含む外形から計算した設置面積は <b>約%.2f〜%.2f ㎡</b> です。" % (lo, hi))
 
 
 def missing_line(key, mks, by_maker):
@@ -231,7 +231,7 @@ def build():
       <a class="cta-btn" href="../#shindan">診断をはじめる <span class="arrow">→</span></a>
     </div>
 
-    <p class="fine">この一覧は<b>物置のみ</b>です。車庫・ガレージ・バイク保管庫は含めていません。寸法は各メーカーの公表値をもとにしています。内寸は梁下などの一番低いところ、開口の高さは扉のところで測った値のため、開口の高さが内寸の高さを上回る型番があります（公式の表記どおりです）。本体の下には基礎用コンクリートブロック（基本 高さ約10cm）を敷くため、実際の高さは「本体高さ＋約10cm」になります。ご購入前に必ず公式サイト・最新カタログでご確認ください。</p>
+    <p class="fine">この一覧は<b>物置のみ</b>です。車庫・ガレージ・バイク保管庫は含めていません。寸法は各メーカーの公表値（間口・奥行は屋根を含む外形）をもとにしています。内寸は梁下などの一番低いところ、開口の高さは扉のところで測った値のため、開口の高さが内寸の高さを上回る型番があります（公式の表記どおりです）。本体の下には基礎用コンクリートブロック（基本 高さ約10cm）を敷くため、実際の高さは「本体高さ＋約10cm」になります。ご購入前に必ず公式サイト・最新カタログでご確認ください。</p>
     <p class="fine">シリーズ名の横の<b>「広告」</b>は販売店（エクスショップ）への提携リンクで、そこから購入・お見積もりがあった場合に紹介料が支払われることがあります。並べる順は<b>型番の多い順</b>で、紹介料では変えていません。販売店に取り扱いの無いシリーズには付きません。くわしくは<a href="../about.html">運営者情報</a>に記しています。</p>
 
     <div class="links">
@@ -271,6 +271,38 @@ def build():
     json.dump(cards, open(os.path.join(HERE, "_bands.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     print("[サイズ帯] %d ページ" % len(bands))
+
+    # 条件（2メーカー・5型番以上）を満たさなくなった帯のページ（2026-12-09）。
+    # 消すと外から来た人が404になるので、近い帯への案内に差し替え、noindex にする
+    # （サイトマップは noindex のページを自動で外す）
+    import glob, re as _re
+    live = {c["slug"] for c in cards}
+    gone = 0
+    for path in sorted(glob.glob(os.path.join(OUTD, "band-w*-d*.html"))):
+        slug = os.path.basename(path)[:-5]
+        if slug in live:
+            continue
+        mw, md = (int(x) * 10 for x in _re.match(r"band-w(\d+)-d(\d+)", slug).groups())
+        near = sorted(cards, key=lambda c: abs(int(c["slug"].split("-")[1][1:]) * 10 - mw)
+                      + abs(int(c["slug"].split("-")[2][1:]) * 10 - md))[:3]
+        title = band_name(mw, md) + " の物置"
+        body = ('<p>この寸法帯の一覧は、掲載の条件（2メーカー・5型番以上）を満たさなくなったため、'
+                '近い寸法帯にまとめました。</p><ul>%s</ul>'
+                '<p><a href="./">寸法から探す</a>から、置き場所の間口・奥行で探し直せます。</p>'
+                % "".join('<li><a href="%s.html">%s（%dメーカー %d型番）</a></li>'
+                          % (c["slug"], C.esc(c["title"]), c["nm"], c["n"]) for c in near))
+        url = C.SITE + "size/" + slug + ".html"
+        html = C.shell(title, title + "の一覧は、近い寸法帯にまとめました。", url, "../",
+                       '<a href="../">トップ</a><span>/</span><a href="./">寸法から探す</a><span>/</span>'
+                       + C.esc(title), body, style, [])
+        html = html.replace('<meta charset="UTF-8">',
+                            '<meta charset="UTF-8">\n<meta name="robots" content="noindex,follow">', 1)
+        old = open(path, encoding="utf-8").read()
+        if old != html:
+            open(path, "w", encoding="utf-8").write(html)
+        gone += 1
+    if gone:
+        print("[サイズ帯] 条件を外れた帯 %d ページを、近い帯への案内にしました" % gone)
     return cards
 
 

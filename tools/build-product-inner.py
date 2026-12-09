@@ -18,7 +18,7 @@ C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
 START = "<!-- INNER_START -->"
 END = "<!-- INNER_END -->"
 # 外形寸法の表のすぐ下の注記。この段落の直後に差し込む
-AFTER = re.compile(r'<p class="note">[^<]*寸法は本体の外寸（mm）です。.*?</p>', re.S)
+AFTER = re.compile(r'<p class="note">[^<]*寸法は(?:本体の外寸（mm）|間口と奥行が屋根を含む外形（mm）)です。.*?</p>', re.S)
 
 
 def fmt(v):

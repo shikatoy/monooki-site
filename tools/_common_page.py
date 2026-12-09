@@ -127,6 +127,15 @@ def load_products():
     return out
 
 
+def load_body():
+    """本体（土台回り）の間口・奥行 {型番: (間口, 奥行)}。床面積と法令の線はこちらで計算する。
+    PRODUCTS の w・d は 2026-12-09 から屋根を含む外形（置けるかの判定に使う）"""
+    import json as _json
+    path = os.path.join(ROOT, "data", "body-dims.json")
+    j = _json.load(open(path, encoding="utf-8"))
+    return {k: tuple(v) for k, v in j["codes"].items()}
+
+
 def load_inner():
     """index.html の INNER を読む。型番 → (内寸W, 内寸D, 内寸H, 開口W, 開口H)。
     外形寸法は PRODUCTS 側。ここに無い型番は、公式に内寸が見当たらないもの。"""
