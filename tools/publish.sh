@@ -10,7 +10,7 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # ここに無いものは、commit されてもサイトに上がらない（過去に products/ と about.html が漏れた）
 TARGETS=(index.html about.html privacy.html contact.html \
          articles products images size data assets \
-         sitemap.xml sitemap.txt llms.txt robots.txt CNAME tools .gitignore)
+         sitemap.xml sitemap.txt llms.txt robots.txt CNAME tools .gitignore code)
 
 cd "$REPO" 2>/dev/null || { echo "[中止] リポジトリが見つかりません: $REPO"; exit 1; }
 MSG="${1:-site: 記事とデータを更新 $(date '+%Y-%m-%d')}"
@@ -22,6 +22,8 @@ python3 "$REPO/tools/build-product-head.py" || { echo "[中止] 製品ページ�
 # 製品ページ下部のナビ（比較に追加のID・メーカー公式の飛び先）をそろえる
 # ひな形を複製して作る作りなので、ここで上書きしないと前の製品の値が残る
 python3 "$REPO/tools/build-product-nav.py" || { echo "[中止] 製品ページのナビの生成に失敗しました。上の理由を直してから公開してください。"; exit 1; }
+# 型番ページ（2026-12-12）。製品ページのサイズ表と型番索引が、ここで作ったページへリンクするので先に作る
+python3 "$REPO/tools/build-code-pages.py" || { echo "[中止] 型番ページの生成に失敗しました。"; exit 1; }
 python3 "$REPO/tools/build-product-sizes.py" || { echo "[中止] 製品ページのサイズ表の生成に失敗しました。上の理由を直してから公開してください。"; exit 1; }
 python3 "$REPO/tools/build-product-spec.py" || { echo "[中止] 製品ページの仕様・特徴の生成に失敗しました。上の理由を直してから公開してください。"; exit 1; }
 python3 "$REPO/tools/build-product-inner.py" || echo "[警告] 内寸と開口部の表の生成に失敗しました（続行します）"

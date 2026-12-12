@@ -16,6 +16,14 @@ C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
 OUT = os.path.join(C.ROOT, "products", "codes.html")
 
 
+
+def _code_link(c):
+    """型番ページ（code/<型番>.html）があれば、型番をそこへのリンクにする（2026-12-12）"""
+    sl = re.sub(r"[^A-Za-z0-9_-]", "_", c.replace("+", "_"))
+    if os.path.exists(os.path.join(C.ROOT, "code", sl + ".html")):
+        return '<a href="../code/%s.html">%s</a>' % (sl, c)
+    return c
+
 def build():
     prods = C.load_products()
     LOAD = C.floor_load()
@@ -52,7 +60,7 @@ def build():
         kg = all(c in LOAD for c, *_ in p["sizes"])
         rows = "".join(
             '<tr><td class="l m">%s</td><td>%s</td><td>%s</td><td>%s</td>%s</tr>'
-            % (C.esc(c), "{:,}".format(w), "{:,}".format(d), "{:,}".format(h),
+            % (_code_link(C.esc(c)), "{:,}".format(w), "{:,}".format(d), "{:,}".format(h),
                ('<td>%skg</td>' % "{:,}".format(LOAD[c])) if kg else "")
             for c, w, d, h in sorted(p["sizes"], key=lambda s: s[0]))
         inner = ""

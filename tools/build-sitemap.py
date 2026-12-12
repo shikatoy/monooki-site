@@ -27,6 +27,7 @@ RULES = [
     ("products/*.html",         "0.7", "monthly"),
     ("size/index.html",         "0.8", "weekly"),
     ("size/*.html",             "0.8", "monthly"),
+    ("code/*.html",             "0.6", "weekly"),   # 型番ページ（2026-12-12。価格を週1で取り直す）
     ("about.html",              "0.3", "yearly"),
     ("contact.html",            "0.3", "yearly"),
     ("privacy.html",            "0.3", "yearly"),

@@ -167,6 +167,14 @@ def _price_note(meta, srcs):
     return note + '</p>\n<p class="note pc-credit">' + "　".join(cr)
 
 
+def _code_link(c, up="../"):
+    """型番ページ（code/<型番>.html）があれば、型番をそこへのリンクにする（2026-12-12）"""
+    sl = re.sub(r"[^A-Za-z0-9_-]", "_", c.replace("+", "_"))
+    if os.path.exists(os.path.join(ROOT, "code", sl + ".html")):
+        return '<a href="%scode/%s.html">%s</a>' % (up, sl, c)
+    return c
+
+
 def _table(sizes, kg, prices=None):
     """サイズ表のHTML。kg が渡ったときだけ床耐荷重の列、prices が渡ったときだけ価格の列を足す。"""
     cols = '<th>型番</th><th>間口 W</th><th>奥行 D</th><th>高さ H</th>'
@@ -177,7 +185,7 @@ def _table(sizes, kg, prices=None):
     rows = []
     for c, w, d, h in sorted(sizes, key=lambda x: (x[1], x[2], x[3])):
         tds = ("<td>%s</td><td>%s</td><td>%s</td><td>%s</td>"
-               % (c, format(w, ","), format(d, ","), format(h, ",")))
+               % (_code_link(c), format(w, ","), format(d, ","), format(h, ",")))
         if kg:
             tds += "<td>%skg</td>" % format(kg[c], ",")
         if prices:
