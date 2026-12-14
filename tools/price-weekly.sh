@@ -30,7 +30,7 @@ notify() {   # Mac の通知に出す（失敗しても続ける）
 stop() {     # 理由をログと通知に出して終わる
   echo "[中止] $1"
   notify "止まりました：$1"
-  rmdir "$LOCK" 2>/dev/null
+  rmdir "${LOCK}" 2>/dev/null
   exit 1
 }
 
@@ -40,7 +40,9 @@ echo ""
 echo "===== $(date '+%Y-%m-%d %H:%M:%S') 開始$( [ $DRY = 1 ] && echo '（確認だけ）') ====="
 
 # 二重に走らないように
-mkdir "$LOCK" 2>/dev/null || { echo "[中止] 前回の実行がまだ終わっていません（$LOCK）"; exit 1; }
+mkdir "${LOCK}" 2>/dev/null || { echo "[中止] 前回の実行がまだ終わっていません（${LOCK}）"; exit 1; }
+# 途中で落ちても鍵が残らないように（12/14 は鍵が残り、次の回が止まるところだった）
+trap 'rmdir "${LOCK}" 2>/dev/null' EXIT
 
 command -v python3 >/dev/null || stop "python3 が見つかりません"
 command -v git >/dev/null || stop "git が見つかりません"
@@ -57,7 +59,7 @@ if [ $DRY = 1 ]; then
   python3 tools/fetch-prices.py --report
   echo "[確認] 準備はできています。取得と公開は飛ばしました。"
   notify "確認だけ：準備はできています"
-  rmdir "$LOCK"; exit 0
+  rmdir "${LOCK}"; exit 0
 fi
 
 # 価格の載る型番の数（その日に取れて、価格があるもの。build-product-sizes.py と同じ数え方）
@@ -72,9 +74,9 @@ BEFORE=$(count)
 
 python3 tools/fetch-prices.py
 RC=$?
-if [ $RC -ne 0 ]; then
+if [ ${RC} -ne 0 ]; then
   git checkout -- data/prices.json 2>/dev/null
-  [ $RC -eq 3 ] && stop "回数の上限で途中で打ち切りました。今週は公開しません"
+  [ ${RC} -eq 3 ] && stop "回数の上限で途中で打ち切りました。今週は公開しません"
   stop "価格の取得に失敗しました"
 fi
 
@@ -85,14 +87,14 @@ import json,datetime
 j=json.load(open('data/prices.json'))
 print(sum(1 for e in j['codes'].values() if e.get('status')=='error'),
       int(j['_meta'].get('fetched_at')==datetime.date.today().isoformat()))")"
-echo "[確認] 価格のある型番 $BEFORE → $AFTER／エラー $ERR"
-if [ "$TODAY" != "1" ] || [ "$AFTER" -lt $(( BEFORE * 9 / 10 )) ] || [ "$ERR" -gt 60 ]; then
+echo "[確認] 価格のある型番 ${BEFORE} → ${AFTER}／エラー ${ERR}"
+if [ "${TODAY}" != "1" ] || [ "${AFTER}" -lt $(( BEFORE * 9 / 10 )) ] || [ "${ERR}" -gt 60 ]; then
   git checkout -- data/prices.json 2>/dev/null
-  stop "取得の結果がおかしいので公開しません（価格のある型番 $BEFORE → $AFTER、エラー $ERR）"
+  stop "取得の結果がおかしいので公開しません（価格のある型番 ${BEFORE} → ${AFTER}、エラー ${ERR}）"
 fi
 
 bash tools/publish.sh "site: 実売価格を更新 $(date '+%Y-%m-%d')" || stop "publish.sh で止まりました。ログを見てください"
 
 echo "===== $(date '+%Y-%m-%d %H:%M:%S') 完了 ====="
-notify "公開しました（価格のある型番 $AFTER）"
-rmdir "$LOCK"
+notify "公開しました（価格のある型番 ${AFTER}）"
+rmdir "${LOCK}"
