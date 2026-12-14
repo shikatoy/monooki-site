@@ -21,15 +21,21 @@ ITEMS = [
          after="ナイソー SMX／como lite SML型（どちらも2026年9月1日発売）",
          after_url="inaba-nyso-smx.html",
          src="イナバ（稲葉製作所）公式ニュース「新製品『ナイソー』SMX型・『como lite』SML型発売および"
-             "『ナイソー』SMK型生産終了のお知らせ」（2026年7月6日付）", checked="2026-10-19"),
+             "『ナイソー』SMK型生産終了のお知らせ」（2026年7月6日付）", checked="2026-10-19",
+         alts=("i-smx", "i-sml"), alts_note=""),
     dict(name="ヨド蔵MD／ヨド蔵SA（品番DZB）", maker="ヨドコウ", kubun="断熱物置",
          state="2024年3月末の受注をもって生産終了",
          after="未発表（現行ラインアップに後継の断熱物置の掲載なし）", after_url="",
-         src="ヨドコウ公式の廃番案内（2024年1月付）", checked="2026-07-09"),
+         src="ヨドコウ公式の廃番案内（2024年1月付）", checked="2026-07-09",
+         alts=("i-smx", "i-sml", "i-kmw", "i-fp"),
+         alts_note="ヨドコウ・タクボの現行ラインアップには、断熱材の入ったシリーズが見当たりません。"
+                   "3社の現行で断熱材が入っているのは、イナバの次の4シリーズです（ナイソーシスターは屋根裏と扉、"
+                   "フォルタプラスは内壁と天井に断熱材）。"),
     dict(name="ネクスタ", maker="イナバ", kubun="中型・大型",
          state="フォルタへ全面切替済み",
          after="フォルタ", after_url="inaba-forta.html",
-         src="イナバ（稲葉製作所）公式発表（2021年5月）", checked="2026-07-09"),
+         src="イナバ（稲葉製作所）公式発表（2021年5月）", checked="2026-07-09",
+         alts=("i-fs",), alts_note=""),
 ]
 
 
@@ -115,6 +121,47 @@ EXTRA = """
 </style>"""
 
 
+def alts_block(it):
+    """いま選べる機種。寸法は屋根を含む外形、価格は data/prices.json（週1で取り直し）。2026-12-12"""
+    ids = it.get("alts") or ()
+    if not ids:
+        return ""
+    import importlib.util
+    here = os.path.dirname(os.path.abspath(__file__))
+    sp = importlib.util.spec_from_file_location("c", os.path.join(here, "_common_page.py"))
+    c = importlib.util.module_from_spec(sp); sp.loader.exec_module(c)
+    pr, day = {}, ""
+    pp = os.path.join(ROOT, "data", "prices.json")
+    if os.path.exists(pp):
+        j = json.load(open(pp, encoding="utf-8"))
+        day = (j.get("_meta") or {}).get("fetched_at", "")
+        pr = {k: v for k, v in (j.get("codes") or {}).items() if v.get("fetched") == day}
+    rows = []
+    for p in c.load_products():
+        if p["id"] not in ids:
+            continue
+        ws = [x[1] for x in p["sizes"]]; ds = [x[2] for x in p["sizes"]]
+        los = []
+        for code, *_ in p["sizes"]:
+            e = pr.get(code) or {}
+            b = e.get("body") or e.get("body_lim")
+            if b:
+                los.append(b["min"])
+        price = ("%s〜%s円" % (format(min(los), ","), format(max(los), ","))) if los else "—"
+        name = ('<a href="%s">%s</a>' % (os.path.basename(p["page"]), esc(p["name"]))
+                if p.get("page") else esc(p["name"]))
+        rows.append('<tr><td class="l">%s</td><td>%s〜%s × %s〜%s</td><td>%d</td><td>%s</td></tr>'
+                    % (name, format(min(ws), ","), format(max(ws), ","), format(min(ds), ","),
+                       format(max(ds), ","), len(p["sizes"]), price))
+    return ('<p class="sec-p"><b>いま選べる機種</b>　%s</p>'
+            '<div class="table-wrap"><table class="tbl"><thead><tr><th class="l">シリーズ</th>'
+            '<th>間口 × 奥行（mm、屋根を含む）</th><th>型番数</th><th>実売の最安の幅</th></tr></thead>'
+            '<tbody>%s</tbody></table></div>'
+            '<p class="sec-p" style="font-size:12px">実売の最安の幅は、型番ごとの最安（Yahoo!ショッピング、本体のみ、%s 時点、税込）の'
+            'いちばん安い型番からいちばん高い型番までです。型番ごとの価格は各製品ページにあります。</p>'
+            % (esc(it.get("alts_note", "")), "".join(rows), day))
+
+
 def build():
     style = load_style()
     url = SITE + "products/discontinued.html"
@@ -146,6 +193,7 @@ def build():
                    '</dl></div>'
                    % (esc(it["name"]), esc(it["maker"]), esc(it["kubun"]),
                       esc(it["state"]), after, esc(it["src"]), esc(it["checked"])))
+        blocks += alts_block(it)
 
     html = """<!DOCTYPE html>
 <html lang="ja">

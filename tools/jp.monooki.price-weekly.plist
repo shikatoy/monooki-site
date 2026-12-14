@@ -5,13 +5,16 @@
   <key>Label</key>
   <string>jp.monooki.price-weekly</string>
 
+  <!-- 2026-12-14 に変更：bash で直接動かすと、~/Documents が macOS のプライバシー保護で
+       読めず「Operation not permitted」（終了コード126）で止まった。
+       ターミナルで入口のファイルを開くだけにする。ターミナルには書類フォルダの許可がある。
+       入口のファイルは書類フォルダの外（~/Library/Scripts）に置く -->
   <key>ProgramArguments</key>
   <array>
-    <string>/bin/bash</string>
-    <string>-lc</string>
-    <!-- スクリプトを実行せず bash に読ませる（jp.monooki.daily-check と同じ理由。
-         ~/Documents 配下は com.apple.provenance が付き、launchd から直接 exec すると弾かれる） -->
-    <string>bash "$HOME/Documents/monooki-site/tools/price-weekly.sh"</string>
+    <string>/usr/bin/open</string>
+    <string>-a</string>
+    <string>Terminal</string>
+    <string>/Users/yuta/Library/Scripts/monooki-price-weekly.command</string>
   </array>
 
   <!-- 毎週月曜 6:07。取得に約40分。Mac が眠っていて逃したときは、起きたあとに1回走る -->
