@@ -71,22 +71,43 @@ print(sum(1 for e in j['codes'].values() if e.get('fetched')==day
           and any(e.get(k) for k in ('body','install','body_lim','install_lim'))))" 2>/dev/null || echo 0
 }
 BEFORE=$(count)
+START=$(date '+%Y-%m-%d')
 
-python3 tools/fetch-prices.py
+# 取得のあいだ Mac が眠らないようにする（2026-12-24）。
+# 12/21 の回は途中で何度も眠り、1,141型番に52時間かかった。眠っているあいだの通信は
+# 時間切れになり（14型番がエラー）、終わったのが2日後だったため日付の確認で止まった。
+# caffeinate -i は「放っておかれて眠る」のを止める。蓋を閉じると眠るのは止められない
+KEEP=""
+command -v caffeinate >/dev/null && KEEP="caffeinate -i"
+
+${KEEP} python3 tools/fetch-prices.py
 RC=$?
+if [ ${RC} -eq 0 ]; then
+  # 通信の失敗で取れなかった型番だけ、1回だけ取り直す（--missing は前回「価格あり」でなかった型番）
+  NERR=$(python3 -c "
+import json
+print(sum(1 for e in json.load(open('data/prices.json'))['codes'].values() if e.get('status')=='error'))" 2>/dev/null || echo 0)
+  # 日をまたいでいたら取り直さない（取り直した型番だけ日付が変わり、ページに出る型番の日付がそろわなくなる）
+  if [ "${NERR}" -gt 0 ] && [ "$(date '+%Y-%m-%d')" = "${START}" ]; then
+    echo "[取り直し] 取れなかった ${NERR} 型番をもう一度取ります"
+    ${KEEP} python3 tools/fetch-prices.py --missing
+    RC=$?
+  fi
+fi
 if [ ${RC} -ne 0 ]; then
   git checkout -- data/prices.json 2>/dev/null
   [ ${RC} -eq 3 ] && stop "回数の上限で途中で打ち切りました。今週は公開しません"
   stop "価格の取得に失敗しました"
 fi
 
-# 取得の結果を確かめる。前回の9割を下回ったら、APIの不調として公開しない
+# 取得の結果を確かめる。前回の9割を下回ったら、APIの不調として公開しない。
+# 日付は「今日」ではなく、この回を始めた日以降かで見る（日をまたいで終わることがある。12/21 の回で止まった）
 AFTER=$(count)
 read -r ERR TODAY <<<"$(python3 -c "
 import json,datetime
 j=json.load(open('data/prices.json'))
 print(sum(1 for e in j['codes'].values() if e.get('status')=='error'),
-      int(j['_meta'].get('fetched_at')==datetime.date.today().isoformat()))")"
+      int(j['_meta'].get('fetched_at','')>='${START}'))")"
 echo "[確認] 価格のある型番 ${BEFORE} → ${AFTER}／エラー ${ERR}"
 if [ "${TODAY}" != "1" ] || [ "${AFTER}" -lt $(( BEFORE * 9 / 10 )) ] || [ "${ERR}" -gt 60 ]; then
   git checkout -- data/prices.json 2>/dev/null

@@ -10,7 +10,8 @@
 #  置き場所：~/Library/Scripts/monooki-price-weekly.command（書類フォルダの外）
 #  元ファイル：~/Documents/monooki-site/tools/price-weekly.command
 # ============================================================
-echo "物置どれがいい？ 価格の週次更新を実行しています（40分ほどかかります）。"
+echo "物置どれがいい？ 価格の週次更新を実行しています（1時間ほどかかります）。"
+echo "終わるまで Mac の蓋は開けたままにしてください（閉じると眠って止まります）。"
 echo "経過は ~/Documents/monooki-site/tools/price-weekly.log に出ます。"
 bash "$HOME/Documents/monooki-site/tools/price-weekly.sh"
 rc=$?
