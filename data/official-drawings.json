@@ -1,0 +1,4344 @@
+{
+ "_meta": {
+  "checked": "2026-12-24",
+  "urls": 1218,
+  "bad": []
+ },
+ "codes": {
+  "B-1710": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-1710/B-1710.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-1710.html"
+  },
+  "B-1714": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-1714/B-1714.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-1714.html"
+  },
+  "B-1718": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-1718/B-1718.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-1718.html"
+  },
+  "B-1722": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-1722/B-1722.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-1722.html"
+  },
+  "B-1726": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-1726/B-1726.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-1726.html"
+  },
+  "B-1730": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-1730/B-1730.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-1730.html"
+  },
+  "B-2110": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-2110/B-2110.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-2110.html"
+  },
+  "B-2114": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-2114/B-2114.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-2114.html"
+  },
+  "B-2118": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-2118/B-2118.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-2118.html"
+  },
+  "B-2122": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-2122/B-2122.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-2122.html"
+  },
+  "B-2126": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-2126/B-2126.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-2126.html"
+  },
+  "B-2130": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-2130/B-2130.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-2130.html"
+  },
+  "B-2510": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-2510/B-2510.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-2510.html"
+  },
+  "B-2514": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-2514/B-2514.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-2514.html"
+  },
+  "B-2518": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-2518/B-2518.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-2518.html"
+  },
+  "B-2522": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-2522/B-2522.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-2522.html"
+  },
+  "B-2526": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-2526/B-2526.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-2526.html"
+  },
+  "B-2530": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-2530/B-2530.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-2530.html"
+  },
+  "B-2910": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-2910/B-2910.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-2910.html"
+  },
+  "B-2914": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-2914/B-2914.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-2914.html"
+  },
+  "B-2918": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-2918/B-2918.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-2918.html"
+  },
+  "B-2922": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-2922/B-2922.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-2922.html"
+  },
+  "B-2926": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-2926/B-2926.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-2926.html"
+  },
+  "B-2930": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-2930/B-2930.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-2930.html"
+  },
+  "B-3310": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-3310/B-3310.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-3310.html"
+  },
+  "B-3314": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-3314/B-3314.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-3314.html"
+  },
+  "B-3318": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-3318/B-3318.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-3318.html"
+  },
+  "B-3322": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-3322/B-3322.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-3322.html"
+  },
+  "B-3326": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-3326/B-3326.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-3326.html"
+  },
+  "B-3330": {
+   "pdf": "https://www.e-ty.co.jp/belos/images/seihin/pdf/CD/B-3330/B-3330.pdf",
+   "page": "https://www.e-ty.co.jp/belos/seihin/b-3330.html"
+  },
+  "BJX-065A": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-065A.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-065C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-065C.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-065D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-065D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-065E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-065E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-067D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-067D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-067E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-067E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-095A": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-095A.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-095C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-095C.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-095D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-095D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-095E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-095E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-097D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-097D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-097DT": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX-T/shiyou/BJX-097DT.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx-t/"
+  },
+  "BJX-097E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-097E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-097ET": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX-T/shiyou/BJX-097ET.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx-t/"
+  },
+  "BJX-099D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-099D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-099DT": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX-T/shiyou/BJX-099DT.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx-t/"
+  },
+  "BJX-099E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-099E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-099ET": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX-T/shiyou/BJX-099ET.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx-t/"
+  },
+  "BJX-115A": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-115A.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-115C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-115C.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-115D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-115D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-115E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-115E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-117D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-117D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-117DT": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX-T/shiyou/BJX-117DT.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx-t/"
+  },
+  "BJX-117E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-117E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-117ET": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX-T/shiyou/BJX-117ET.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx-t/"
+  },
+  "BJX-119D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-119D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-119DT": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX-T/shiyou/BJX-119DT.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx-t/"
+  },
+  "BJX-119E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-119E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-119ET": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX-T/shiyou/BJX-119ET.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx-t/"
+  },
+  "BJX-135C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-135C.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-135D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-135D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-135E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-135E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-137D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-137D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-137DT": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX-T/shiyou/BJX-137DT.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx-t/"
+  },
+  "BJX-137E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-137E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-137ET": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX-T/shiyou/BJX-137ET.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx-t/"
+  },
+  "BJX-139D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-139D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-139DT": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX-T/shiyou/BJX-139DT.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx-t/"
+  },
+  "BJX-139E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX/shiyou/BJX-139E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx/"
+  },
+  "BJX-139ET": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/BJX-T/shiyou/BJX-139ET.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/bjx-t/"
+  },
+  "BS-1826WH": {
+   "pdf": "https://www.e-ty.co.jp/media/BS-1826-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/bs-1826/"
+  },
+  "BS-1829WH": {
+   "pdf": "https://www.e-ty.co.jp/media/BS-1829-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/bs-1829/"
+  },
+  "BS-2226WH": {
+   "pdf": "https://www.e-ty.co.jp/media/BS-2226-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/bs-2226/"
+  },
+  "BS-2229WH": {
+   "pdf": "https://www.e-ty.co.jp/media/BS-2229-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/bs-2229/"
+  },
+  "BS-2526WH": {
+   "pdf": "https://www.e-ty.co.jp/media/BS-2526-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/bs-2526/"
+  },
+  "BS-2529WH": {
+   "pdf": "https://www.e-ty.co.jp/media/BS-2529-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/bs-2529/"
+  },
+  "BS-2926WH": {
+   "pdf": "https://www.e-ty.co.jp/media/BS-2926-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/bs-2926/"
+  },
+  "BS-2929WH": {
+   "pdf": "https://www.e-ty.co.jp/media/BS-2929-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/bs-2929/"
+  },
+  "DM-1826HDA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-1826HDA.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-1826HDB": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-1826HDB.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-1826HYA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-1826HYA.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-1826HYB": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-1826HYB.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-1830HDA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-1830HDA.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-1830HDB": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-1830HDB.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-1830HYA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-1830HYA.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-1830HYB": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-1830HYB.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-2226HDA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-2226HDA.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-2226HDB": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-2226HDB.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-2226HYA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-2226HYA.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-2226HYB": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-2226HYB.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-2230HDA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-2230HDA.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-2230HDB": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-2230HDB.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-2230HYA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-2230HYA.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-2230HYB": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-2230HYB.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-2235HDA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-2235HDA.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-2235HDB": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-2235HDB.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-2235HYA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-2235HYA.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-2235HYB": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-2235HYB.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-2626HDA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-2626HDA.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-2626HDB": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-2626HDB.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-2626HYA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-2626HYA.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-2626HYB": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-2626HYB.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-2630HDA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-2630HDA.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-2630HDB": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-2630HDB.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-2630HYA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-2630HYA.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-2630HYB": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-2630HYB.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-2635HDA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-2635HDA.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-2635HDB": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-2635HDB.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-2635HYA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-2635HYA.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "DM-2635HYB": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/DM/outside/DM-2635HYB.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/dm/"
+  },
+  "ESF-0805A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-0805A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-0805D": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-0805D_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-0805Y": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-0805Y_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-0807A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-0807A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-0807D": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-0807D_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-0807Y": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-0807Y_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1005A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1005A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1005D": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1005D_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1005G": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1005G_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1005Y": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1005Y_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1006A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1006A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1006D": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1006D_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1006G": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1006G_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1006Y": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1006Y_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1007A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1007A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1007D": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1007D_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1007G": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1007G_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1007Y": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1007Y_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1205A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1205A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1205D": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1205D_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1205G": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1205G_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1205Y": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1205Y_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1206A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1206A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1206D": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1206D_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1206G": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1206G_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1206Y": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1206Y_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1207A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1207A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1207D": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1207D_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1207G": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1207G_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1207Y": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1207Y_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1305A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1305A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1305D": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1305D_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1305G": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1305G_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1305Y": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1305Y_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1306A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1306A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1306D": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1306D_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1306G": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1306G_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1306Y": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1306Y_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1307A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1307A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1307D": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1307D_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1307G": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1307G_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1307Y": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1307Y_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1309A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1309A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1505A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1505A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1505D": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1505D_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1505G": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1505G_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1505Y": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1505Y_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1506A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1506A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1506D": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1506D_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1506G": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1506G_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1506Y": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1506Y_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1507A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1507A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1507A-BK": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1507A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1507D": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1507D_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1507G": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1507G_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1507Y": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1507Y_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1509A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1509A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1509D": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1509D_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1605A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1605A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1605D": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1605D_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1605G": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1605G_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1605Y": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1605Y_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1606A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1606A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1606D": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1606D_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1606G": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1606G_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1606Y": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1606Y_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1607A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1607A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1607D": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1607D_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1607G": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1607G_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1607Y": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1607Y_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1609A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1609A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1609D": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1609D_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1805A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1805A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1805D": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1805D_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1805G": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1805G_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1805Y": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1805Y_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1806A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1806A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1806D": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1806D_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1806G": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1806G_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1806Y": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1806Y_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1807A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1807A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1807A-BK": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1807A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1807D": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1807D_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1807G": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1807G_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1807Y": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1807Y_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1809A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1809A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1809A-BK": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1809A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1906A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1906A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1907A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1907A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1909A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1909A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-1909A-BK": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-1909A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-2106A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-2106A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-2107A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-2107A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-2109A": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-2109A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "ESF-2109A-BK": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/esumo/pdf/ESF-2109A_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/esumo/index.html"
+  },
+  "FB-3630H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FB/outside/FB-3630H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fb/"
+  },
+  "FB-4426H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FB/outside/FB-4426H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fb/"
+  },
+  "FB-4430H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FB/outside/FB-4430H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fb/"
+  },
+  "FB-4435H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FB/outside/FB-4435H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fb/"
+  },
+  "FB-5222H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FB/outside/FB-5222H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fb/"
+  },
+  "FB-5226H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FB/outside/FB-5226H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fb/"
+  },
+  "FB-5230H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FB/outside/FB-5230H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fb/"
+  },
+  "FB-5235H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FB/outside/FB-5235H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fb/"
+  },
+  "FB-6122H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FB/outside/FB-6122H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fb/"
+  },
+  "FB-6126H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FB/outside/FB-6126H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fb/"
+  },
+  "FB-6130H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FB/outside/FB-6130H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fb/"
+  },
+  "FB-6135H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FB/outside/FB-6135H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fb/"
+  },
+  "FB-6926H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FB/outside/FB-6926H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fb/"
+  },
+  "FB-6930H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FB/outside/FB-6930H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fb/"
+  },
+  "FB-6935H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FB/outside/FB-6935H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fb/"
+  },
+  "FF-2214HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FF/outside/FF-2214HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/ff/"
+  },
+  "FF-2214HY": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FF/outside/FF-2214HY.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/ff/"
+  },
+  "FF-2218HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FF/outside/FF-2218HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/ff/"
+  },
+  "FF-2218HY": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FF/outside/FF-2218HY.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/ff/"
+  },
+  "FF-2618HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FF/outside/FF-2618HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/ff/"
+  },
+  "FF-2618HY": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FF/outside/FF-2618HY.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/ff/"
+  },
+  "FF-2622HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FF/outside/FF-2622HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/ff/"
+  },
+  "FF-2622HY": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FF/outside/FF-2622HY.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/ff/"
+  },
+  "FF-2626HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FF/outside/FF-2626HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/ff/"
+  },
+  "FF-2626HY": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FF/outside/FF-2626HY.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/ff/"
+  },
+  "FF-2630HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FF/outside/FF-2630HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/ff/"
+  },
+  "FF-2630HY": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FF/outside/FF-2630HY.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/ff/"
+  },
+  "FF-3026HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FF/outside/FF-3026HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/ff/"
+  },
+  "FF-3026HY": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FF/outside/FF-3026HY.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/ff/"
+  },
+  "FF-3030HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FF/outside/FF-3030HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/ff/"
+  },
+  "FF-3030HY": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FF/outside/FF-3030HY.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/ff/"
+  },
+  "FF-3035HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FF/outside/FF-3035HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/ff/"
+  },
+  "FF-3035HY": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FF/outside/FF-3035HY.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/ff/"
+  },
+  "FK-1814S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FK/outside/FK-1814S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fk/"
+  },
+  "FK-1815S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FK/outside/FK-1815S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fk/"
+  },
+  "FK-1818SA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FK/outside/FK-1818SA.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fk/"
+  },
+  "FK-2214S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FK/outside/FK-2214S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fk/"
+  },
+  "FK-2215S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FK/outside/FK-2215S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fk/"
+  },
+  "FK-2218S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FK/outside/FK-2218S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fk/"
+  },
+  "FK-2222S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FK/outside/FK-2222S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fk/"
+  },
+  "FK-2614S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FK/outside/FK-2614S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fk/"
+  },
+  "FK-2615S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FK/outside/FK-2615S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fk/"
+  },
+  "FK-2618S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FK/outside/FK-2618S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fk/"
+  },
+  "FK-2622S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FK/outside/FK-2622S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fk/"
+  },
+  "FK-2626S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FK/outside/FK-2626S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fk/"
+  },
+  "FK-3014S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FK/outside/FK-3014S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fk/"
+  },
+  "FK-3015S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FK/outside/FK-3015S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fk/"
+  },
+  "FK-3018S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FK/outside/FK-3018S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fk/"
+  },
+  "FK-3022S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FK/outside/FK-3022S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fk/"
+  },
+  "FK-3026S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FK/outside/FK-3026S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fk/"
+  },
+  "FM-1422HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-1422HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-1422HY": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-1422HY.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-1422SD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-1422SD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-1426HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-1426HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-1426HY": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-1426HY.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-1426SD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-1426SD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-1526HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-1526HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-1526SD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-1526SD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-1530HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-1530HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-1530SD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-1530SD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-1826HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-1826HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-1826HY": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-1826HY.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-1826SD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-1826SD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-1830HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-1830HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-1830HY": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-1830HY.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-1830SD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-1830SD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-2226HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-2226HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-2226HY": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-2226HY.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-2226SD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-2226SD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-2230HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-2230HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-2230HY": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-2230HY.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-2230SD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-2230SD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-2235HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-2235HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-2235HY": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-2235HY.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-2235SD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-2235SD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-2626HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-2626HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-2626SD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-2626SD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-2630HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-2630HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-2630SD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-2630SD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-2635HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-2635HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FM-2635SD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FM/outside/FM-2635SD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fm/"
+  },
+  "FP-1814HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-1814HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FP-1814SD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-1814SD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FP-1818HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-1818HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FP-1818SD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-1818SD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FP-2214HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-2214HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FP-2214SD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-2214SD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FP-2218HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-2218HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FP-2218SD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-2218SD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FP-2222HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-2222HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FP-2222SD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-2222SD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FP-2614HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-2614HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FP-2614SD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-2614SD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FP-2618HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-2618HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FP-2618SD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-2618SD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FP-2622HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-2622HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FP-2622SD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-2622SD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FP-2626HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-2626HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FP-2626SD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-2626SD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FP-3618HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-3618HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FP-3622HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-3622HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FP-3626HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-3626HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FP-4418HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-4418HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FP-4422HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-4422HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FP-4426HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-4426HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FP-5218HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-5218HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FP-5222HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-5222HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FP-5226HD": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FP/outside/d/FP-5226HD.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fp/"
+  },
+  "FS-1409S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-1409S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-1414S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-1414S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-1415S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-1415S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-1418S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-1418S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-1422S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-1422S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-1426S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-1426S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-1509S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-1509S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-1514S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-1514S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-1515S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-1515S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-1518S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-1518S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-1522S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-1522S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-1526S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-1526S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-1809S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-1809S_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-1814H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-1814H_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-1814S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-1814S_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-1815H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-1815H_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-1815S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-1815S_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-1818H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-1818H_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-1818S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-1818S_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-1822H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-1822H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-1822S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-1822S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-1826H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-1826H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-1826S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-1826S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-2209S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-2209S_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-2214H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-2214H_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-2214S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-2214S_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-2215H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-2215H_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-2215S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-2215S_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-2218H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-2218H_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-2218S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-2218S_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-2222H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-2222H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-2222S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-2222S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-2226H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-2226H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-2226S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-2226S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-2230H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-2230H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-2230S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-2230S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-2609S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-2609S_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-2614H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-2614H_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-2614S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-2614S_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-2615H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-2615H_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-2615S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-2615S_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-2618H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-2618H_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-2618S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-2618S_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-2622H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-2622H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-2622S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-2622S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-2626H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-2626H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-2626S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-2626S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-2630H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-2630H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-2630S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-2630S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-3009S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-3009S_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-3014S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-3014S_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-3015S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-3015S_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-3018H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-3018H_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-3018S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-3018S_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-3022H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-3022H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-3022S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-3022S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-3026H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-3026H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-3026S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-3026S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-3030H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-3030H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-3030S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-3030S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-3518H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-3518H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-3518S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-3518S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-3522H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-3522H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-3522S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-3522S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-3526H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-3526H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-3526S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-3526S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-3618H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-3618H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-3622H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-3622H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-3626H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-3626H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-4418H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-4418H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-4422H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-4422H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FS-5218H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FS/outside/FS-5218H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fs/"
+  },
+  "FT-2636H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FT/outside/01_G_FT-2636H_P.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/ft/"
+  },
+  "FT-2644H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FT/outside/04_G_FT-2644H_PTG.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/ft/"
+  },
+  "FT-3036H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FT/outside/06_G_FT-3036H_PTG.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/ft/"
+  },
+  "FT-3044H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FT/outside/07_G_FT-3044H_PTG.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/ft/"
+  },
+  "FT-3052H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FT/outside/08_G_FT-3052H_PTG.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/ft/"
+  },
+  "FT-3061H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FT/outside/09_G_FT-3061H_PTG.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/ft/"
+  },
+  "FW-1818+15KH": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FW/outside/FW-1818%2B15KH_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fw/"
+  },
+  "FW-1818+15KS": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FW/outside/FW-1818%2B15KS_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fw/"
+  },
+  "FW-1818+18KH": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FW/outside/FW-1818%2B18KH_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fw/"
+  },
+  "FW-1818+18KS": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FW/outside/FW-1818%2B18KS_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fw/"
+  },
+  "FW-1818+22KH": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FW/outside/FW-1818%2B22KH_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fw/"
+  },
+  "FW-1818+22KS": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FW/outside/FW-1818%2B22KS_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fw/"
+  },
+  "FW-1822+15KH": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FW/outside/FW-1822%2B15KH_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fw/"
+  },
+  "FW-1822+15KS": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FW/outside/FW-1822%2B15KS_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fw/"
+  },
+  "FW-1822+18KH": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FW/outside/FW-1822%2B18KH_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fw/"
+  },
+  "FW-1822+18KS": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FW/outside/FW-1822%2B18KS_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fw/"
+  },
+  "FW-1822+22KH": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FW/outside/FW-1822%2B22KH_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fw/"
+  },
+  "FW-1822+22KS": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FW/outside/FW-1822%2B22KS_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fw/"
+  },
+  "FW-2218+15KH": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FW/outside/FW-2218%2B15KH_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fw/"
+  },
+  "FW-2218+15KS": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FW/outside/FW-2218%2B15KS_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fw/"
+  },
+  "FW-2218+22KH": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FW/outside/FW-2218%2B22KH_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fw/"
+  },
+  "FW-2218+22KS": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FW/outside/FW-2218%2B22KS_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fw/"
+  },
+  "FW-2222+15KH": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FW/outside/FW-2222%2B15KH_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fw/"
+  },
+  "FW-2222+15KS": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FW/outside/FW-2222%2B15KS_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fw/"
+  },
+  "FW-2222+22KH": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FW/outside/FW-2222%2B22KH_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fw/"
+  },
+  "FW-2222+22KS": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/FW/outside/FW-2222%2B22KS_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/fw/"
+  },
+  "GP-115A": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-115a/"
+  },
+  "GP-115B": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-115b/"
+  },
+  "GP-115C": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-115c/"
+  },
+  "GP-115D": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-115d/"
+  },
+  "GP-116A": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-116a/"
+  },
+  "GP-116B": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-116b/"
+  },
+  "GP-116C": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-116c/"
+  },
+  "GP-117A": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-117a/"
+  },
+  "GP-117B": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-117b/"
+  },
+  "GP-117C": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-117c/"
+  },
+  "GP-117D": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-117d/"
+  },
+  "GP-135A": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-135a/"
+  },
+  "GP-135B": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-135b/"
+  },
+  "GP-135C": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-135c/"
+  },
+  "GP-135D": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-135d/"
+  },
+  "GP-136A": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-136a/"
+  },
+  "GP-136B": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-136b/"
+  },
+  "GP-136C": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-136c/"
+  },
+  "GP-137A": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-137a/"
+  },
+  "GP-137B": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-137b/"
+  },
+  "GP-137C": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-137c/"
+  },
+  "GP-137D": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-137d/"
+  },
+  "GP-139A": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-139a/"
+  },
+  "GP-139B": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-139b/"
+  },
+  "GP-139C": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-139c/"
+  },
+  "GP-155A": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-155a/"
+  },
+  "GP-155B": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-155b/"
+  },
+  "GP-155C": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-155c/"
+  },
+  "GP-155D": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-155d/"
+  },
+  "GP-156A": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-156a/"
+  },
+  "GP-156B": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-156b/"
+  },
+  "GP-156C": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-156c/"
+  },
+  "GP-157A": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-157a/"
+  },
+  "GP-157B": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-157b/"
+  },
+  "GP-157C": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-157c/"
+  },
+  "GP-157D": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-157d/"
+  },
+  "GP-157H": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-157h/"
+  },
+  "GP-159A": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-159a/"
+  },
+  "GP-159B": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-159b/"
+  },
+  "GP-159C": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-159c/"
+  },
+  "GP-159H": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-159h/"
+  },
+  "GP-175A": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-175a/"
+  },
+  "GP-175B": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-175b/"
+  },
+  "GP-175C": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-175c/"
+  },
+  "GP-175D": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-175d/"
+  },
+  "GP-176A": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-176a/"
+  },
+  "GP-176B": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-176b/"
+  },
+  "GP-176C": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-176c/"
+  },
+  "GP-177A": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-177a/"
+  },
+  "GP-177B": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-177b/"
+  },
+  "GP-177C": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-177c/"
+  },
+  "GP-177D": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-177d/"
+  },
+  "GP-177H": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-177h/"
+  },
+  "GP-179A": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-179a/"
+  },
+  "GP-179B": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-179b/"
+  },
+  "GP-179C": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-179c/"
+  },
+  "GP-179H": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-179h/"
+  },
+  "GP-195A": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-195a/"
+  },
+  "GP-195B": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-195b/"
+  },
+  "GP-195C": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-195c/"
+  },
+  "GP-195D": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-195d/"
+  },
+  "GP-196A": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-196a/"
+  },
+  "GP-196B": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-196b/"
+  },
+  "GP-196C": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-196c/"
+  },
+  "GP-197A": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-197a/"
+  },
+  "GP-197B": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-197b/"
+  },
+  "GP-197C": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-197c/"
+  },
+  "GP-197D": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-197d/"
+  },
+  "GP-197H": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-197h/"
+  },
+  "GP-199A": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-199a/"
+  },
+  "GP-199B": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-199b/"
+  },
+  "GP-199C": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-199c/"
+  },
+  "GP-199H": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-199h/"
+  },
+  "GP-227A": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-227a/"
+  },
+  "GP-227H": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-227h/"
+  },
+  "GP-229A": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-229a/"
+  },
+  "GP-229H": {
+   "page": "https://www.e-ty.co.jp/seihin/gp-229h/"
+  },
+  "GRN-2142H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-2142H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-2142S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-2142S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-2147H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-2147H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-2147S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-2147S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-2642H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-2642H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-2642S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-2642S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-2647H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-2647H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-2647S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-2647S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-2652H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-2652H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-2652S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-2652S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-2657H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-2657H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-2657J": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-2657J.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-2657S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-2657S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-2662H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-2662H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-2662J": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-2662J.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-2662S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-2662S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-3142H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-3142H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-3142S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-3142S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-3147H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-3147H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-3147S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-3147S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-3152H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-3152H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-3152S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-3152S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-3157H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-3157H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-3157J": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-3157J.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-3157S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-3157S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-3162H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-3162H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-3162J": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-3162J.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-3162S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-3162S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-3642H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-3642H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-3642S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-3642S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-3647H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-3647H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-3647S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-3647S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-3652H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-3652H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-3652S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-3652S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-3657H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-3657H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-3657J": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-3657J.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-3657S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-3657S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-3662H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-3662H.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-3662J": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-3662J.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "GRN-3662S": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/garage/GRN/outside/GRN-3662S.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/grn/"
+  },
+  "JN-2215": {
+   "pdf": "https://www.e-ty.co.jp/media/JN-2215-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jn-2215/"
+  },
+  "JN-2219": {
+   "pdf": "https://www.e-ty.co.jp/media/JN-2219-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jn-2219/"
+  },
+  "JN-2222": {
+   "pdf": "https://www.e-ty.co.jp/media/JN-2222-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jn-2222/"
+  },
+  "JN-2515": {
+   "pdf": "https://www.e-ty.co.jp/media/JN-2515-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jn-2515/"
+  },
+  "JN-2519": {
+   "pdf": "https://www.e-ty.co.jp/media/JN-2519-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jn-2519/"
+  },
+  "JN-2522": {
+   "pdf": "https://www.e-ty.co.jp/media/JN-2522-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jn-2522/"
+  },
+  "JN-2919": {
+   "pdf": "https://www.e-ty.co.jp/media/JN-2919-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jn-2919/"
+  },
+  "JN-2922": {
+   "pdf": "https://www.e-ty.co.jp/media/JN-2922-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jn-2922/"
+  },
+  "JN-2926": {
+   "pdf": "https://www.e-ty.co.jp/media/JN-2926-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jn-2926/"
+  },
+  "JN-2929": {
+   "pdf": "https://www.e-ty.co.jp/media/JN-2929-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jn-2929/"
+  },
+  "JN-3219": {
+   "pdf": "https://www.e-ty.co.jp/media/JN-3219-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jn-3219/"
+  },
+  "JN-3222": {
+   "pdf": "https://www.e-ty.co.jp/media/JN-3222-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jn-3222/"
+  },
+  "JN-3226": {
+   "pdf": "https://www.e-ty.co.jp/media/JN-3226-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jn-3226/"
+  },
+  "JN-3229": {
+   "pdf": "https://www.e-ty.co.jp/media/JN-3229-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jn-3229/"
+  },
+  "JN-4419": {
+   "pdf": "https://www.e-ty.co.jp/media/JN-4419-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jn-4419/"
+  },
+  "JN-4422": {
+   "pdf": "https://www.e-ty.co.jp/media/JN-4422-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jn-4422/"
+  },
+  "JN-4426": {
+   "pdf": "https://www.e-ty.co.jp/media/JN-4426-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jn-4426/"
+  },
+  "JN-5019": {
+   "pdf": "https://www.e-ty.co.jp/media/JN-5019-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jn-5019/"
+  },
+  "JN-5022": {
+   "pdf": "https://www.e-ty.co.jp/media/JN-5022-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jn-5022/"
+  },
+  "JN-5026": {
+   "pdf": "https://www.e-ty.co.jp/media/JN-5026-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jn-5026/"
+  },
+  "JN-5029": {
+   "pdf": "https://www.e-ty.co.jp/media/JN-5029-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jn-5029/"
+  },
+  "JN-5822": {
+   "pdf": "https://www.e-ty.co.jp/media/JN-5822-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jn-5822/"
+  },
+  "JN-5826": {
+   "pdf": "https://www.e-ty.co.jp/media/JN-5826-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jn-5826/"
+  },
+  "JN-5829": {
+   "pdf": "https://www.e-ty.co.jp/media/JN-5829-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jn-5829/"
+  },
+  "JNA-2215": {
+   "pdf": "https://www.e-ty.co.jp/media/JNA-2215-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jna-2215/"
+  },
+  "JNA-2219": {
+   "pdf": "https://www.e-ty.co.jp/media/JNA-2219-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jna-2219/"
+  },
+  "JNA-2222": {
+   "pdf": "https://www.e-ty.co.jp/media/JNA-2222-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jna-2222/"
+  },
+  "JNA-2515": {
+   "pdf": "https://www.e-ty.co.jp/media/JNA-2515-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jna-2515/"
+  },
+  "JNA-2519": {
+   "pdf": "https://www.e-ty.co.jp/media/JNA-2519-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jna-2519/"
+  },
+  "JNA-2522": {
+   "pdf": "https://www.e-ty.co.jp/media/JNA-2522-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jna-2522/"
+  },
+  "JNA-2919": {
+   "pdf": "https://www.e-ty.co.jp/media/JNA-2919-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jna-2919/"
+  },
+  "JNA-2922": {
+   "pdf": "https://www.e-ty.co.jp/media/JNA-2922-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jna-2922/"
+  },
+  "JNA-2926": {
+   "pdf": "https://www.e-ty.co.jp/media/JNA-2926-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jna-2926/"
+  },
+  "JNA-2929": {
+   "pdf": "https://www.e-ty.co.jp/media/JNA-2929-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jna-2929/"
+  },
+  "JNA-4419": {
+   "pdf": "https://www.e-ty.co.jp/media/JNA-4419-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jna-4419/"
+  },
+  "JNA-4422": {
+   "pdf": "https://www.e-ty.co.jp/media/JNA-4422-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jna-4422/"
+  },
+  "JNA-4426": {
+   "pdf": "https://www.e-ty.co.jp/media/JNA-4426-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jna-4426/"
+  },
+  "JNA-5019": {
+   "pdf": "https://www.e-ty.co.jp/media/JNA-5019-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jna-5019/"
+  },
+  "JNA-5022": {
+   "pdf": "https://www.e-ty.co.jp/media/JNA-5022-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jna-5022/"
+  },
+  "JNA-5026": {
+   "pdf": "https://www.e-ty.co.jp/media/JNA-5026-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jna-5026/"
+  },
+  "JNA-5029": {
+   "pdf": "https://www.e-ty.co.jp/media/JNA-5029-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jna-5029/"
+  },
+  "JNA-5822": {
+   "pdf": "https://www.e-ty.co.jp/media/JNA-5822-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jna-5822/"
+  },
+  "JNA-5826": {
+   "pdf": "https://www.e-ty.co.jp/media/JNA-5826-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jna-5826/"
+  },
+  "JNA-5829": {
+   "pdf": "https://www.e-ty.co.jp/media/JNA-5829-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/jna-5829/"
+  },
+  "KMW-095B": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-095B.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-095C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-095C.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-095D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-095D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-096B": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-096B.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-096C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-096C.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-096D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-096D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-096E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-096E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-097C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-097C.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-097D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-097D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-097E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-097E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-115B": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-115B.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-115C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-115C.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-115D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-115D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-116B": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-116B.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-116C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-116C.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-116D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-116D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-116E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-116E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-117C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-117C.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-117D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-117D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-117E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-117E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-119D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-119D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-119E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-119E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-135B": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-135B.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-135C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-135C.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-135D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-135D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-136B": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-136B.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-136C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-136C.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-136D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-136D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-136E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-136E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-137C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-137C.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-137D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-137D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-137E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-137E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-139D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-139D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-139E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-139E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-156B": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-156B.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-156C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-156C.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-156D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-156D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-156E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-156E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-157C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-157C.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-157D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-157D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-157E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-157E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-159D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-159D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-159E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-159E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-176C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-176C.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-176D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-176D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-176E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-176E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-177C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-177C.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-177D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-177D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-177E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-177E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-179D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-179D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-179E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-179E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-196C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-196C.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-196D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-196D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-196E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-196E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-197C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-197C.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-197D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-197D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-197E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-197E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-199D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-199D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-199E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-199E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-216E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-216E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-217E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-217E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-219D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-219D.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "KMW-219E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/KMW/shiyou/KMW-219E.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/kmw/"
+  },
+  "LMD-0815": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD-0815_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-1508": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD-1508_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-1511": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD-1511_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-1515": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD-1515_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-1518": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD-1518_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-1522": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD-1522_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-1525": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD-1525_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-1808": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD-1808_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-1811": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-1811_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-1811-BK": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-1811_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-1811H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-1811H_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-1815": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-1815_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-1815-BK": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-1815_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-1815H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-1815H_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-1818": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-1818_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-1818-BK": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-1818_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-1818H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-1818H_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-1822": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-1822_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-1822H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-1822H_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-1825": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-1825_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-1825H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-1825H_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-1829": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-1829_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-1829H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-1829H_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2208": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD-2208_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2211": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2211_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2211-BK": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2211_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2211H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2211H_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2215": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2215_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2215-BK": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2215_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2215H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2215H_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2218": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2218_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2218-BK": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2218_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2218H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2218H_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2222": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2222_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2222H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2222H_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2225": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2225_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2225H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2225H_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2229": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2229_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2229H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2229H_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2508": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2508_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2511": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2511_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2511-BK": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2511_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2511H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2511H_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2515": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2515_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2515-BK": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2515_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2515H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2515H_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2518": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2518_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2518-BK": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2518_2Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2518H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2518H_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2522": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2522_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2522H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2522H_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2525": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2525_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2525H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2525H_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2529": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2529_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2529H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2529H_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2536H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2536H_L_A_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2544H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2544H_L_A_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2908": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2908_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2911": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2911_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2911H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2911H_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2915": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2915_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2915H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2915H_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2918": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2918_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2918H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2918H_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2922": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2922_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2922H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2922H_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2925": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2925_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2925H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2925H_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2929": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2929_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2929H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2929H_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2951H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2951H_L_A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-2965H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-2965H_L_A_0Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-3618": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-3618_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-3618H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-3618H_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-3622": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-3622_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-3622H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-3622H_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-3625": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-3625_A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-3625H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-3625H_A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-3629": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-3629_A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-3629H": {
+   "pdf": "https://www.yodomonooki.jp/download/lumberroom/erumo/pdf/LMD%28S%29-3629H_A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-4418H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-4422H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-4425H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-4429H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-5118H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-5122H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-5125H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-5129H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-5818H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-5822H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-5825H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-5829H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-6525H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-6529H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-7225H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LMD-7229H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo/index.html"
+  },
+  "LOD-1811H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-1811H-BK": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-1815H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-1818H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-1822H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-1825H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-1825H-BK": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-1829H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-1829H-BK": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-2211H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-2211H-BK": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-2215H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-2218H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-2222H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-2225H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-2225H-BK": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-2229H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-2229H-BK": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-2518H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-2522H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-2525H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-2525H-BK": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-2529H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-2529H-BK": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-2918H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-2922H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-2925H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-2925H-BK": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-2929H": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LOD-2929H-BK": {
+   "page": "https://www.yodomonooki.jp/download/lumberroom/erumo_sh/index.html"
+  },
+  "LSN-1808": {
+   "pdf": "https://www.e-ty.co.jp/media/LSN-1808-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/lsn-1808/"
+  },
+  "LSN-1815": {
+   "pdf": "https://www.e-ty.co.jp/media/LSN-1815-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/lsn-1815/"
+  },
+  "LSN-2215": {
+   "pdf": "https://www.e-ty.co.jp/media/LSN-2215-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/lsn-2215/"
+  },
+  "MJX-094A": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-094A_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-094B": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-094B_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-094D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-094D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-095A": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-095A_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-095B": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-095B_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-095C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-095C_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-096C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-096C_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-096D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-096D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-097C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-097C_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-097D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-097D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-097E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-097E_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-114A": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-114A_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-114B": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-114B_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-114D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-114D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-115A": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-115A_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-115B": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-115B_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-115C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-115C_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-115D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-115D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-115E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-115E_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-116C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-116C_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-116D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-116D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-116E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-116E_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-117B": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-117B_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-117C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-117C_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-117D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-117D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-117E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-117E_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-119D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-119D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-119E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-119E_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-134A": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-134A_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-134B": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-134B_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-134D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-134D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-135A": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-135A_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-135B": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-135B_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-135C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-135C_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-135D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-135D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-135E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-135E_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-136C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-136C_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-136D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-136D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-136E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-136E_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-137B": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-137B_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-137C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-137C_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-137D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-137D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-137E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-137E_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-139D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-139D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-139E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-139E_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-155A": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-155A_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-155B": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-155B_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-155C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-155C_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-155D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-155D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-155E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-155E_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-156C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-156C_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-156D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-156D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-156E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-156E_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-157B": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-157B_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-157C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-157C_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-157D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-157D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-157E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-157E_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-159D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-159D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-159E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-159E_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-175B": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-175B_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-175C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-175C_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-175D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-175D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-175E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-175E_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-176C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-176C_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-176D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-176D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-176E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-176E_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-177C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-177C_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-177D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-177D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-177E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-177E_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-179D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-179D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-179E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-179E_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-195C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-195C_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-195D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-195D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-195E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-195E_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-196C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-196C_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-196D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-196D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-196E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-196E_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-197C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-197C_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-197D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-197D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-197E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-197E_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-199D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-199D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-199E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-199E_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-216D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-216D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-216E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-216E_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-217D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-217D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-217E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-217E_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-219D": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-219D_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "MJX-219E": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/MJX/shiyou/MJX-219E_F.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/mjx/"
+  },
+  "ND-1315": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-1315-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-1315/"
+  },
+  "ND-1319": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-1319-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-1319/"
+  },
+  "ND-1322": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-1322-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-1322/"
+  },
+  "ND-1512": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-1512-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-1512/"
+  },
+  "ND-1515": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-1515-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-1515/"
+  },
+  "ND-1519": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-1519-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-1519/"
+  },
+  "ND-1522": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-1522-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-1522/"
+  },
+  "ND-1808": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-1808-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-1808/"
+  },
+  "ND-1812": {
+   "page": "https://www.e-ty.co.jp/seihin/nd-1812/"
+  },
+  "ND-1814": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-1814-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-1814/"
+  },
+  "ND-1815": {
+   "page": "https://www.e-ty.co.jp/seihin/nd-1815/"
+  },
+  "ND-1819": {
+   "page": "https://www.e-ty.co.jp/seihin/nd-1819/"
+  },
+  "ND-1822": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-1822-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-1822/"
+  },
+  "ND-2008": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-2008-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-2008/"
+  },
+  "ND-2012": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-2012-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-2012/"
+  },
+  "ND-2014": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-2014-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-2014/"
+  },
+  "ND-2015": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-2015-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-2015/"
+  },
+  "ND-2019": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-2019-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-2019/"
+  },
+  "ND-2022": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-2022-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-2022/"
+  },
+  "ND-2208": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-2208-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-2208/"
+  },
+  "ND-2212": {
+   "page": "https://www.e-ty.co.jp/seihin/nd-2212/"
+  },
+  "ND-2214": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-2214-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-2214/"
+  },
+  "ND-2215": {
+   "page": "https://www.e-ty.co.jp/seihin/nd-2215/"
+  },
+  "ND-2219": {
+   "page": "https://www.e-ty.co.jp/seihin/nd-2219/"
+  },
+  "ND-2222": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-2222-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-2222/"
+  },
+  "ND-2508": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-2508-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-2508/"
+  },
+  "ND-2512": {
+   "page": "https://www.e-ty.co.jp/seihin/nd-2512/"
+  },
+  "ND-2514": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-2514-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-2514/"
+  },
+  "ND-2515": {
+   "page": "https://www.e-ty.co.jp/seihin/nd-2515/"
+  },
+  "ND-2519": {
+   "page": "https://www.e-ty.co.jp/seihin/nd-2519/"
+  },
+  "ND-2522": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-2522-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-2522/"
+  },
+  "ND-2526": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-2526-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-2526/"
+  },
+  "ND-2908": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-2908-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-2908/"
+  },
+  "ND-2912": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-2912-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-2912/"
+  },
+  "ND-2915": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-2915-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-2915/"
+  },
+  "ND-2919": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-2919-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-2919/"
+  },
+  "ND-2922": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-2922-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-2922/"
+  },
+  "ND-2926": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-2926-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-2926/"
+  },
+  "ND-2929": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-2929-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-2929/"
+  },
+  "ND-3215": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-3215-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-3215/"
+  },
+  "ND-3219": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-3219-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-3219/"
+  },
+  "ND-3222": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-3222-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-3222/"
+  },
+  "ND-3226": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-3226-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-3226/"
+  },
+  "ND-3229": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-3229-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-3229/"
+  },
+  "ND-4415": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-4415-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-4415/"
+  },
+  "ND-4419": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-4419-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-4419/"
+  },
+  "ND-4422": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-4422-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-4422/"
+  },
+  "ND-5019": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-5019-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-5019/"
+  },
+  "ND-5022": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-5022-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-5022/"
+  },
+  "ND-5822": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-5822-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-5822/"
+  },
+  "ND-5826": {
+   "pdf": "https://www.e-ty.co.jp/media/ND-5826-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nd-5826/"
+  },
+  "NDE-1815H": {
+   "pdf": "https://www.e-ty.co.jp/media/NDE-1815-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nde-1815/"
+  },
+  "NDE-1819H": {
+   "pdf": "https://www.e-ty.co.jp/media/NDE-1819-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nde-1819/"
+  },
+  "NDE-1822H": {
+   "pdf": "https://www.e-ty.co.jp/media/NDE-1822-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nde-1822/"
+  },
+  "NDE-2215H": {
+   "pdf": "https://www.e-ty.co.jp/media/NDE-2215-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nde-2215/"
+  },
+  "NDE-2219H": {
+   "pdf": "https://www.e-ty.co.jp/media/NDE-2219-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nde-2219/"
+  },
+  "NDE-2222H": {
+   "pdf": "https://www.e-ty.co.jp/media/NDE-2222-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nde-2222/"
+  },
+  "NDE-2519H": {
+   "pdf": "https://www.e-ty.co.jp/media/NDE-2519-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nde-2519/"
+  },
+  "NDE-2522H": {
+   "pdf": "https://www.e-ty.co.jp/media/NDE-2522-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nde-2522/"
+  },
+  "NDE-2526H": {
+   "pdf": "https://www.e-ty.co.jp/media/NDE-2526-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nde-2526/"
+  },
+  "NDE-2922H": {
+   "pdf": "https://www.e-ty.co.jp/media/NDE-2922-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nde-2922/"
+  },
+  "NDE-2926H": {
+   "pdf": "https://www.e-ty.co.jp/media/NDE-2926-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nde-2926/"
+  },
+  "NDE-2929H": {
+   "pdf": "https://www.e-ty.co.jp/media/NDE-2929-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/nde-2929/"
+  },
+  "PY-155A": {
+   "page": "https://www.e-ty.co.jp/seihin/ppy-155a/"
+  },
+  "PY-155B": {
+   "page": "https://www.e-ty.co.jp/seihin/ppy-155b/"
+  },
+  "PY-156A": {
+   "page": "https://www.e-ty.co.jp/seihin/ppy-156a/"
+  },
+  "PY-156B": {
+   "page": "https://www.e-ty.co.jp/seihin/ppy-156b/"
+  },
+  "PY-157A": {
+   "page": "https://www.e-ty.co.jp/seihin/ppy-157a/"
+  },
+  "PY-157B": {
+   "page": "https://www.e-ty.co.jp/seihin/ppy-157b/"
+  },
+  "PY-159A": {
+   "page": "https://www.e-ty.co.jp/seihin/ppy-159a/"
+  },
+  "PY-159B": {
+   "page": "https://www.e-ty.co.jp/seihin/ppy-159b/"
+  },
+  "PY-175A": {
+   "page": "https://www.e-ty.co.jp/seihin/ppy-175a/"
+  },
+  "PY-175B": {
+   "page": "https://www.e-ty.co.jp/seihin/ppy-175b/"
+  },
+  "PY-176A": {
+   "page": "https://www.e-ty.co.jp/seihin/ppy-176a/"
+  },
+  "PY-176B": {
+   "page": "https://www.e-ty.co.jp/seihin/ppy-176b/"
+  },
+  "PY-177A": {
+   "page": "https://www.e-ty.co.jp/seihin/ppy-177a/"
+  },
+  "PY-177B": {
+   "page": "https://www.e-ty.co.jp/seihin/ppy-177b/"
+  },
+  "PY-179A": {
+   "page": "https://www.e-ty.co.jp/seihin/ppy-179a/"
+  },
+  "PY-179B": {
+   "page": "https://www.e-ty.co.jp/seihin/ppy-179b/"
+  },
+  "PY-195A": {
+   "page": "https://www.e-ty.co.jp/seihin/ppy-195a/"
+  },
+  "PY-195B": {
+   "page": "https://www.e-ty.co.jp/seihin/ppy-195b/"
+  },
+  "PY-196A": {
+   "page": "https://www.e-ty.co.jp/seihin/ppy-196a/"
+  },
+  "PY-196B": {
+   "page": "https://www.e-ty.co.jp/seihin/ppy-196b/"
+  },
+  "PY-197A": {
+   "page": "https://www.e-ty.co.jp/seihin/ppy-197a/"
+  },
+  "PY-197B": {
+   "page": "https://www.e-ty.co.jp/seihin/ppy-197b/"
+  },
+  "PY-199A": {
+   "page": "https://www.e-ty.co.jp/seihin/ppy-199a/"
+  },
+  "PY-199B": {
+   "page": "https://www.e-ty.co.jp/seihin/ppy-199b/"
+  },
+  "SML-1313HA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/01_outside_SML-1313HA_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-1313HGM": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/01_outside_SML-1313HGM_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-1913HA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/02_outside_SML-1913HA_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-1913HB": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/01_outside_SML-1913HB_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-1913HGM": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/02_outside_SML-1913HGM_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-1913HK": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/01_outside_SML-1913HK_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-1919HA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/03_outside_SML-1919HA_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-1919HB": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/02_outside_SML-1919HB_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-1919HGM": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/03_outside_SML-1919HGM_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-1919HK": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/02_outside_SML-1919HK_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-2513HA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/04_outside_SML-2513HA_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-2513HB": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/03_outside_SML-2513HB_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-2513HGM": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/04_outside_SML-2513HGM_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-2513HK": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/03_outside_SML-2513HK_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-2519HA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/05_outside_SML-2519HA_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-2519HB": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/04_outside_SML-2519HB_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-2519HGM": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/05_outside_SML-2519HGM_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-2519HK": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/04_outside_SML-2519HK_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-2525HA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/06_outside_SML-2525HA_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-2525HB": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/05_outside_SML-2525HB_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-2525HGM": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/06_outside_SML-2525HGM_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-2525HK": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/05_outside_SML-2525HK_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-3119HA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/07_outside_SML-3119HA_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-3119HB": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/06_outside_SML-3119HB_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-3119HK": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/06_outside_SML-3119HK_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-3125HA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/08_outside_SML-3125HA_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-3125HB": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/07_outside_SML-3125HB_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-3125HK": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/07_outside_SML-3125HK_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-3619HA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/09_outside_SML-3619HA_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-3619HB": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/08_outside_SML-3619HB_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-3625HA": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/10_outside_SML-3625HA_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-3625HB": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/09_outside_SML-3625HB_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SML-3625HK": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/sml/outside/08_outside_SML-3625HK_PT.pdf",
+   "page": "https://www.inaba-ss.co.jp/active/download/sml/"
+  },
+  "SMX-1913H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/smx/outside/01_outside_SMX-1913H_PT_oki.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/smx/"
+  },
+  "SMX-1919H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/smx/outside/02_outside_SMX-1919H_PT_oki.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/smx/"
+  },
+  "SMX-2513H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/smx/outside/03_outside_SMX-2513H_PT_oki.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/smx/"
+  },
+  "SMX-2519H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/smx/outside/04_outside_SMX-2519H_PT_oki.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/smx/"
+  },
+  "SMX-2525H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/smx/outside/05_outside_SMX-2525H_PT_oki.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/smx/"
+  },
+  "SMX-3119H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/smx/outside/06_outside_SMX-3119H_PT_oki.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/smx/"
+  },
+  "SMX-3125H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/smx/outside/07_outside_SMX-3125H_PT_oki.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/smx/"
+  },
+  "SMX-3619H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/smx/outside/08_outside_SMX-3619H_PT_oki.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/smx/"
+  },
+  "SMX-3625H": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/smx/outside/09_outside_SMX-3625H_PT_oki.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/smx/"
+  },
+  "TBJ-065C": {
+   "pdf": "https://www.inaba-ss.co.jp/data/download/PDF/TBJ/shiyou/TBJ-065C.pdf",
+   "page": "https://www.inaba-ss.co.jp/monooki/download/tbj/"
+  },
+  "TP-2815": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-2815-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-2815/"
+  },
+  "TP-2819": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-2819-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-2819/"
+  },
+  "TP-2822": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-2822-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-2822/"
+  },
+  "TP-2826": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-2826-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-2826/"
+  },
+  "TP-3015": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-3015-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-3015/"
+  },
+  "TP-3019": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-3019-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-3019/"
+  },
+  "TP-3022": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-3022-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-3022/"
+  },
+  "TP-3026": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-3026-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-3026/"
+  },
+  "TP-31R15": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-31R15-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-31r15/"
+  },
+  "TP-31R19": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-31R19-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-31r19/"
+  },
+  "TP-31R22": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-31R22-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-31r22/"
+  },
+  "TP-31R26": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-31R26-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-31r26/"
+  },
+  "TP-3315": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-3315-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-3315/"
+  },
+  "TP-3319": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-3319-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-3319/"
+  },
+  "TP-3322": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-3322-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-3322/"
+  },
+  "TP-3326": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-3326-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-3326/"
+  },
+  "TP-33R15": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-33R15-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-33r15/"
+  },
+  "TP-33R19": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-33R19-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-33r19/"
+  },
+  "TP-33R22": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-33R22-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-33r22/"
+  },
+  "TP-33R26": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-33R26-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-33r26/"
+  },
+  "TP-3715": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-3715-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-3715/"
+  },
+  "TP-3719": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-3719-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-3719/"
+  },
+  "TP-3722": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-3722-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-3722/"
+  },
+  "TP-3726": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-3726-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-3726/"
+  },
+  "TP-37R15": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-37R15-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-37r15/"
+  },
+  "TP-37R19": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-37R19-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-37r19/"
+  },
+  "TP-37R22": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-37R22-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-37r22/"
+  },
+  "TP-37R26": {
+   "page": "https://www.e-ty.co.jp/seihin/tp-37r26/"
+  },
+  "TP-4015": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-4015-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-4015/"
+  },
+  "TP-4019": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-4019-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-4019/"
+  },
+  "TP-4022": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-4022-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-4022/"
+  },
+  "TP-4026": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-4026-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-4026/"
+  },
+  "TP-40R15": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-40R15-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-40r15/"
+  },
+  "TP-40R19": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-40R19-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-40r19/"
+  },
+  "TP-40R22": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-40R22-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-40r22/"
+  },
+  "TP-40R26": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-40R26-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-40r26/"
+  },
+  "TP-43R15": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-43R15-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-43r15/"
+  },
+  "TP-43R19": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-43R19-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-43r19/"
+  },
+  "TP-43R22": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-43R22-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-43r22/"
+  },
+  "TP-43R26": {
+   "pdf": "https://www.e-ty.co.jp/media/TP-43R26-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/tp-43r26/"
+  },
+  "VGC-2652": {
+   "pdf": "https://www.yodomonooki.jp/download/garage/standard/pdf/VGC-2652-1-A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-2652+1952": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-2652H": {
+   "pdf": "https://www.yodomonooki.jp/download/garage/standard/pdf/VGC-2652-1-A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-2652H+1952H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-2655": {
+   "pdf": "https://www.yodomonooki.jp/download/garage/standard/pdf/VGC-2655-1-A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-2655+1955": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-2655H": {
+   "pdf": "https://www.yodomonooki.jp/download/garage/standard/pdf/VGC-2655-1-A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-2655H+1955H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-2659": {
+   "pdf": "https://www.yodomonooki.jp/download/garage/standard/pdf/VGC-2659-1-A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-2659+1959": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-2659H": {
+   "pdf": "https://www.yodomonooki.jp/download/garage/standard/pdf/VGC-2659-1-A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-2659H+1959H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-2662": {
+   "pdf": "https://www.yodomonooki.jp/download/garage/standard/pdf/VGC-2662-1-A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-2662+1962": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-2662H": {
+   "pdf": "https://www.yodomonooki.jp/download/garage/standard/pdf/VGC-2662-1-A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-2662H+1962H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3052": {
+   "pdf": "https://www.yodomonooki.jp/download/garage/standard/pdf/VGC-3052-1-A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3052+1952": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3052H": {
+   "pdf": "https://www.yodomonooki.jp/download/garage/standard/pdf/VGC-3052-1-A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3052H+1952H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3055": {
+   "pdf": "https://www.yodomonooki.jp/download/garage/standard/pdf/VGC-3055-1-A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3055+1955": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3055H": {
+   "pdf": "https://www.yodomonooki.jp/download/garage/standard/pdf/VGC-3055-1-A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3055H+1955H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3059": {
+   "pdf": "https://www.yodomonooki.jp/download/garage/standard/pdf/VGC-3059-1-A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3059+1959": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3059H": {
+   "pdf": "https://www.yodomonooki.jp/download/garage/standard/pdf/VGC-3059-1-A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3059H+1959H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3062": {
+   "pdf": "https://www.yodomonooki.jp/download/garage/standard/pdf/VGC-3062-1-A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3062+1962": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3062H": {
+   "pdf": "https://www.yodomonooki.jp/download/garage/standard/pdf/VGC-3062-1-A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3062H+1962H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3352": {
+   "pdf": "https://www.yodomonooki.jp/download/garage/standard/pdf/VGC-3352-1-A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3352+1952": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3352H": {
+   "pdf": "https://www.yodomonooki.jp/download/garage/standard/pdf/VGC-3352-1-A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3352H+1952H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3355": {
+   "pdf": "https://www.yodomonooki.jp/download/garage/standard/pdf/VGC-3355-1-A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3355+1955": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3355H": {
+   "pdf": "https://www.yodomonooki.jp/download/garage/standard/pdf/VGC-3355-1-A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3355H+1955H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3359": {
+   "pdf": "https://www.yodomonooki.jp/download/garage/standard/pdf/VGC-3359-1-A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3359+1959": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3359H": {
+   "pdf": "https://www.yodomonooki.jp/download/garage/standard/pdf/VGC-3359-1-A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3359H+1959H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3362": {
+   "pdf": "https://www.yodomonooki.jp/download/garage/standard/pdf/VGC-3362-1-A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3362+1962": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3362H": {
+   "pdf": "https://www.yodomonooki.jp/download/garage/standard/pdf/VGC-3362-1-A_1Y.pdf",
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGC-3362H+1962H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-2652": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-2652+1952": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-2652H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-2652H+1952H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-2655": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-2655+1955": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-2655H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-2655H+1955H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-2659": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-2659+1959": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-2659H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-2659H+1959H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-2662": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-2662+1962": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-2662H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-2662H+1962H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3052": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3052+1952": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3052H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3052H+1952H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3055": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3055+1955": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3055H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3055H+1955H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3059": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3059+1959": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3059H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3059H+1959H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3062": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3062+1962": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3062H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3062H+1962H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3352": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3352+1952": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3352H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3352H+1952H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3355": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3355+1955": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3355H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3355H+1955H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3359": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3359+1959": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3359H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3359H+1959H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3362": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3362+1962": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3362H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "VGCU-3362H+1962H": {
+   "page": "https://www.yodomonooki.jp/download/garage/standard/index.html"
+  },
+  "WS-1819H": {
+   "pdf": "https://www.e-ty.co.jp/media/WS-1819-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ws-1819/"
+  },
+  "WS-1822H": {
+   "pdf": "https://www.e-ty.co.jp/media/WS-1822-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ws-1822/"
+  },
+  "WS-1826H": {
+   "pdf": "https://www.e-ty.co.jp/media/WS-1826-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ws-1826/"
+  },
+  "WS-1829H": {
+   "pdf": "https://www.e-ty.co.jp/media/WS-1829-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ws-1829/"
+  },
+  "WS-2219H": {
+   "pdf": "https://www.e-ty.co.jp/media/WS-2219-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ws-2219/"
+  },
+  "WS-2222H": {
+   "pdf": "https://www.e-ty.co.jp/media/WS-2222-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ws-2222/"
+  },
+  "WS-2226H": {
+   "pdf": "https://www.e-ty.co.jp/media/WS-2226-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ws-2226/"
+  },
+  "WS-2229H": {
+   "pdf": "https://www.e-ty.co.jp/media/WS-2229-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ws-2229/"
+  },
+  "WS-2519H": {
+   "pdf": "https://www.e-ty.co.jp/media/WS-2519-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ws-2519/"
+  },
+  "WS-2522H": {
+   "pdf": "https://www.e-ty.co.jp/media/WS-2522-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ws-2522/"
+  },
+  "WS-2526H": {
+   "pdf": "https://www.e-ty.co.jp/media/WS-2526-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ws-2526/"
+  },
+  "WS-2529H": {
+   "pdf": "https://www.e-ty.co.jp/media/WS-2529-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ws-2529/"
+  },
+  "WS-2919H": {
+   "pdf": "https://www.e-ty.co.jp/media/WS-2919-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ws-2919/"
+  },
+  "WS-2922H": {
+   "pdf": "https://www.e-ty.co.jp/media/WS-2922-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ws-2922/"
+  },
+  "WS-2926H": {
+   "pdf": "https://www.e-ty.co.jp/media/WS-2926-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ws-2926/"
+  },
+  "WS-2929H": {
+   "pdf": "https://www.e-ty.co.jp/media/WS-2929-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ws-2929/"
+  },
+  "WSB-2226H": {
+   "pdf": "https://www.e-ty.co.jp/media/WSB-2226-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/wsb-2226/"
+  },
+  "WSB-2229H": {
+   "pdf": "https://www.e-ty.co.jp/media/WSB-2229-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/wsb-2229/"
+  },
+  "WSB-2526H": {
+   "pdf": "https://www.e-ty.co.jp/media/WSB-2526-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/wsb-2526/"
+  },
+  "WSB-2529H": {
+   "pdf": "https://www.e-ty.co.jp/media/WSB-2529-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/wsb-2529/"
+  },
+  "WSB-2926H": {
+   "pdf": "https://www.e-ty.co.jp/media/WSB-2926-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/wsb-2926/"
+  },
+  "WSB-2929H": {
+   "pdf": "https://www.e-ty.co.jp/media/WSB-2929-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/wsb-2929/"
+  }
+ }
+}

@@ -5,8 +5,10 @@
 見積書や販売店の商品名にある型番で引く人に向けて、1型番1ページで
   ・屋根を含む外形と本体の寸法、床面積、公式の内寸・開口
   ・実売の最安（Yahoo!ショッピング。取得日・税込・本体のみか組立込みか・地域限定の有無を添える）
+  ・メーカー公式の図面（PDF）とダウンロードページへのリンク（data/official-drawings.json。2026-12-24）
   ・同じシリーズで寸法が近い型番、寸法が近い他社の型番
-を並べる。データは index.html の PRODUCTS／INNER、data/body-dims.json、data/prices.json だけ。
+を並べる。データは index.html の PRODUCTS／INNER、data/body-dims.json、data/prices.json、
+data/official-drawings.json だけ。
 
 作るのは「価格が取れた型番」だけ（価格の無い型番のページは薄くなるので作らない。計画どおり）。
 一度作ったページは、価格が取れなくなっても消さない（外から来た人が404にならないように、
@@ -43,6 +45,38 @@ def fm(v):
 
 def yen(v):
     return format(v, ",") + "円"
+
+
+def load_drawings():
+    path = os.path.join(ROOT, "data", "official-drawings.json")
+    if not os.path.exists(path):
+        return {}, {}
+    j = json.load(io.open(path, encoding="utf-8"))
+    return j.get("codes", {}), j.get("_meta", {})
+
+
+PAGE_LABEL = {"inaba": "イナバのダウンロードページ（図面・CADデータ・組立説明書）",
+              "yodoko": "ヨドコウのダウンロードページ（図面・CADデータ・組立説明書）",
+              "takubo": "タクボの製品ページ（図面・組立説明書のPDF）"}
+
+
+def drawing_html(code, maker, mk, dr, meta):
+    """公式の図面の欄。リンク先はメーカーのサイトだけ（当サイトでは図面を複製しない）"""
+    items = []
+    if dr.get("pdf"):
+        items.append('<li><a href="%s" target="_blank" rel="noopener">%sの図面 %s（PDF）</a></li>'
+                     % (C.esc(dr["pdf"]), maker, C.esc(code)))
+    if dr.get("page"):
+        items.append('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>'
+                     % (C.esc(dr["page"]), PAGE_LABEL[mk]))
+    if not items:
+        return "<p>この型番の図面は、メーカーのサイトで見つけられていません。</p>"
+    lead = ("メーカーが公開している、この型番の図面です。"
+            if dr.get("pdf") else
+            "この型番の図面は、型番とファイル名が一つに対応しないため、メーカーのページから選んでください。")
+    return ('<p>%s</p><ul class="cp-draw">%s</ul><p class="note">リンク先はメーカーのサイトです（%s に開けることを確認）。'
+            '図面が改訂されると、ファイルの場所が変わることがあります。</p>'
+            % (lead, "".join(items), meta.get("checked", "")))
 
 
 def price_html(code, e, meta):
@@ -85,6 +119,7 @@ def main():
     body = C.load_body()
     inner = C.load_inner()
     prices, meta = PS.load_prices()
+    drawings, draw_meta = load_drawings()
     srcs = sorted(meta.get("sources") or [])
     style = C.load_style()
     rows = []
@@ -136,6 +171,11 @@ def main():
         if lo:
             desc += "Yahoo!ショッピングの実売の最安は%s（%s時点、税込）。" % (yen(lo), meta.get("fetched_at", ""))
         inn = inner.get(code)
+        dr = drawings.get(code) or {}
+        draw_html = drawing_html(code, maker, p["maker"], dr, draw_meta)
+        if dr.get("pdf"):
+            title = "%s の寸法・図面・実売価格（%s %s）" % (code, maker, p["name"])
+            desc += "メーカー公式の図面（PDF）へのリンクも載せています。"
         trs = [("屋根を含む外形<br><small>間口×奥行×高さ</small>", "%s×%s×%s mm" % (fm(w), fm(d), fm(h))),
                ("本体（土台回り）<br><small>間口×奥行</small>", "%s×%s mm" % (fm(bw), fm(bd))),
                ("床面積（本体）", "%.2f ㎡" % area)]
@@ -180,6 +220,9 @@ def main():
     %(table)s
     <p class="note">間口・奥行は各メーカーの詳細寸法表・図面にある屋根の寸法で、本体より一回り大きくなります。床面積は本体の寸法で出しています。設置するときは本体の下に基礎ブロック（基本 高さ約10cm）を敷くため、実際の高さは高さ＋約10cmになります。壁との隙間は<a href="../articles/monooki-size-and-placement.html">壁との隙間の記事</a>、確認申請と固定資産税は<a href="../articles/monooki-kakunin-shinsei-koteishisanzei.html">こちらの記事</a>にまとめています。</p>
 
+    <h2>公式の図面</h2>
+    %(draw)s
+
     <h2>同じシリーズで寸法が近い型番</h2>
     %(sib)s
 
@@ -190,7 +233,7 @@ def main():
 """ % dict(code=C.esc(code), maker=maker, name=C.esc(p["name"]), cat=C.esc(p["cat"]),
            w=fm(w), d=fm(d), h=fm(h), price=ph,
            note_html=('<p class="note">%s</p>' % note) if note else "",
-           table=table, sib=sib_t, oth=oth_t, prod=prod_link)
+           table=table, draw=draw_html, sib=sib_t, oth=oth_t, prod=prod_link)
         url = C.SITE + "code/" + slug(code) + ".html"
         crumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "トップ", "item": C.SITE},
@@ -214,6 +257,8 @@ def main():
 CSS = """
 <style>
   /* AUTO_CODEPAGE_CSS（build-code-pages.py） */
+  .cp-draw { margin: 8px 0; padding-left: 1.2em; }
+  .cp-draw li { margin: 4px 0; }
   .cp-price { border: 1px solid var(--linesoft, #ddd); padding: 14px 18px; margin: 12px 0; }
   .cp-price-label { margin: 0; font-size: 12px; color: var(--mute, #6b6b6b); }
   .cp-price-main { margin: 4px 0; font-size: 26px; font-weight: 700; }
