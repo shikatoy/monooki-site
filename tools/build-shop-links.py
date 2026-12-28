@@ -73,9 +73,11 @@ DEST = {
 NO_DEST = {
     "inaba-takuhai-box", "yodoko-elmo-shutter",
     "inaba-forta-large", "inaba-forta-tall",
-    # 2026-12-28 追加。タクボのガレージ2シリーズは、エクスショップの一覧での行き先をまだ確かめていない
-    # （価格はサイズ表の Yahoo!ショッピングのリンクで出ている）
+    # 2026-12-28 追加。エクスショップの倉庫・ガレージの一覧は、メーカーの絞り込みがイナバだけで
+    # （ドマール・ガレーディア・バイク保管庫・イナバ倉庫・アルシア）、タクボのガレージとイナバのタフレージは無い。
+    # 価格はサイズ表の Yahoo!ショッピングのリンクで出ている
     "takubo-bellforma-scudo", "takubo-curlforma-scudo",
+    "inaba-toughrage-overslide", "inaba-toughrage-shutter",
 }
 
 NOTE = ('<p class="shop-none">提携先の販売店では、このシリーズの一覧を確認できていません。'

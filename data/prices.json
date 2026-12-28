@@ -43277,6 +43277,732 @@
    },
    "status": "ok"
   },
+  "WG-D3658MP": {
+   "body": {
+    "limited": false,
+    "max": 1663586,
+    "min": 1472200,
+    "n": 9,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "あいあいショップさくら",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/iisakura39/inaba231116-030-000073-z.html"
+   },
+   "body_lim": {
+    "limited": true,
+    "max": 1561495,
+    "min": 1358280,
+    "n": 4,
+    "n_limited": 4,
+    "postage": "送料無料",
+    "shop": "ガレージ・物置CLUB",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sazye/wg-d3658mp.html"
+   },
+   "dropped": {
+    "法人限定など個人が買えない": 2
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": {
+    "limited": true,
+    "max": 1336720,
+    "min": 1336720,
+    "n": 1,
+    "n_limited": 1,
+    "postage": "送料無料",
+    "shop": "only one shop",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/wasou/wg-d3658mp.html"
+   },
+   "query": "イナバ WG-D3658MP",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%A4%E3%83%8A%E3%83%90%20WG-D3658MP/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%A4%E3%83%8A%E3%83%90%20WG-D3658MP&X=2"
+   },
+   "status": "ok"
+  },
+  "WG-D3666MP": {
+   "body": {
+    "limited": false,
+    "max": 1824724,
+    "min": 1614800,
+    "n": 9,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "あいあいショップさくら",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/iisakura39/inaba231116-030-000075-z.html"
+   },
+   "body_lim": {
+    "limited": true,
+    "max": 1713978,
+    "min": 1489950,
+    "n": 4,
+    "n_limited": 4,
+    "postage": "送料無料",
+    "shop": "ガレージ・物置CLUB",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sazye/wg-d3666mp.html"
+   },
+   "dropped": {
+    "法人限定など個人が買えない": 2
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": {
+    "limited": true,
+    "max": 1466300,
+    "min": 1466300,
+    "n": 1,
+    "n_limited": 1,
+    "postage": "送料無料",
+    "shop": "only one shop",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/wasou/wg-d3666mp.html"
+   },
+   "query": "イナバ WG-D3666MP",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%A4%E3%83%8A%E3%83%90%20WG-D3666MP/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%A4%E3%83%8A%E3%83%90%20WG-D3666MP&X=2"
+   },
+   "status": "ok"
+  },
+  "WG-D3676MP": {
+   "body": {
+    "limited": false,
+    "max": 1888343,
+    "min": 1671100,
+    "n": 9,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "家電と住設のイークローバー",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/clover8888/inaba231116-030-000077-z.html"
+   },
+   "body_lim": {
+    "limited": true,
+    "max": 1773909,
+    "min": 1541925,
+    "n": 4,
+    "n_limited": 4,
+    "postage": "送料無料",
+    "shop": "ガレージ・物置CLUB",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sazye/wg-d3676mp.html"
+   },
+   "dropped": {
+    "法人限定など個人が買えない": 2
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": {
+    "limited": true,
+    "max": 1517450,
+    "min": 1517450,
+    "n": 1,
+    "n_limited": 1,
+    "postage": "送料無料",
+    "shop": "only one shop",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/wasou/wg-d3676mp.html"
+   },
+   "query": "イナバ WG-D3676MP",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%A4%E3%83%8A%E3%83%90%20WG-D3676MP/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%A4%E3%83%8A%E3%83%90%20WG-D3676MP&X=2"
+   },
+   "status": "ok"
+  },
+  "WG-D5458MP": {
+   "body": {
+    "limited": false,
+    "max": 2060668,
+    "min": 1823600,
+    "n": 9,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "あいあいショップさくら",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/iisakura39/inaba231116-030-000078-z.html"
+   },
+   "body_lim": {
+    "limited": true,
+    "max": 1934736,
+    "min": 1682604,
+    "n": 4,
+    "n_limited": 4,
+    "postage": "送料無料",
+    "shop": "ガレージ・物置CLUB",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sazye/wg-d5458mp.html"
+   },
+   "dropped": {
+    "法人限定など個人が買えない": 2
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": {
+    "limited": true,
+    "max": 1655896,
+    "min": 1655896,
+    "n": 1,
+    "n_limited": 1,
+    "postage": "送料無料",
+    "shop": "only one shop",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/wasou/wg-d5458mp.html"
+   },
+   "query": "イナバ WG-D5458MP",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%A4%E3%83%8A%E3%83%90%20WG-D5458MP/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%A4%E3%83%8A%E3%83%90%20WG-D5458MP&X=2"
+   },
+   "status": "ok"
+  },
+  "WG-D5466MP": {
+   "body": {
+    "limited": false,
+    "max": 2278758,
+    "min": 2016600,
+    "n": 9,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "家電と住設のイークローバー",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/clover8888/inaba231116-030-000080-z.html"
+   },
+   "body_lim": {
+    "limited": true,
+    "max": 2139564,
+    "min": 1860705,
+    "n": 4,
+    "n_limited": 4,
+    "postage": "送料無料",
+    "shop": "ガレージ・物置CLUB",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sazye/wg-d5466mp.html"
+   },
+   "dropped": {
+    "法人限定など個人が買えない": 2
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": {
+    "limited": true,
+    "max": 1831170,
+    "min": 1831170,
+    "n": 1,
+    "n_limited": 1,
+    "postage": "送料無料",
+    "shop": "only one shop",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/wasou/wg-d5466mp.html"
+   },
+   "query": "イナバ WG-D5466MP",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%A4%E3%83%8A%E3%83%90%20WG-D5466MP/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%A4%E3%83%8A%E3%83%90%20WG-D5466MP&X=2"
+   },
+   "status": "ok"
+  },
+  "WG-D5476MP": {
+   "body": {
+    "limited": false,
+    "max": 2357745,
+    "min": 2086500,
+    "n": 9,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "家電と住設のイークローバー",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/clover8888/inaba231116-030-000082-z.html"
+   },
+   "body_lim": {
+    "limited": true,
+    "max": 2213909,
+    "min": 1925154,
+    "n": 4,
+    "n_limited": 4,
+    "postage": "送料無料",
+    "shop": "ガレージ・物置CLUB",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sazye/wg-d5476mp.html"
+   },
+   "dropped": {
+    "法人限定など個人が買えない": 2
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": {
+    "limited": true,
+    "max": 1894596,
+    "min": 1894596,
+    "n": 1,
+    "n_limited": 1,
+    "postage": "送料無料",
+    "shop": "only one shop",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/wasou/wg-d5476mp.html"
+   },
+   "query": "イナバ WG-D5476MP",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%A4%E3%83%8A%E3%83%90%20WG-D5476MP/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%A4%E3%83%8A%E3%83%90%20WG-D5476MP&X=2"
+   },
+   "status": "ok"
+  },
+  "WG-D5486MP": {
+   "body": null,
+   "body_lim": null,
+   "dropped": {},
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "イナバ WG-D5486MP",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%A4%E3%83%8A%E3%83%90%20WG-D5486MP/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%A4%E3%83%8A%E3%83%90%20WG-D5486MP&X=2"
+   },
+   "status": "none"
+  },
+  "WG-D6058MP": {
+   "body": {
+    "limited": false,
+    "max": 2212540,
+    "min": 1958000,
+    "n": 9,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "家電と住設のイークローバー",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/clover8888/inaba231116-030-000084-z.html"
+   },
+   "body_lim": {
+    "limited": true,
+    "max": 2077357,
+    "min": 1806651,
+    "n": 4,
+    "n_limited": 4,
+    "postage": "送料無料",
+    "shop": "ガレージ・物置CLUB",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sazye/wg-d6058mp.html"
+   },
+   "dropped": {
+    "法人限定など個人が買えない": 2
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": {
+    "limited": true,
+    "max": 1777974,
+    "min": 1777974,
+    "n": 1,
+    "n_limited": 1,
+    "postage": "送料無料",
+    "shop": "only one shop",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/wasou/wg-d6058mp.html"
+   },
+   "query": "イナバ WG-D6058MP",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%A4%E3%83%8A%E3%83%90%20WG-D6058MP/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%A4%E3%83%8A%E3%83%90%20WG-D6058MP&X=2"
+   },
+   "status": "ok"
+  },
+  "WG-D6066MP": {
+   "body": {
+    "limited": false,
+    "max": 2436619,
+    "min": 2156300,
+    "n": 9,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "あいあいショップさくら",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/iisakura39/inaba231116-030-000086-z.html"
+   },
+   "body_lim": {
+    "limited": true,
+    "max": 2288253,
+    "min": 1989603,
+    "n": 4,
+    "n_limited": 4,
+    "postage": "送料無料",
+    "shop": "ガレージ・物置CLUB",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sazye/wg-d6066mp.html"
+   },
+   "dropped": {
+    "法人限定など個人が買えない": 2
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": {
+    "limited": true,
+    "max": 1958022,
+    "min": 1958022,
+    "n": 1,
+    "n_limited": 1,
+    "postage": "送料無料",
+    "shop": "only one shop",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/wasou/wg-d6066mp.html"
+   },
+   "query": "イナバ WG-D6066MP",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%A4%E3%83%8A%E3%83%90%20WG-D6066MP/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%A4%E3%83%8A%E3%83%90%20WG-D6066MP&X=2"
+   },
+   "status": "ok"
+  },
+  "WG-D6076MP": {
+   "body": {
+    "limited": false,
+    "max": 2518996,
+    "min": 2229200,
+    "n": 9,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "家電と住設のイークローバー",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/clover8888/inaba231116-030-000088-z.html"
+   },
+   "body_lim": {
+    "limited": true,
+    "max": 2364874,
+    "min": 2056824,
+    "n": 4,
+    "n_limited": 4,
+    "postage": "送料無料",
+    "shop": "ガレージ・物置CLUB",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sazye/wg-d6076mp.html"
+   },
+   "dropped": {
+    "法人限定など個人が買えない": 2
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": {
+    "limited": true,
+    "max": 2024176,
+    "min": 2024176,
+    "n": 1,
+    "n_limited": 1,
+    "postage": "送料無料",
+    "shop": "only one shop",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/wasou/wg-d6076mp.html"
+   },
+   "query": "イナバ WG-D6076MP",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%A4%E3%83%8A%E3%83%90%20WG-D6076MP/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%A4%E3%83%8A%E3%83%90%20WG-D6076MP&X=2"
+   },
+   "status": "ok"
+  },
+  "WG-D6086MP": {
+   "body": null,
+   "body_lim": null,
+   "dropped": {},
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "イナバ WG-D6086MP",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%A4%E3%83%8A%E3%83%90%20WG-D6086MP/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%A4%E3%83%8A%E3%83%90%20WG-D6086MP&X=2"
+   },
+   "status": "none"
+  },
+  "WG-S3666MP": {
+   "body": {
+    "limited": false,
+    "max": 1895078,
+    "min": 1614800,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "あいあいショップさくら",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/iisakura39/inaba240118-030-000199-v.html"
+   },
+   "body_lim": {
+    "limited": true,
+    "max": 1655492,
+    "min": 1489950,
+    "n": 2,
+    "n_limited": 2,
+    "postage": "送料無料",
+    "shop": "only one shop",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/wasou/wg-s3666mp.html"
+   },
+   "dropped": {
+    "部品・オプション": 2
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "イナバ WG-S3666MP",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%A4%E3%83%8A%E3%83%90%20WG-S3666MP/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%A4%E3%83%8A%E3%83%90%20WG-S3666MP&X=2"
+   },
+   "status": "ok"
+  },
+  "WG-S3676MP": {
+   "body": {
+    "limited": false,
+    "max": 1960335,
+    "min": 1671100,
+    "n": 12,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "あいあいショップさくら",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/iisakura39/inaba240118-030-000203-v.html"
+   },
+   "body_lim": {
+    "limited": true,
+    "max": 1713242,
+    "min": 1541925,
+    "n": 2,
+    "n_limited": 2,
+    "postage": "送料無料",
+    "shop": "only one shop",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/wasou/wg-s3676mp.html"
+   },
+   "dropped": {
+    "部品・オプション": 2
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "イナバ WG-S3676MP",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%A4%E3%83%8A%E3%83%90%20WG-S3676MP/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%A4%E3%83%8A%E3%83%90%20WG-S3676MP&X=2"
+   },
+   "status": "ok"
+  },
+  "WG-S5466MP": {
+   "body": {
+    "limited": false,
+    "max": 2360581,
+    "min": 2016600,
+    "n": 12,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "あいあいショップさくら",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/iisakura39/inaba240118-030-000205-v.html"
+   },
+   "body_lim": {
+    "limited": true,
+    "max": 2067442,
+    "min": 2067442,
+    "n": 1,
+    "n_limited": 1,
+    "postage": "送料無料",
+    "shop": "住設建材カナモンジャー",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/kanamonja-net/inb-wg-s5466mp.html"
+   },
+   "dropped": {
+    "部品・オプション": 2
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": {
+    "limited": true,
+    "max": 1860705,
+    "min": 1860705,
+    "n": 1,
+    "n_limited": 1,
+    "postage": "送料無料",
+    "shop": "only one shop",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/wasou/wg-s5466mp.html"
+   },
+   "query": "イナバ WG-S5466MP",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%A4%E3%83%8A%E3%83%90%20WG-S5466MP/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%A4%E3%83%8A%E3%83%90%20WG-S5466MP&X=2"
+   },
+   "status": "ok"
+  },
+  "WG-S5476MP": {
+   "body": {
+    "limited": false,
+    "max": 2441501,
+    "min": 2086500,
+    "n": 12,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "家電と住設のイークローバー",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/clover8888/inaba240118-030-000209-v.html"
+   },
+   "body_lim": {
+    "limited": true,
+    "max": 2139052,
+    "min": 2139052,
+    "n": 1,
+    "n_limited": 1,
+    "postage": "送料無料",
+    "shop": "住設建材カナモンジャー",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/kanamonja-net/inb-wg-s5476mp.html"
+   },
+   "dropped": {
+    "型番が一致しない": 2
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": {
+    "limited": true,
+    "max": 1925154,
+    "min": 1925154,
+    "n": 1,
+    "n_limited": 1,
+    "postage": "送料無料",
+    "shop": "only one shop",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/wasou/wg-s5476mp.html"
+   },
+   "query": "イナバ WG-S5476MP",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%A4%E3%83%8A%E3%83%90%20WG-S5476MP/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%A4%E3%83%8A%E3%83%90%20WG-S5476MP&X=2"
+   },
+   "status": "ok"
+  },
+  "WG-S5486MP": {
+   "body": null,
+   "body_lim": null,
+   "dropped": {},
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "イナバ WG-S5486MP",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%A4%E3%83%8A%E3%83%90%20WG-S5486MP/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%A4%E3%83%8A%E3%83%90%20WG-S5486MP&X=2"
+   },
+   "status": "none"
+  },
+  "WG-S6066MP": {
+   "body": {
+    "limited": false,
+    "max": 2522420,
+    "min": 2156300,
+    "n": 12,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "あいあいショップさくら",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/iisakura39/inaba240118-030-000213-v.html"
+   },
+   "body_lim": {
+    "limited": true,
+    "max": 2210662,
+    "min": 2210662,
+    "n": 1,
+    "n_limited": 1,
+    "postage": "送料無料",
+    "shop": "住設建材カナモンジャー",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/kanamonja-net/inb-wg-s6066mp.html"
+   },
+   "dropped": {
+    "型番が一致しない": 2
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": {
+    "limited": true,
+    "max": 1989603,
+    "min": 1989603,
+    "n": 1,
+    "n_limited": 1,
+    "postage": "送料無料",
+    "shop": "only one shop",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/wasou/wg-s6066mp.html"
+   },
+   "query": "イナバ WG-S6066MP",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%A4%E3%83%8A%E3%83%90%20WG-S6066MP/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%A4%E3%83%8A%E3%83%90%20WG-S6066MP&X=2"
+   },
+   "status": "ok"
+  },
+  "WG-S6076MP": {
+   "body": {
+    "limited": false,
+    "max": 2606820,
+    "min": 2229200,
+    "n": 12,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "家電と住設のイークローバー",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/clover8888/inaba240118-030-000217-v.html"
+   },
+   "body_lim": {
+    "limited": true,
+    "max": 2285352,
+    "min": 2285352,
+    "n": 1,
+    "n_limited": 1,
+    "postage": "送料無料",
+    "shop": "住設建材カナモンジャー",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/kanamonja-net/inb-wg-s6076mp.html"
+   },
+   "dropped": {
+    "型番が一致しない": 2
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": {
+    "limited": true,
+    "max": 2056824,
+    "min": 2056824,
+    "n": 1,
+    "n_limited": 1,
+    "postage": "送料無料",
+    "shop": "only one shop",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/wasou/wg-s6076mp.html"
+   },
+   "query": "イナバ WG-S6076MP",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%A4%E3%83%8A%E3%83%90%20WG-S6076MP/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%A4%E3%83%8A%E3%83%90%20WG-S6076MP&X=2"
+   },
+   "status": "ok"
+  },
+  "WG-S6086MP": {
+   "body": null,
+   "body_lim": null,
+   "dropped": {},
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "イナバ WG-S6086MP",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%A4%E3%83%8A%E3%83%90%20WG-S6086MP/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%A4%E3%83%8A%E3%83%90%20WG-S6086MP&X=2"
+   },
+   "status": "none"
+  },
   "WS-1819H": {
    "body": {
     "limited": false,
