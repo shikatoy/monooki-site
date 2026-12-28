@@ -55,6 +55,11 @@ def load_drawings():
     return j.get("codes", {}), j.get("_meta", {})
 
 
+# メーカーの価格改定の案内（2026-12-28。告知は build-price-revision.py の出典のとおり）
+REV = {"inaba": '<p class="note">イナバは<b>2027年1月1日から</b>物置製品全般の価格改定（約4〜5%、機種により異なる）を告知しています。実売価格の動きは<a href="../products/price-revision-2027.html">物置の価格改定（2027年）</a>に週1回まとめています。</p>',
+       "takubo": '<p class="note">タクボは<b>2027年2月1日のご注文分から</b>一部製品の価格改定（約3%）と標準組立費の改定（約10%）を告知しています。実売価格の動きは<a href="../products/price-revision-2027.html">物置の価格改定（2027年）</a>に週1回まとめています。</p>'}
+
+
 PAGE_LABEL = {"inaba": "イナバのダウンロードページ（図面・CADデータ・組立説明書）",
               "yodoko": "ヨドコウのダウンロードページ（図面・CADデータ・組立説明書）",
               "takubo": "タクボの製品ページ（図面・組立説明書のPDF）"}
@@ -215,6 +220,7 @@ def main():
     <h2>実売の最安</h2>
     %(price)s
     %(note_html)s
+    %(rev)s
 
     <h2>寸法</h2>
     %(table)s
@@ -233,7 +239,7 @@ def main():
 """ % dict(code=C.esc(code), maker=maker, name=C.esc(p["name"]), cat=C.esc(p["cat"]),
            w=fm(w), d=fm(d), h=fm(h), price=ph,
            note_html=('<p class="note">%s</p>' % note) if note else "",
-           table=table, draw=draw_html, sib=sib_t, oth=oth_t, prod=prod_link)
+           table=table, draw=draw_html, sib=sib_t, rev=REV.get(p["maker"], ""), oth=oth_t, prod=prod_link)
         url = C.SITE + "code/" + slug(code) + ".html"
         crumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "トップ", "item": C.SITE},
