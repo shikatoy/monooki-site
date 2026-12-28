@@ -1,7 +1,7 @@
 {
  "_meta": {
-  "checked": "2026-12-24",
-  "urls": 1218,
+  "checked": "2026-12-28",
+  "urls": 1302,
   "bad": []
  },
  "codes": {
@@ -4339,6 +4339,174 @@
   "WSB-2929H": {
    "pdf": "https://www.e-ty.co.jp/media/WSB-2929-CD.pdf",
    "page": "https://www.e-ty.co.jp/seihin/wsb-2929/"
+  },
+  "XL-2753": {
+   "pdf": "https://www.e-ty.co.jp/media/XL-2753-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/xl-2753/"
+  },
+  "XL-2760": {
+   "pdf": "https://www.e-ty.co.jp/media/XL-2760-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/xl-2760/"
+  },
+  "XL-3153": {
+   "pdf": "https://www.e-ty.co.jp/media/XL-3153-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/xl-3153/"
+  },
+  "XL-3160": {
+   "pdf": "https://www.e-ty.co.jp/media/XL-3160-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/xl-3160/"
+  },
+  "XL-3165": {
+   "pdf": "https://www.e-ty.co.jp/media/XL-3165-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/xl-3165/"
+  },
+  "XL-3460": {
+   "pdf": "https://www.e-ty.co.jp/media/XL-3460-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/xl-3460/"
+  },
+  "XL-3465": {
+   "pdf": "https://www.e-ty.co.jp/media/XL-3465-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/xl-3465/"
+  },
+  "XM-2753": {
+   "pdf": "https://www.e-ty.co.jp/media/XM-2753-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/xm-2753/"
+  },
+  "XM-2760": {
+   "pdf": "https://www.e-ty.co.jp/media/XM-2760-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/xm-2760/"
+  },
+  "XM-3153": {
+   "pdf": "https://www.e-ty.co.jp/media/XM-3153-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/xm-3153/"
+  },
+  "XM-3160": {
+   "pdf": "https://www.e-ty.co.jp/media/XM-3160-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/xm-3160/"
+  },
+  "XM-3165": {
+   "pdf": "https://www.e-ty.co.jp/media/XM-3165-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/xm-3165/"
+  },
+  "XM-3460": {
+   "pdf": "https://www.e-ty.co.jp/media/XM-3460-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/xm-3460/"
+  },
+  "XM-3465": {
+   "pdf": "https://www.e-ty.co.jp/media/XM-3465-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/xm-3465/"
+  },
+  "XS-2753": {
+   "pdf": "https://www.e-ty.co.jp/media/XS-2753-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/xs-2753/"
+  },
+  "XS-2760": {
+   "pdf": "https://www.e-ty.co.jp/media/XS-2760-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/xs-2760/"
+  },
+  "XS-3153": {
+   "pdf": "https://www.e-ty.co.jp/media/XS-3153-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/xs-3153/"
+  },
+  "XS-3160": {
+   "pdf": "https://www.e-ty.co.jp/media/XS-3160-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/xs-3160/"
+  },
+  "XS-3165": {
+   "pdf": "https://www.e-ty.co.jp/media/XS-3165-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/xs-3165/"
+  },
+  "XS-3460": {
+   "pdf": "https://www.e-ty.co.jp/media/XS-3460-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/xs-3460/"
+  },
+  "XS-3465": {
+   "pdf": "https://www.e-ty.co.jp/media/XS-3465-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/xs-3465/"
+  },
+  "YL-2753": {
+   "pdf": "https://www.e-ty.co.jp/media/YL-2753-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/yl-2753/"
+  },
+  "YL-2760": {
+   "pdf": "https://www.e-ty.co.jp/media/YL-2760-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/yl-2760/"
+  },
+  "YL-3153": {
+   "pdf": "https://www.e-ty.co.jp/media/YL-3153-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/yl-3153/"
+  },
+  "YL-3160": {
+   "pdf": "https://www.e-ty.co.jp/media/YL-3160-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/yl-3160/"
+  },
+  "YL-3165": {
+   "pdf": "https://www.e-ty.co.jp/media/YL-3165-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/yl-3165/"
+  },
+  "YL-3460": {
+   "pdf": "https://www.e-ty.co.jp/media/YL-3460-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/yl-3460/"
+  },
+  "YL-3465": {
+   "pdf": "https://www.e-ty.co.jp/media/YL-3465-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/yl-3465/"
+  },
+  "YM-2753": {
+   "pdf": "https://www.e-ty.co.jp/media/YM-2753-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ym-2753/"
+  },
+  "YM-2760": {
+   "pdf": "https://www.e-ty.co.jp/media/YM-2760-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ym-2760/"
+  },
+  "YM-3153": {
+   "pdf": "https://www.e-ty.co.jp/media/YM-3153-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ym-3153/"
+  },
+  "YM-3160": {
+   "pdf": "https://www.e-ty.co.jp/media/YM-3160-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ym-3160/"
+  },
+  "YM-3165": {
+   "pdf": "https://www.e-ty.co.jp/media/YM-3165-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ym-3165/"
+  },
+  "YM-3460": {
+   "pdf": "https://www.e-ty.co.jp/media/YM-3460-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ym-3460/"
+  },
+  "YM-3465": {
+   "pdf": "https://www.e-ty.co.jp/media/YM-3465-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ym-3465/"
+  },
+  "YS-2753": {
+   "pdf": "https://www.e-ty.co.jp/media/YS-2753-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ys-2753/"
+  },
+  "YS-2760": {
+   "pdf": "https://www.e-ty.co.jp/media/YS-2760-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ys-2760/"
+  },
+  "YS-3153": {
+   "pdf": "https://www.e-ty.co.jp/media/YS-3153-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ys-3153/"
+  },
+  "YS-3160": {
+   "pdf": "https://www.e-ty.co.jp/media/YS-3160-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ys-3160/"
+  },
+  "YS-3165": {
+   "pdf": "https://www.e-ty.co.jp/media/YS-3165-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ys-3165/"
+  },
+  "YS-3460": {
+   "pdf": "https://www.e-ty.co.jp/media/YS-3460-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ys-3460/"
+  },
+  "YS-3465": {
+   "pdf": "https://www.e-ty.co.jp/media/YS-3465-CD.pdf",
+   "page": "https://www.e-ty.co.jp/seihin/ys-3465/"
   }
  }
 }

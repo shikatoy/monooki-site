@@ -43848,6 +43848,1104 @@
     "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20WSB-2929H&X=2"
    },
    "status": "ok"
+  },
+  "XL-2753": {
+   "body": {
+    "limited": false,
+    "max": 1343900,
+    "min": 545491,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY・エクステリアG-STYLE",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/ex-gstyle/tb07-2611-bfs-017.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ XL-2753",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20XL-2753/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20XL-2753&X=2"
+   },
+   "status": "ok"
+  },
+  "XL-2760": {
+   "body": {
+    "limited": false,
+    "max": 1479800,
+    "min": 599690,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY・エクステリアG-STYLE",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/ex-gstyle/tb07-2611-bfs-041.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ XL-2760",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20XL-2760/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20XL-2760&X=2"
+   },
+   "status": "ok"
+  },
+  "XL-3153": {
+   "body": {
+    "limited": false,
+    "max": 1405200,
+    "min": 565890,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY・エクステリアG-STYLE",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/ex-gstyle/tb07-2611-bfs-065.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ XL-3153",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20XL-3153/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20XL-3153&X=2"
+   },
+   "status": "ok"
+  },
+  "XL-3160": {
+   "body": {
+    "limited": false,
+    "max": 1522800,
+    "min": 618690,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY・エクステリアG-STYLE",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/ex-gstyle/tb07-2611-bfs-089.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ XL-3160",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20XL-3160/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20XL-3160&X=2"
+   },
+   "status": "ok"
+  },
+  "XL-3165": {
+   "body": {
+    "limited": false,
+    "max": 1603000,
+    "min": 652490,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY 建材市場 STYLE-JAPAN-GROUP",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sjg-f/tb07-2611-bfs-113.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ XL-3165",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20XL-3165/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20XL-3165&X=2"
+   },
+   "status": "ok"
+  },
+  "XL-3460": {
+   "body": {
+    "limited": false,
+    "max": 1725500,
+    "min": 693290,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY・エクステリアG-STYLE",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/ex-gstyle/tb07-2611-bfs-137.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ XL-3460",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20XL-3460/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20XL-3460&X=2"
+   },
+   "status": "ok"
+  },
+  "XL-3465": {
+   "body": {
+    "limited": false,
+    "max": 1834600,
+    "min": 737590,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY・エクステリアG-STYLE",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/ex-gstyle/tb07-2611-bfs-161.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ XL-3465",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20XL-3465/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20XL-3465&X=2"
+   },
+   "status": "ok"
+  },
+  "XM-2753": {
+   "body": {
+    "limited": false,
+    "max": 1211600,
+    "min": 483490,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY 建材市場 STYLE-JAPAN-GROUP",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sjg-f/tb07-2611-bfs-009.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ XM-2753",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20XM-2753/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20XM-2753&X=2"
+   },
+   "status": "ok"
+  },
+  "XM-2760": {
+   "body": {
+    "limited": false,
+    "max": 1272800,
+    "min": 512389,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY・エクステリアG-STYLE",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/ex-gstyle/tb07-2611-bfs-033.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ XM-2760",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20XM-2760/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20XM-2760&X=2"
+   },
+   "status": "ok"
+  },
+  "XM-3153": {
+   "body": {
+    "limited": false,
+    "max": 1327000,
+    "min": 525790,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY・エクステリアG-STYLE",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/ex-gstyle/tb07-2611-bfs-057.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ XM-3153",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20XM-3153/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20XM-3153&X=2"
+   },
+   "status": "ok"
+  },
+  "XM-3160": {
+   "body": {
+    "limited": false,
+    "max": 1396000,
+    "min": 556690,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY・エクステリアG-STYLE",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/ex-gstyle/tb07-2611-bfs-081.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ XM-3160",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20XM-3160/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20XM-3160&X=2"
+   },
+   "status": "ok"
+  },
+  "XM-3165": {
+   "body": {
+    "limited": false,
+    "max": 1548800,
+    "min": 616590,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY・エクステリアG-STYLE",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/ex-gstyle/tb07-2611-bfs-105.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ XM-3165",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20XM-3165/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20XM-3165&X=2"
+   },
+   "status": "ok"
+  },
+  "XM-3460": {
+   "body": {
+    "limited": false,
+    "max": 1588200,
+    "min": 619390,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY・エクステリアG-STYLE",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/ex-gstyle/tb07-2611-bfs-129.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ XM-3460",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20XM-3460/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20XM-3460&X=2"
+   },
+   "status": "ok"
+  },
+  "XM-3465": {
+   "body": {
+    "limited": false,
+    "max": 1705100,
+    "min": 662990,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY 建材市場 STYLE-JAPAN-GROUP",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sjg-f/tb07-2611-bfs-153.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ XM-3465",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20XM-3465/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20XM-3465&X=2"
+   },
+   "status": "ok"
+  },
+  "XS-2753": {
+   "body": {
+    "limited": false,
+    "max": 1140500,
+    "min": 446190,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY 建材市場 STYLE-JAPAN-GROUP",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sjg-f/tb07-2611-bfs-001.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ XS-2753",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20XS-2753/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20XS-2753&X=2"
+   },
+   "status": "ok"
+  },
+  "XS-2760": {
+   "body": {
+    "limited": false,
+    "max": 1177800,
+    "min": 463790,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY・エクステリアG-STYLE",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/ex-gstyle/tb07-2611-bfs-025.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ XS-2760",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20XS-2760/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20XS-2760&X=2"
+   },
+   "status": "ok"
+  },
+  "XS-3153": {
+   "body": {
+    "limited": false,
+    "max": 1206000,
+    "min": 469390,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY 建材市場 STYLE-JAPAN-GROUP",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sjg-f/tb07-2611-bfs-049.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ XS-3153",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20XS-3153/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20XS-3153&X=2"
+   },
+   "status": "ok"
+  },
+  "XS-3160": {
+   "body": {
+    "limited": false,
+    "max": 1242600,
+    "min": 486290,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY・エクステリアG-STYLE",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/ex-gstyle/tb07-2611-bfs-073.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ XS-3160",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20XS-3160/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20XS-3160&X=2"
+   },
+   "status": "ok"
+  },
+  "XS-3165": {
+   "body": {
+    "limited": false,
+    "max": 1307300,
+    "min": 510291,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY 建材市場 STYLE-JAPAN-GROUP",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sjg-f/tb07-2611-bfs-097.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ XS-3165",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20XS-3165/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20XS-3165&X=2"
+   },
+   "status": "ok"
+  },
+  "XS-3460": {
+   "body": {
+    "limited": false,
+    "max": 1575600,
+    "min": 610890,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY 建材市場 STYLE-JAPAN-GROUP",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sjg-f/tb07-2611-bfs-121.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ XS-3460",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20XS-3460/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20XS-3460&X=2"
+   },
+   "status": "ok"
+  },
+  "XS-3465": {
+   "body": {
+    "limited": false,
+    "max": 1690300,
+    "min": 653890,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY・エクステリアG-STYLE",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/ex-gstyle/tb07-2611-bfs-145.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ XS-3465",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20XS-3465/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20XS-3465&X=2"
+   },
+   "status": "ok"
+  },
+  "YL-2753": {
+   "body": {
+    "limited": false,
+    "max": 1188400,
+    "min": 488390,
+    "n": 10,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY 建材市場 STYLE-JAPAN-GROUP",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sjg-f/tb07-2611-cfs-017.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 36,
+    "部品・オプション": 4
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ YL-2753",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20YL-2753/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20YL-2753&X=2"
+   },
+   "status": "ok"
+  },
+  "YL-2760": {
+   "body": {
+    "limited": false,
+    "max": 1260900,
+    "min": 522890,
+    "n": 10,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY 建材市場 STYLE-JAPAN-GROUP",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sjg-f/tb07-2611-cfs-041.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 40
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ YL-2760",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20YL-2760/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20YL-2760&X=2"
+   },
+   "status": "ok"
+  },
+  "YL-3153": {
+   "body": {
+    "limited": false,
+    "max": 1258800,
+    "min": 510990,
+    "n": 10,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY 建材市場 STYLE-JAPAN-GROUP",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sjg-f/tb07-2611-cfs-065.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 36,
+    "部品・オプション": 4
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ YL-3153",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20YL-3153/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20YL-3153&X=2"
+   },
+   "status": "ok"
+  },
+  "YL-3160": {
+   "body": {
+    "limited": false,
+    "max": 1318600,
+    "min": 531390,
+    "n": 10,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY・エクステリアG-STYLE",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/ex-gstyle/tb07-2611-cfs-089.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 40
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ YL-3160",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20YL-3160/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20YL-3160&X=2"
+   },
+   "status": "ok"
+  },
+  "YL-3165": {
+   "body": {
+    "limited": false,
+    "max": 1404500,
+    "min": 574990,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY 建材市場 STYLE-JAPAN-GROUP",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sjg-f/tb07-2611-cfs-113.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ YL-3165",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20YL-3165/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20YL-3165&X=2"
+   },
+   "status": "ok"
+  },
+  "YL-3460": {
+   "body": {
+    "limited": false,
+    "max": 1412900,
+    "min": 570791,
+    "n": 10,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY・エクステリアG-STYLE",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/ex-gstyle/tb07-2611-cfs-137.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 40
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ YL-3460",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20YL-3460/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20YL-3460&X=2"
+   },
+   "status": "ok"
+  },
+  "YL-3465": {
+   "body": {
+    "limited": false,
+    "max": 1529100,
+    "min": 615090,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY 建材市場 STYLE-JAPAN-GROUP",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sjg-f/tb07-2611-cfs-161.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ YL-3465",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20YL-3465/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20YL-3465&X=2"
+   },
+   "status": "ok"
+  },
+  "YM-2753": {
+   "body": {
+    "limited": false,
+    "max": 1104600,
+    "min": 446890,
+    "n": 10,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY・エクステリアG-STYLE",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/ex-gstyle/tb07-2611-cfs-009.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 36,
+    "部品・オプション": 4
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ YM-2753",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20YM-2753/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20YM-2753&X=2"
+   },
+   "status": "ok"
+  },
+  "YM-2760": {
+   "body": {
+    "limited": false,
+    "max": 1173600,
+    "min": 477890,
+    "n": 10,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY・エクステリアG-STYLE",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/ex-gstyle/tb07-2611-cfs-033.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 40
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ YM-2760",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20YM-2760/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20YM-2760&X=2"
+   },
+   "status": "ok"
+  },
+  "YM-3153": {
+   "body": {
+    "limited": false,
+    "max": 1144700,
+    "min": 464600,
+    "n": 10,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "あいあいショップさくら",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/iisakura39/takubo260224-030-000256-l.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 36,
+    "部品・オプション": 4
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ YM-3153",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20YM-3153/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20YM-3153&X=2"
+   },
+   "status": "ok"
+  },
+  "YM-3160": {
+   "body": {
+    "limited": false,
+    "max": 1198900,
+    "min": 480690,
+    "n": 10,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY・エクステリアG-STYLE",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/ex-gstyle/tb07-2611-cfs-081.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 40
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ YM-3160",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20YM-3160/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20YM-3160&X=2"
+   },
+   "status": "ok"
+  },
+  "YM-3165": {
+   "body": {
+    "limited": false,
+    "max": 1279900,
+    "min": 520790,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY・エクステリアG-STYLE",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/ex-gstyle/tb07-2611-cfs-105.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ YM-3165",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20YM-3165/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20YM-3165&X=2"
+   },
+   "status": "ok"
+  },
+  "YM-3460": {
+   "body": {
+    "limited": false,
+    "max": 1311600,
+    "min": 518690,
+    "n": 10,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY・エクステリアG-STYLE",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/ex-gstyle/tb07-2611-cfs-129.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 40
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ YM-3460",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20YM-3460/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20YM-3460&X=2"
+   },
+   "status": "ok"
+  },
+  "YM-3465": {
+   "body": {
+    "limited": false,
+    "max": 1396000,
+    "min": 559490,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY 建材市場 STYLE-JAPAN-GROUP",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sjg-f/tb07-2611-cfs-153.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ YM-3465",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20YM-3465/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20YM-3465&X=2"
+   },
+   "status": "ok"
+  },
+  "YS-2753": {
+   "body": {
+    "limited": false,
+    "max": 1037700,
+    "min": 415190,
+    "n": 10,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY 建材市場 STYLE-JAPAN-GROUP",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sjg-f/tb07-2611-cfs-001.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 36,
+    "部品・オプション": 4
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ YS-2753",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20YS-2753/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20YS-2753&X=2"
+   },
+   "status": "ok"
+  },
+  "YS-2760": {
+   "body": {
+    "limited": false,
+    "max": 1101800,
+    "min": 444090,
+    "n": 10,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY 建材市場 STYLE-JAPAN-GROUP",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sjg-f/tb07-2611-cfs-025.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 40
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ YS-2760",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20YS-2760/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20YS-2760&X=2"
+   },
+   "status": "ok"
+  },
+  "YS-3153": {
+   "body": {
+    "limited": false,
+    "max": 1093300,
+    "min": 434289,
+    "n": 10,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY 建材市場 STYLE-JAPAN-GROUP",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sjg-f/tb07-2611-cfs-049.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 36,
+    "部品・オプション": 4
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ YS-3153",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20YS-3153/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20YS-3153&X=2"
+   },
+   "status": "ok"
+  },
+  "YS-3160": {
+   "body": {
+    "limited": false,
+    "max": 1146100,
+    "min": 448990,
+    "n": 10,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY 建材市場 STYLE-JAPAN-GROUP",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/sjg-f/tb07-2611-cfs-073.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 40
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ YS-3160",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20YS-3160/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20YS-3160&X=2"
+   },
+   "status": "ok"
+  },
+  "YS-3165": {
+   "body": {
+    "limited": false,
+    "max": 1224300,
+    "min": 486290,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY・エクステリアG-STYLE",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/ex-gstyle/tb07-2611-cfs-097.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ YS-3165",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20YS-3165/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20YS-3165&X=2"
+   },
+   "status": "ok"
+  },
+  "YS-3460": {
+   "body": {
+    "limited": false,
+    "max": 1263000,
+    "min": 501090,
+    "n": 10,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "DIY・エクステリアG-STYLE",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/ex-gstyle/tb07-2611-cfs-121.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 40
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ YS-3460",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20YS-3460/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20YS-3460&X=2"
+   },
+   "status": "ok"
+  },
+  "YS-3465": {
+   "body": {
+    "limited": false,
+    "max": 1348200,
+    "min": 541400,
+    "n": 11,
+    "n_limited": 0,
+    "postage": "送料無料",
+    "shop": "あいあいショップさくら",
+    "src": "yahoo",
+    "url": "https://store.shopping.yahoo.co.jp/iisakura39/takubo260224-030-000250-l.html"
+   },
+   "body_lim": null,
+   "dropped": {
+    "型番が一致しない": 39
+   },
+   "fetched": "2026-12-28",
+   "install": null,
+   "install_lim": null,
+   "query": "タクボ YS-3465",
+   "search": {
+    "rakuten": "https://search.rakuten.co.jp/search/mall/%E3%82%BF%E3%82%AF%E3%83%9C%20YS-3465/?s=2",
+    "yahoo": "https://shopping.yahoo.co.jp/search?p=%E3%82%BF%E3%82%AF%E3%83%9C%20YS-3465&X=2"
+   },
+   "status": "ok"
   }
  }
 }

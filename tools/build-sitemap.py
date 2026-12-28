@@ -25,7 +25,8 @@ RULES = [
     ("products/index.html",     "0.8", "weekly"),
     ("products/codes.html",     "0.8", "monthly"),
     ("products/catalog-*.html", "0.8", "weekly"),
-    ("products/price-revision-2027.html", "0.8", "weekly"),   # 価格改定と実売の動き（2026-12-28。週1で作り直す）   # メーカーごとのカタログ（2026-12-28。価格を週1で取り直す）
+    ("products/price-revision-2027.html", "0.8", "weekly"),
+    ("products/garage-price.html", "0.8", "weekly"),   # ガレージを実売の安い順に（2026-12-28）   # 価格改定と実売の動き（2026-12-28。週1で作り直す）   # メーカーごとのカタログ（2026-12-28。価格を週1で取り直す）
     ("products/*.html",         "0.7", "monthly"),
     ("size/index.html",         "0.8", "weekly"),
     ("size/*.html",             "0.8", "monthly"),
