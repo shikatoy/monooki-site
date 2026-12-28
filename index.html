@@ -38,6 +38,7 @@
     if (c.indexOf(' aff-quiz ') >= 0) return 'quiz_result';  /* 診断の結果 */
     if (c.indexOf(' hero-photo ') >= 0) return 'hero_photo'; /* 製品ページの写真 */
     if (c.indexOf(' shop ') >= 0) return 'product_exit';     /* 製品ページの出口 */
+    if (c.indexOf(' qp-link ') >= 0) return 'quiz_price';    /* 診断の結果の実売価格（2026-12-28） */
     if (c.indexOf(' pc-link ') >= 0) return 'price_cell';    /* サイズ表の実売価格（2026-12-07） */
     if (a.closest && a.closest('.rel-ad-list')) return 'article_tail';
     return 'other';
@@ -2852,6 +2853,73 @@ function filterSummaryText(){
   return out.length ? out.join(' / ') : '寸法・扉・メーカー・種類で絞れます';
 }
 
+/* ---------- 診断の結果に出す実売の最安（2026-12-28） ----------
+   GA4（11/30〜12/27）で提携リンクのクリックがいちばん多かったのがこの結果のカード。
+   条件に合うサイズの中で実売がいちばん安い型番と、スペースに収まる型番の実売の最安を出す。
+   値は tools/build-quiz-prices.py が作る小さなJSON。最後に価格を取った日に取れた型番だけが入っている。
+   「おすすめ」ではなく、条件に合うものを値段で比べて出すだけ */
+let QP = null, QP_LOADING = null;
+function loadQuizPrices(){
+  if(QP) return Promise.resolve(QP);
+  if(!QP_LOADING){
+    QP_LOADING = fetch('data/quiz-prices.json')
+      .then(r => r.ok ? r.json() : null)
+      .then(j => (QP = (j && j.codes) ? j : { codes:{} }))
+      .catch(() => (QP = { codes:{} }));
+  }
+  return QP_LOADING;
+}
+function qpUrl(path){
+  const url = QP.store + path;
+  return (QP.vc && QP.vc.sid && QP.vc.pid)
+    ? `//ck.jp.ap.valuecommerce.com/servlet/referral?sid=${QP.vc.sid}&pid=${QP.vc.pid}&vc_url=${encodeURIComponent(url)}`
+    : url;
+}
+function qpCodePage(code){
+  return ['code', String(code).replace(/\+/g, '_').replace(/[^A-Za-z0-9_-]/g, '_') + '.html'].join('/');
+}
+function qpRow(label, s){
+  const e = QP.codes[s.code];
+  const sub = `${e[1] ? '組立込' : '本体'}・${e[2]}件${e[4] ? '・地域限定' : ''}`;
+  const aff = !!(QP.vc && QP.vc.sid && QP.vc.pid);
+  const code = e[5] ? `<a href="${qpCodePage(s.code)}" style="text-decoration:underline;text-underline-offset:3px">${esc(s.code)}</a>` : esc(s.code);
+  return `
+              <div class="mt-3 flex flex-wrap items-baseline justify-between gap-2">
+                <p class="text-[13px] leading-relaxed text-neutral-700">${label}<br><span class="font-mono">${code}</span> <span class="font-mono text-[11px] text-neutral-500">${esc(fmtDims(s))}</span></p>
+                <p class="text-right"><a class="pc-link qp-link font-serif font-bold text-xl md:text-2xl text-rust" style="text-decoration:underline;text-underline-offset:4px" href="${esc(qpUrl(e[3]))}" rel="${aff ? 'nofollow sponsored' : 'nofollow'}" target="_blank" data-code="${esc(s.code)}" data-src="yahoo">${fmtNum(e[0])}円</a><span class="block font-mono text-[11px] text-neutral-500">${sub}</span></p>
+              </div>`;
+}
+function fillQuizPrices(host){
+  loadQuizPrices().then(() => {
+    host.querySelectorAll('.qp-slot').forEach(slot => {
+      const p = PRODUCTS.find(x => x.id === slot.dataset.pid);
+      if(!p) return;
+      const ok = (p.sizes || []).filter(s => sizeOkFilter(p, s) && QP.codes[s.code]);
+      if(!ok.length){ slot.innerHTML = ''; return; }
+      const low = ok.reduce((a, b) => QP.codes[b.code][0] < QP.codes[a.code][0] ? b : a);
+      const fit = slot.dataset.fit ? ok.find(s => s.code === slot.dataset.fit) : null;
+      const n = (p.sizes || []).filter(s => sizeOkFilter(p, s)).length;
+      /* fit は bestFitSize の答え＝スペースに収まるうちで床面積がいちばん大きいサイズ */
+      const f = state.filter;
+      const scope = (f.w && f.d) ? `スペースに収まる${n}サイズ` : (filterActive() ? `条件に合う${n}サイズ` : `掲載の${n}サイズ`);
+      const has = ok.length < n ? `（出品が見つかったのは${ok.length}型番）` : '';
+      let rows = '';
+      if(n === 1){
+        rows = qpRow((f.w && f.d) ? 'スペースに収まる型番' : (filterActive() ? '条件に合う型番' : '掲載の型番'), low);
+      } else {
+        if(fit && fit.code !== low.code) rows += qpRow('スペースに収まるうちで、床面積がいちばん大きい型番', fit);
+        rows += qpRow(`${scope}の中で、実売がいちばん安い型番${has}`, low);
+      }
+      const aff = !!(QP.vc && QP.vc.sid && QP.vc.pid);
+      slot.innerHTML = `
+            <div class="px-5 md:px-7 py-5 border-t border-line">
+              <p class="font-mono text-[11px] tracking-widest2 uppercase text-neutral-500">Price — 実売の最安</p>${rows}
+              <p class="mt-4 font-mono text-[11px] leading-relaxed text-neutral-400">Yahoo!ショッピングに出品されているもののうち、型番が一致するものの最安値です（${esc(QP.fetched_at)} 時点、税込）。送料は出品ごとに異なります。工事を一緒に頼むことが条件の値段は含みません。${aff ? '価格のリンクは提携リンク（<b>広告</b>）です。' : ''}型番をクリックすると、その型番の寸法と全出品の価格のページに移ります。 <a href="https://developer.yahoo.co.jp/sitemap/" class="u-link">Webサービス by Yahoo! JAPAN</a>${aff ? `<img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=${QP.vc.sid}&pid=${QP.vc.pid}" height="1" width="0" border="0" alt="">` : ''}</p>
+            </div>`;
+    });
+  });
+}
+
 function renderResultList(isRefine){
   const host = $('#res-list');
   if(!host) return;
@@ -2947,6 +3015,7 @@ function renderResultList(isRefine){
               <p class="font-mono text-[11px] tracking-widest2 uppercase text-neutral-500">Rationale — 選んだ理由</p>
               <p class="mt-2.5 text-sm leading-loose text-neutral-700">${esc(r.p.base)}${reasons.length ? ' 今回のご回答では「' + reasons.map(esc).join('」「') + '」が条件に合いました。' : ' ご回答との相性ではなく、絞り込みの条件で残った候補です。'}${fitNote}</p>
             </div>
+            <div class="qp-slot" data-pid="${esc(r.p.id)}" data-fit="${fit ? esc(fit.code) : ''}"></div>
             ${affLink(r.p)}
             ${PRODUCT_PAGES[r.p.id] ? `<a href="${PRODUCT_PAGES[r.p.id]}" class="block border-t border-line bg-ink text-paper py-4 text-center font-mono text-[11px] md:text-[11px] tracking-widest2 uppercase hover:bg-ink hover:text-paper transition-colors duration-300">全サイズと仕様を見る →</a>` : ''}
             <div class="border-t border-line grid grid-cols-2 divide-x divide-line">
@@ -2961,6 +3030,7 @@ function renderResultList(isRefine){
     : '';
 
   host.innerHTML = head + `<div class="mt-8 space-y-10">` + cards + `</div>` + more;
+  fillQuizPrices(host);
 
   const m = $('#res-more');
   if(m) m.addEventListener('click', () => { state.resShow = kept.length; renderResultList(true); });
