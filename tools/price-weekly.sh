@@ -1,7 +1,10 @@
 #!/bin/bash
 # ============================================================
 #  物置どれがいい？ — 実売価格の週次更新（取得から公開まで）
-#  launchd（jp.monooki.price-weekly）から毎週月曜の朝に呼ばれる。手動でも流せる。
+#  launchd（jp.monooki.price-weekly）から毎日 20:07 に呼ばれ、その週（月〜日）の価格が
+#  まだ取れていない日だけ動く（2026-12-28 に変更。月曜の朝は Mac が眠っていて、12/21 は52時間、
+#  12/28 は13時間かかった）。取り終えた週は ~/.monooki-price-week に「2026-W53」の形で残し、
+#  launchd 側はそれを見て、取得済みの週はターミナルを開かない。手動でも流せる。
 #
 #    bash tools/price-weekly.sh            取得して、問題がなければ公開する
 #    bash tools/price-weekly.sh --dry-run  取得も公開もせず、動く準備ができているかだけ確かめる
@@ -18,10 +21,12 @@
 set -u
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 export GIT_TERMINAL_PROMPT=0              # 認証で入力待ちになって止まらないように
+export PYTHONUNBUFFERED=1                 # 取得の経過をその場でログに書く（12/28 まではまとめて最後に出ていた）
 
 REPO="$HOME/Documents/monooki-site"
 LOG="$REPO/tools/price-weekly.log"
 LOCK="/tmp/monooki-price-weekly.lock"
+WEEKF="$HOME/.monooki-price-week"         # 取り終えた週（launchd の入口が見る。書類フォルダの外に置く）
 DRY=0; [ "${1:-}" = "--dry-run" ] && DRY=1
 
 notify() {   # Mac の通知に出す（失敗しても続ける）
@@ -54,6 +59,17 @@ DIRTY=$(git status --porcelain --untracked-files=no)
 git pull --ff-only origin main || stop "git pull に失敗しました"
 # 公開リポジトリは読むだけなら認証が要らないので、push できるかは --dry-run で確かめる
 git push --dry-run origin main >/dev/null 2>&1 || stop "GitHub に push できません（認証を確認してください）"
+
+# その週の価格がもう取れていれば、何もしないで終わる（毎日呼ばれるため）
+DONE=$(python3 -c "
+import json,datetime
+f=json.load(open('data/prices.json'))['_meta'].get('fetched_at','')
+print(int(bool(f) and datetime.date.fromisoformat(f).isocalendar()[:2]==datetime.date.today().isocalendar()[:2]))" 2>/dev/null || echo 0)
+if [ $DRY = 0 ] && [ "${DONE}" = "1" ]; then
+  echo "[飛ばす] 今週の価格は取得済みです"
+  date '+%G-W%V' > "${WEEKF}"
+  rmdir "${LOCK}"; exit 0
+fi
 
 if [ $DRY = 1 ]; then
   python3 tools/fetch-prices.py --report
@@ -116,6 +132,7 @@ fi
 
 bash tools/publish.sh "site: 実売価格を更新 $(date '+%Y-%m-%d')" || stop "publish.sh で止まりました。ログを見てください"
 
+date '+%G-W%V' > "${WEEKF}"
 echo "===== $(date '+%Y-%m-%d %H:%M:%S') 完了 ====="
 notify "公開しました（価格のある型番 ${AFTER}）"
 rmdir "${LOCK}"

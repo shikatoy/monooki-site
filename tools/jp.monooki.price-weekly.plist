@@ -9,19 +9,20 @@
        読めず「Operation not permitted」（終了コード126）で止まった。
        ターミナルで入口のファイルを開くだけにする。ターミナルには書類フォルダの許可がある。
        入口のファイルは書類フォルダの外（~/Library/Scripts）に置く -->
+  <!-- 2026-12-28 に変更：毎日動かし、その週の価格がまだ取れていないときだけターミナルを開く。
+       取り終えた週は price-weekly.sh が ~/.monooki-price-week に書く（書類フォルダの外なので launchd から読める） -->
   <key>ProgramArguments</key>
   <array>
-    <string>/usr/bin/open</string>
-    <string>-a</string>
-    <string>Terminal</string>
-    <string>/Users/yuta/Library/Scripts/monooki-price-weekly.command</string>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <string>test "$(cat /Users/yuta/.monooki-price-week 2&gt;/dev/null)" = "$(date +%G-W%V)" || /usr/bin/open -a Terminal /Users/yuta/Library/Scripts/monooki-price-weekly.command</string>
   </array>
 
-  <!-- 毎週月曜 6:07。取得に約40分。Mac が眠っていて逃したときは、起きたあとに1回走る -->
+  <!-- 毎日 20:07（2026-12-28 に変更。それまでは月曜 6:07 で、Mac が眠っていて長引いた）。
+       取得に約40分。Mac が眠っていて逃したときは、起きたあとに1回走る -->
   <key>StartCalendarInterval</key>
   <dict>
-    <key>Weekday</key><integer>1</integer>
-    <key>Hour</key><integer>6</integer>
+    <key>Hour</key><integer>20</integer>
     <key>Minute</key><integer>7</integer>
   </dict>
 
