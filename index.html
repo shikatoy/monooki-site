@@ -20,6 +20,7 @@
     if (p.indexOf('/articles/') === 0) return 'article';
     if (p === '/products/codes.html') return 'codes';
     if (p === '/products/discontinued.html') return 'discontinued';
+    if (p.indexOf('/products/') === 0 && p.indexOf('catalog-') === 10) return 'catalog';  /* メーカーのカタログ（2026-12-28） */
     if (p.indexOf('/products/') === 0) return 'product';
     /* サイズ帯の判定で、帯のパスを文字列として書かないこと。
        Googleはスクリプトの中の文字列もURLの候補として拾う。
@@ -445,6 +446,7 @@
         <div class="grid grid-cols-3 gap-3 py-3.5 border-b border-neutral-800"><dt class="font-mono text-neutral-500">骨格</dt><dd class="col-span-2 leading-relaxed">公式は屋根・棚・床への荷重試験と、75kgの砂袋による衝撃試験を挙げています。試験の数値の公開は見当たりません</dd></div>
       </dl>
       <div id="lineup-takubo" class="mt-10 space-y-0 text-[14px]"></div>
+      <a href="products/catalog-takubo.html" class="mt-8 inline-block font-mono text-[12px] tracking-widest2 u-link">タクボ物置のカタログ（全シリーズの寸法表） →</a>
     </article>
 
     <!-- イナバ -->
@@ -461,6 +463,7 @@
         <div class="grid grid-cols-3 gap-3 py-3.5 border-b border-neutral-800"><dt class="font-mono text-neutral-500">展開</dt><dd class="col-span-2 leading-relaxed">当サイトではバイク保管庫31型番、ガレーディア40型番を載せています。多雪型のある機種は、各製品ページの型番の読み方に載せています</dd></div>
       </dl>
       <div id="lineup-inaba" class="mt-10 space-y-0 text-[14px]"></div>
+      <a href="products/catalog-inaba.html" class="mt-8 inline-block font-mono text-[12px] tracking-widest2 u-link">イナバ物置のカタログ（全シリーズの寸法表） →</a>
     </article>
 
     <!-- ヨドコウ -->
@@ -477,6 +480,7 @@
         <div class="grid grid-cols-3 gap-3 py-3.5 border-b border-neutral-800"><dt class="font-mono text-neutral-500">耐候</dt><dd class="col-span-2 leading-relaxed">公式は「従来のトタン板の数倍」としていますが、倍率の内訳は示されていません。塩害地域での耐用年数や、海沿いに置けるかどうかの記述も公式に見当たりません</dd></div>
       </dl>
       <div id="lineup-yodoko" class="mt-10 space-y-0 text-[14px]"></div>
+      <a href="products/catalog-yodoko.html" class="mt-8 inline-block font-mono text-[12px] tracking-widest2 u-link">ヨド物置のカタログ（全シリーズの寸法表） →</a>
     </article>
   </div>
 </section>

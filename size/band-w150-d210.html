@@ -21,6 +21,7 @@
     if (p.indexOf('/articles/') === 0) return 'article';
     if (p === '/products/codes.html') return 'codes';
     if (p === '/products/discontinued.html') return 'discontinued';
+    if (p.indexOf('/products/') === 0 && p.indexOf('catalog-') === 10) return 'catalog';  /* メーカーのカタログ（2026-12-28） */
     if (p.indexOf('/products/') === 0) return 'product';
     /* サイズ帯の判定で、帯のパスを文字列として書かないこと。
        Googleはスクリプトの中の文字列もURLの候補として拾う。
