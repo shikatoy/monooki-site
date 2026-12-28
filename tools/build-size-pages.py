@@ -6,8 +6,11 @@
 ・データは index.html の PRODUCTS が唯一の出典。ここでは新しい数値を作らない
 ・車庫・ガレージ・バイク保管庫は物置の2区分に含めないため、対象から外す
 ・製品データが変わったら作り直せるよう、publish.sh から自動で呼ばれる
+・2026-12-28：実売の最安（data/prices.json）の列を足し、安い順に並べる。型番は型番ページへのリンク。
+  奥行50cm以下のページを足した（Search Console に「物置 奥行50」）。「おすすめ」ではなく、
+  条件に収まる中での安い順という客観的な並べ方にする（CLAUDE.md 方針3）
 """
-import json, os, re, sys
+import importlib.util, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://monooki-erabi.com/"
@@ -22,6 +25,11 @@ KUBUN  = {"小型物置": "小型（収納庫）", "中型物置": "中型・大
 
 # ── 生成するページ。axis: w=間口 / d=奥行 / h=高さ ──
 PAGES = [
+    dict(slug="depth-500",  axis="d", limit=500,
+         h1="奥行50cm以下で置ける物置",
+         kicker="Depth — 奥行から探す",
+         lead="ベランダや通路の脇、壁ぎわなど、奥行が50cmほどしかとれない場所に置ける物置です。",
+         why="奥行が浅い物置は、棚の奥行も浅くなります。入れたい物の奥行が、物置の内側に収まるかもあわせてご確認ください。"),
     dict(slug="depth-600",  axis="d", limit=600,
          h1="奥行60cm以下で置ける物置",
          kicker="Depth — 奥行から探す",
@@ -54,6 +62,20 @@ PAGES = [
          why="間口は、置けるかどうかだけでなく、何を入れられるかも左右します。タイヤや長い物を入れる予定があるなら、間口も見ておいてください。"),
 ]
 AXIS_JP = {"w": "間口", "d": "奥行", "h": "高さ"}
+
+# 価格の読み込み・価格のます目・注記は製品ページと共用する
+_sp = importlib.util.spec_from_file_location("ps", os.path.join(ROOT, "tools", "build-product-sizes.py"))
+PS = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(PS)
+
+
+def lowest(e):
+    """並べ替えに使う最安。本体のみ（地域限定を含む）を優先し、無ければ組立込み"""
+    e = e or {}
+    for keys in (("body", "body_lim"), ("install", "install_lim")):
+        v = [e[k]["min"] for k in keys if e.get(k)]
+        if v:
+            return min(v)
+    return None
 
 
 def load_products():
@@ -112,10 +134,12 @@ EXTRA_CSS = """
   .sz-table th, .sz-table td { padding:10px 8px; border-bottom:1px solid var(--linesoft); text-align:right; font-variant-numeric:tabular-nums; }
   .sz-table th { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); font-weight:400; border-bottom:1px solid var(--line); white-space:nowrap; }
   .sz-table td:nth-child(1), .sz-table th:nth-child(1),
-  .sz-table td:nth-child(2), .sz-table th:nth-child(2),
-  .sz-table td:nth-child(3), .sz-table th:nth-child(3) { text-align:left; }
-  .sz-table td:nth-child(3) { font-family:'IBM Plex Mono',monospace; letter-spacing:.02em; }
+  .sz-table td:nth-child(6), .sz-table th:nth-child(6),
+  .sz-table td:nth-child(7), .sz-table th:nth-child(7) { text-align:left; }
+  .sz-table td:nth-child(1) { font-family:'IBM Plex Mono',monospace; letter-spacing:.02em; }
   .sz-table tbody tr:hover { background:#f4f4f4; }
+  .sz-table td.pc, .sz-table td:nth-child(1), .sz-table td:nth-child(6) { white-space:nowrap; }
+  .sz-table td.pc small { display:block; font-size:11px; color:var(--mute); line-height:1.5; }
   .sz-table a { text-decoration:none; border-bottom:1px solid var(--linesoft); }
   .sz-table a:hover { color:var(--rust); border-bottom-color:currentColor; }
   .sz-sum { margin:26px 0 0; border:1px solid var(--line); }
@@ -127,6 +151,8 @@ EXTRA_CSS = """
   .sz-links a:hover { background:var(--ink); color:var(--paper); }
   .sz-links a.is-here { background:var(--ink); color:var(--paper); pointer-events:none; }
   @media (min-width:768px){ .sz-table th, .sz-table td { font-size:14px; padding:12px 10px; } }
+  /* 価格の列を足して列が増えたので、狭い画面では表の中だけ横に流す（2026-12-28） */
+  @media (max-width:860px){ .sz-table { display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; } .sz-table th, .sz-table td { white-space:nowrap; } }
 </style>"""
 
 
@@ -134,7 +160,7 @@ def esc(t):
     return (t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
 
 
-def page_html(cfg, rows, series, style, nav_links, desc, scope, split_p):
+def page_html(cfg, rows, series, style, nav_links, desc, scope, split_p, prices, meta):
     axis = cfg["axis"]
     unit = AXIS_JP[axis]
     url = SITE + "size/" + cfg["slug"] + ".html"
@@ -148,12 +174,17 @@ def page_html(cfg, rows, series, style, nav_links, desc, scope, split_p):
             "publisher": {"@type": "Organization", "name": NAME}}
 
     trs = []
+    PS._AFF_SEEN.clear()
     for p, (code, w, d, h) in rows:
         link = ('<a href="../%s">%s</a>' % (esc(p["page"]), esc(p["name"]))) if p["page"] else esc(p["name"])
         trs.append(
-            "<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>"
-            % (MAKER_JP[p["maker"]], link, esc(code), KUBUN.get(p["cat"], p["cat"]),
-               "{:,}".format(w), "{:,}".format(d), "{:,}".format(h)))
+            # 列の順：型番・実売の最安・寸法を先に（狭い画面で横に流さなくても見えるように。2026-12-28）
+            "<tr><td>%s</td>%s<td>%s</td><td>%s</td><td>%s</td><td>%s %s</td><td>%s</td></tr>"
+            % (PS._code_link(code), PS._price_cell(code, prices),
+               "{:,}".format(w), "{:,}".format(d), "{:,}".format(h),
+               MAKER_JP[p["maker"]], link, KUBUN.get(p["cat"], p["cat"])))
+    price_note = ('<p class="note">%s</p>' % PS._price_note(meta, meta.get("sources") or ["yahoo"])) if prices else ""
+    n_priced = sum(1 for _, s0 in rows if lowest(prices.get(s0[0])) is not None)
 
     sums = "".join(
         "<p><b>%s %s</b> — %d型番（%s）</p>" % (MAKER_JP[p["maker"]], esc(p["name"]), n, KUBUN.get(p["cat"], p["cat"]))
@@ -164,7 +195,7 @@ def page_html(cfg, rows, series, style, nav_links, desc, scope, split_p):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>%(h1)s｜%(site)s</title>
+<title>%(h1)s｜%(ncode)d型番を実売の安い順に｜%(site)s</title>
 <meta name="description" content="%(desc)s">
 <meta name="theme-color" content="#161616">
 <link rel="canonical" href="%(url)s">
@@ -209,7 +240,7 @@ def page_html(cfg, rows, series, style, nav_links, desc, scope, split_p):
     <div class="page-head">
       <p class="page-kicker">%(kicker)s</p>
       <h1 class="page-title">%(h1)s</h1>
-      <p class="page-lead">%(lead)s タクボ・イナバ・ヨドコウの3メーカーから、<b>%(scope)sの型番を%(ncode)d件</b>集めました（%(nseries)dシリーズ）。</p>
+      <p class="page-lead">%(lead)s タクボ・イナバ・ヨドコウの3メーカーから、<b>%(scope)sの型番を%(ncode)d件</b>集めました（%(nseries)dシリーズ）。<b>実売の最安が安い順</b>に並べています（%(day)s 時点。価格のある%(npriced)d型番が先、価格の無い型番は後ろ）。</p>
     </div>
 
     <div class="note">
@@ -221,9 +252,10 @@ def page_html(cfg, rows, series, style, nav_links, desc, scope, split_p):
     <div class="sz-sum">%(sums)s</div>
 
     <table class="sz-table">
-      <thead><tr><th>メーカー</th><th>シリーズ</th><th>型番</th><th>区分</th><th>間口 mm</th><th>奥行 mm</th><th>高さ mm</th></tr></thead>
+      <thead><tr><th>型番</th><th>実売の最安</th><th>間口 mm</th><th>奥行 mm</th><th>高さ mm</th><th>シリーズ</th><th>区分</th></tr></thead>
       <tbody>%(trs)s</tbody>
     </table>
+    %(price_note)s
 
     <div class="sz-links">%(nav)s</div>
 
@@ -263,7 +295,8 @@ def page_html(cfg, rows, series, style, nav_links, desc, scope, split_p):
            kicker=esc(cfg["kicker"]), lead=esc(cfg["lead"]), why=esc(cfg["why"]),
            unit=unit, limit="{:,}".format(cfg["limit"]),
            ncode=len(rows), nseries=len(series), scope=scope, split_p=split_p,
-           sums=sums, trs="".join(trs), nav=nav_links)
+           sums=sums, trs="".join(trs), nav=nav_links, price_note=price_note,
+           day=meta.get("fetched_at", ""), npriced=n_priced)
 
 
 def hub_html(style, cards):
@@ -367,6 +400,7 @@ def hub_html(style, cards):
 def main():
     prods = [p for p in load_products() if p["cat"] in CAT_OK and p["sizes"]]
     style = load_style()
+    prices, meta = PS.load_prices()
     os.makedirs(OUT, exist_ok=True)
     idx = {"w": 1, "d": 2, "h": 3}
     written = []
@@ -384,7 +418,9 @@ def main():
                 continue
             series.append((p, len(hit)))
             rows += [(p, s) for s in hit]
-        rows.sort(key=lambda r: (r[1][idx[ax]], r[1][1], r[1][2]))
+        # 実売の最安が安い順（価格の無い型番は後ろ）。同じ値段なら寸法の小さい順
+        rows.sort(key=lambda r: (lowest(prices.get(r[1][0])) is None, lowest(prices.get(r[1][0])) or 0,
+                                 r[1][idx[ax]], r[1][1], r[1][2]))
         series.sort(key=lambda x: -x[1])
 
         if fl:
@@ -411,7 +447,7 @@ def main():
                                             esc(c["h1"]))
             for c in PAGES)
 
-        html = page_html(cfg, rows, series, style, nav, desc, scope, split_p)
+        html = page_html(cfg, rows, series, style, nav, desc, scope, split_p, prices, meta)
         path = os.path.join(OUT, cfg["slug"] + ".html")
         old = open(path, encoding="utf-8").read() if os.path.exists(path) else None
         if old != html:
