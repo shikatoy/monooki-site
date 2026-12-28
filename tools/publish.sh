@@ -25,6 +25,7 @@ python3 "$REPO/tools/build-product-nav.py" || { echo "[中止] 製品ページ�
 # 型番ページ（2026-12-12）。製品ページのサイズ表と型番索引が、ここで作ったページへリンクするので先に作る
 python3 "$REPO/tools/build-code-pages.py" || { echo "[中止] 型番ページの生成に失敗しました。"; exit 1; }
 python3 "$REPO/tools/build-catalog.py" || { echo "[中止] カタログページの生成に失敗しました。"; exit 1; }
+python3 "$REPO/tools/build-yodo-history.py" || { echo "[中止] ヨド物置の世代ページの生成に失敗しました。"; exit 1; }
 python3 "$REPO/tools/build-product-sizes.py" || { echo "[中止] 製品ページのサイズ表の生成に失敗しました。上の理由を直してから公開してください。"; exit 1; }
 python3 "$REPO/tools/build-product-spec.py" || { echo "[中止] 製品ページの仕様・特徴の生成に失敗しました。上の理由を直してから公開してください。"; exit 1; }
 python3 "$REPO/tools/build-product-inner.py" || echo "[警告] 内寸と開口部の表の生成に失敗しました（続行します）"

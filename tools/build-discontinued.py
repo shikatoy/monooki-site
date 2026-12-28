@@ -30,7 +30,9 @@ ITEMS = [
          alts=("i-smx", "i-sml", "i-kmw", "i-fp"),
          alts_note="ヨドコウ・タクボの現行ラインアップには、断熱材の入ったシリーズが見当たりません。"
                    "3社の現行で断熱材が入っているのは、イナバの次の4シリーズです（ナイソーシスターは屋根裏と扉、"
-                   "フォルタプラスは内壁と天井に断熱材）。"),
+                   "フォルタプラスは内壁と天井に断熱材）。",
+         alts_html='ヨド蔵の世代（YMD・YMDX・DZA・DZB）と販売期間は、'
+                   '<a href="yodoko-history.html">ヨド物置の機種の見分け方</a>にまとめています（2026-12-28）。'),
     dict(name="ネクスタ", maker="イナバ", kubun="中型・大型",
          state="フォルタへ全面切替済み",
          after="フォルタ", after_url="inaba-forta.html",
@@ -159,7 +161,7 @@ def alts_block(it):
             '<tbody>%s</tbody></table></div>'
             '<p class="sec-p" style="font-size:12px">実売の最安の幅は、型番ごとの最安（Yahoo!ショッピング、本体のみ、%s 時点、税込）の'
             'いちばん安い型番からいちばん高い型番までです。型番ごとの価格は各製品ページにあります。</p>'
-            % (esc(it.get("alts_note", "")), "".join(rows), day))
+            % (esc(it.get("alts_note", "")) + ((" " + it["alts_html"]) if it.get("alts_html") else ""), "".join(rows), day))
 
 
 def build():
@@ -275,7 +277,7 @@ def build():
       <thead><tr><th class="l">メーカー</th><th class="l">告知のされ方</th></tr></thead>
       <tbody>
         <tr><td class="l">イナバ</td><td class="l">公式ニュースに「生産終了のお知らせ」を出す。ナイソー SMK型がその例で、後継と発売日もあわせて書かれている。廃番品をまとめた一覧ページは公式に見当たらない。そのかわり、終了が決まった機種はラインナップに残したまま<b>「※在庫限り※」</b>と添えられる（ナイソー［SMK］がその例）</td></tr>
-        <tr><td class="l">ヨドコウ</td><td class="l">廃番案内を出す（ヨド蔵がその例）。ただし廃番品をまとめた一覧ページは公式に見当たらない</td></tr>
+        <tr><td class="l">ヨドコウ</td><td class="l">廃番案内を出す（ヨド蔵がその例）。廃番品だけをまとめた一覧ページは公式に見当たらないが、過去の機種を販売期間つきで並べた「ヨド物置 機種分類表」（2026年7月作成）を、よくある質問のページで配布している（2026年12月28日に確認。<a href="yodoko-history.html">当サイトのまとめ</a>）</td></tr>
         <tr><td class="l">タクボ</td><td class="l">公式インフォメーションに、生産終了・廃番の告知が見当たらない。新製品の発表はあるが、旧機種を置き換えるとは書かれていない</td></tr>
       </tbody>
     </table>

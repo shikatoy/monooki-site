@@ -158,7 +158,7 @@ def build():
     <p class="note">このページの価格は、カタログに載っているメーカーの価格ではありません。Yahoo!ショッピングに出ている、型番が一致する出品の最安です（%(day)s 時点、税込、送料は出品ごとに異なります）。本体のみの出品が無い型番は、組立込みの値に「（組立込み）」と添えています。%(nprice)s型番に価格があります。</p>
 
     <h2>シリーズの一覧</h2>
-    %(summary)s
+    %(summary)s%(hist)s
     <p class="note">間口・奥行は屋根を含む外形、高さは本体のいちばん高いところです。設置するときは本体の下に基礎ブロック（基本 高さ約10cm）を敷くため、実際の高さは高さ＋約10cmになります。</p>
 
     <h2>シリーズごとの寸法表</h2>
@@ -168,7 +168,10 @@ def build():
     <p>%(other)s ／ <a href="codes.html">型番から探す</a> ／ <a href="../size/">寸法から探す</a> ／ <a href="./">製品一覧</a></p>
 """ % dict(label=off["label"], maker=maker, ns=len(ps), nc=format(n_codes, ","), catalog=off["catalog"],
            checked=CHECKED, vurl=off["view"][1], vlabel=off["view"][0], ourl=off["order"][1], olabel=off["order"][0],
-           day=day, nprice=format(n_price, ","), summary=summary, secs="".join(secs), other=other)
+           day=day, nprice=format(n_price, ","), summary=summary, secs="".join(secs), other=other,
+           hist=('\n    <p>使っている物置が昔の世代（エスモ ESA〜ESE、エルモ LMA〜LMC、ヨド蔵など）の場合は、'
+                 '<a href="yodoko-history.html">ヨド物置の機種の見分け方</a>で販売期間と後継を確かめられます。</p>'
+                 if mk == "yodoko" else ""))
         coll = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc,
                 "url": url, "inLanguage": "ja",
                 "isPartOf": {"@type": "WebSite", "name": C.NAME, "url": C.SITE}}
