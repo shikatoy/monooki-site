@@ -334,6 +334,15 @@
 /* AUTO_RELATED_CSS_END */
 /* AUTO_ARTREL_CSS */
   .rel.artrel { margin-top: 18px; }
+/* TABLESCROLL_START */
+  /* 画面が狭いとき、表は自分の箱の中で横に流す。ページごと横にずれるのを防ぐ。
+     折り返さないのは、折り返すとシリーズ名や型番が1文字ずつ縦に並ぶため。
+     .spec は長い文章が入るので対象にしない */
+  @media (max-width: 860px) {
+    .tbl, .sizes { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th, .tbl td, .sizes th, .sizes td { white-space: nowrap; }
+  }
+/* TABLESCROLL_END */
 </style>
 <!-- AUTO_CRUMB_LD_START -->
 <script type="application/ld+json">
@@ -460,6 +469,19 @@
         <p>結露は、外と中の温度差で起きます。断熱物置はその差をやわらげる構造ですが、結露しないと書かれているわけではありません。</p>
         <p>しまうものが湿気に弱いかどうか。そして買い替えなら、<strong>前と同じ型番はもう無い</strong>ということ。この2点が、いま確かめておく材料になります。</p>
 
+
+        <!-- AUTO_PICKS_START -->
+        <section class="picks">
+          <style>.picks td.pc{white-space:nowrap}.picks td.pc small{display:block;font-size:11px;color:#6b6b6b;line-height:1.5}.picks .tbl{margin:14px 0}</style>
+          <h2><span class="pb">いま選べる断熱物置と、</span><span class="pb">実売の</span><span class="pb">最安</span></h2>
+          <p>3社のいまのラインアップで断熱材の入っているシリーズを、いちばん安い型番の実売の最安が安い順に並べています（どれもイナバです）。</p>
+          <table class="tbl"><thead><tr><th class="l">シリーズ</th><th>型番</th><th>屋根を含む外形の範囲<br><small>間口 × 奥行</small></th><th class="l">実売がいちばん安い型番</th><th>実売の最安</th></tr></thead><tbody><tr><td class="l"><a href="../products/inaba-nyso-sister.html">イナバ ナイソーシスター</a></td><td>63</td><td>920〜2,180 × 535〜975</td><td class="l"><a href="../code/KMW-095B.html">KMW-095B</a></td><td class="pc"><a class="pc-link" href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&amp;pid=892768758&amp;vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fiisakura39%2Finaba2018-01405-z.html" rel="nofollow sponsored" target="_blank" data-code="KMW-095B" data-src="yahoo">72,501円</a><small>本体・21件</small><a class="pc-link" href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&amp;pid=892768758&amp;vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftac-online%2Fkmw-095b.html" rel="nofollow sponsored" target="_blank" data-code="KMW-095B" data-src="yahoo">95,744円</a><small>組立込・1件・地域限定</small></td></tr><tr><td class="l"><a href="../products/inaba-forta-plus.html">イナバ フォルタプラス</a></td><td>27</td><td>1,900〜5,370 × 1,550〜2,810</td><td class="l"><a href="../code/FP-1814SD.html">FP-1814SD</a></td><td class="pc"><a class="pc-link" href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&amp;pid=892768758&amp;vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fiisakura39%2Finaba220628-030-000013-z.html" rel="nofollow sponsored" target="_blank" data-code="FP-1814SD" data-src="yahoo">256,414円</a><small>本体・16件・地域限定なら247,280円〜</small></td></tr><tr><td class="l"><a href="../products/inaba-nyso-smx.html">イナバ ナイソー SMX</a></td><td>9</td><td>2,060〜3,800 × 1,563〜2,723</td><td class="l"><a href="../code/SMX-1913H.html">SMX-1913H</a></td><td class="pc"><a class="pc-link" href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&amp;pid=892768758&amp;vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsungarden-exterior%2Fsg178052.html" rel="nofollow sponsored" target="_blank" data-code="SMX-1913H" data-src="yahoo">323,301円</a><small>本体・3件・地域限定なら314,930円〜</small></td></tr><tr><td class="l"><a href="../products/inaba-como-lite.html">イナバ como lite</a></td><td>33</td><td>1,480〜3,800 × 1,563〜2,723</td><td class="l"><a href="../code/SML-1913HB.html">SML-1913HB</a></td><td class="pc"><a class="pc-link" href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&amp;pid=892768758&amp;vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsungarden-exterior%2Fsg178112.html" rel="nofollow sponsored" target="_blank" data-code="SML-1913HB" data-src="yahoo">461,800円</a><small>本体・2件・地域限定なら412,500円〜</small></td></tr></tbody></table>
+          <p class="note">実売の最安は、Yahoo!ショッピングに出品されているもののうち、型番が一致するものの最安値です（同じ型番で多雪型・豪雪型が選べるものは一般型。2026-12-28 時点、税込）。全国に配送できる出品から出し、地域限定の出品のほうが安いときは添えています。送料は出品ごとに異なります。工事を一緒に頼むことが条件の値段は含みません。価格のリンクは提携リンク（<b>広告</b>）です。<img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3777863&amp;pid=892768758" height="1" width="0" border="0" alt=""></p>
+<p class="note pc-credit"><!-- Begin Yahoo! JAPAN Web Services Attribution Snippet -->
+<span style="margin:15px 15px 15px 15px"><a href="https://developer.yahoo.co.jp/sitemap/">Webサービス by Yahoo! JAPAN</a></span>
+<!-- End Yahoo! JAPAN Web Services Attribution Snippet --></p>
+        </section>
+        <!-- AUTO_PICKS_END -->
       </div>
     </article>
 
