@@ -175,11 +175,21 @@ def _code_link(c, up="../"):
     return c
 
 
-def _table(sizes, kg, prices=None):
-    """サイズ表のHTML。kg が渡ったときだけ床耐荷重の列、prices が渡ったときだけ価格の列を足す。"""
+def _wt(v):
+    kg = v["kg"]
+    if isinstance(kg, list):
+        return "約%s〜%skg" % (format(kg[0], ",g"), format(kg[1], ",g"))
+    return "約%skg" % format(kg, ",g")
+
+
+def _table(sizes, kg, prices=None, wt=None):
+    """サイズ表のHTML。kg が渡ったときだけ床耐荷重の列、wt が渡ったときだけ重さ（梱包明細）の列、
+       prices が渡ったときだけ価格の列を足す。"""
     cols = '<th>型番</th><th>間口 W</th><th>奥行 D</th><th>高さ H</th>'
     if kg:
         cols += '<th>床耐荷重</th>'
+    if wt:
+        cols += '<th>重さ<br><small>梱包明細</small></th>'
     if prices:
         cols += '<th>実売の最安</th>'
     rows = []
@@ -188,6 +198,8 @@ def _table(sizes, kg, prices=None):
                % (_code_link(c), format(w, ","), format(d, ","), format(h, ",")))
         if kg:
             tds += "<td>%skg</td>" % format(kg[c], ",")
+        if wt:
+            tds += "<td>%s</td>" % (_wt(wt[c]) if c in wt else "—")
         if prices:
             tds += _price_cell(c, prices)
         rows.append("          <tr>%s</tr>" % tds)
@@ -234,6 +246,9 @@ def products():
 def main():
     data = products()
     LOAD = C.floor_load()
+    # 重さ（メーカー公式の梱包明細の重量）。tools/build-weights.py が作る（2026-12-29）
+    wpath = os.path.join(ROOT, "data", "weights.json")
+    WEIGHTS = json.load(io.open(wpath, encoding="utf-8")).get("codes", {}) if os.path.exists(wpath) else {}
     PRICES, PMETA = load_prices()
     srcs = sorted(PMETA.get("sources") or [])
     missing = [pid for pid, (sizes, _) in data.items()
@@ -262,13 +277,18 @@ def main():
         note += BASE_NOTE
         if kg:
             note += KG_NOTE
+        wt = {c: WEIGHTS[c] for c, *_ in sizes if c in WEIGHTS} or None
+        if wt:
+            note += ("重さは、メーカー公式の梱包明細に書かれた重量（届く梱包を合わせた重さ）です。"
+                     "幅のあるものは棚の種類で梱包明細が分かれている型番です。"
+                     + ("<strong>—</strong> は梱包明細から読み取れていない型番です。" if len(wt) < len(sizes) else ""))
         # 価格は、その製品の型番に1件でも値があるときだけ列にする。
         # 値の無い型番は「出品なし」か「—」と書き分ける（空欄を0円に見せない）
         pr = (PRICES if PRICES and any(_has_price(PRICES.get(c)) for c, *_ in sizes)
               else None)
         _AFF_SEEN.clear()
         if pr:
-            _table(sizes, kg, pr)          # 先に1度作って、提携リンクを出すかどうかを確かめる
+            _table(sizes, kg, pr, wt)      # 先に1度作って、提携リンクを出すかどうかを確かめる
             note += _price_note(PMETA, srcs)
 
         body = re.search(r"(<table class=\"sizes\">.*?</table>)", s, re.S)
@@ -277,13 +297,13 @@ def main():
             body = PLACEHOLDER.search(s)
             if not body:
                 print("  [飛ばす] 表も差し込み位置も見つかりません:", slug); continue
-            block = _table(sizes, kg, pr) + '\n<p class="note">%s</p>' % note
+            block = _table(sizes, kg, pr, wt) + '\n<p class="note">%s</p>' % note
             io.open(p, "w", encoding="utf-8").write(s[:body.start()] + block + s[body.end():])
             print("  %-34s %3d型番%s ← 表を新しく作りました"
                   % (slug, len(sizes), "（全型番）" if complete else ""))
             n += 1
             continue
-        s2 = s[:body.start(1)] + _table(sizes, kg, pr) + s[body.end(1):]
+        s2 = s[:body.start(1)] + _table(sizes, kg, pr, wt) + s[body.end(1):]
         # 価格の注記は2段落目（クレジット）を持つので、前回分を先に外す
         s2 = re.sub(r'\n<p class="note pc-credit">.*?</p>', "", s2, flags=re.S)
 

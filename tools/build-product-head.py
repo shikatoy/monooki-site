@@ -68,6 +68,30 @@ def raws():
     return out
 
 
+_PR = None
+
+
+def _prices():
+    """実売の最安（data/prices.json の最後に取った日の分）。題に「実売価格」を入れるかどうかに使う（2026-12-29）"""
+    global _PR
+    if _PR is None:
+        sp = importlib.util.spec_from_file_location("ps", os.path.join(HERE, "build-product-sizes.py"))
+        ps = importlib.util.module_from_spec(sp); sp.loader.exec_module(ps)
+        _PR = ps.load_prices()
+    return _PR
+
+
+def _lows(p):
+    pr, meta = _prices()
+    out = []
+    for c, *_ in p["sizes"]:
+        e = pr.get(c) or {}
+        v = [e[k]["min"] for k in ("body", "body_lim") if e.get(k)]
+        if v:
+            out.append(min(v))
+    return out, meta.get("fetched_at", "")
+
+
 def fields(p, raw):
     mk = C.MAKER_JP[p["maker"]]
     nm, cat = p["name"], p["cat"]
@@ -78,10 +102,15 @@ def fields(p, raw):
     dims = ("間口%s・奥行%s、全%d型番。" % (rng(ws), rng(ds), n)) if n else ""
     # 「宅配ボックス（宅配ボックス）」のような重複を避ける
     kind = "" if cat == nm else "（%s）" % cat
+    # 実売価格が1型番でもあるシリーズは、題に「実売価格」を入れ、説明に最安の幅を書く（2026-12-29）
+    lows, day = _lows(p)
+    lab = "サイズ一覧と実売価格" if lows else "サイズ一覧と仕様"
+    prc = ("実売の最安は%s〜%s円（Yahoo!ショッピング、%s時点）。"
+           % (format(min(lows), ","), format(max(lows), ","), day)) if lows else ""
     return dict(
-        title="%s %s｜サイズ一覧と仕様｜%s" % (mk, nm, NAME),
-        ogtitle="%s %s｜サイズ一覧と仕様" % (mk, nm),
-        desc="%sの%s%sのサイズ一覧と仕様。%s%s" % (mk, nm, kind, dims, base),
+        title="%s %s｜%s｜%s" % (mk, nm, lab, NAME),
+        ogtitle="%s %s｜%s" % (mk, nm, lab),
+        desc="%sの%s%sの%s。%s%s%s" % (mk, nm, kind, lab, dims, prc, base),
         keywords="%s %s, %s 寸法, %s サイズ, %s %s, 物置 %s" % (mk, nm, nm, nm, mk, cat, cat),
         url=SITE + p["page"].replace(os.sep, "/"),
         kicker="%s — %s" % (mk, cat),
