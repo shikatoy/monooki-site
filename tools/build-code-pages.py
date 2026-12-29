@@ -128,6 +128,9 @@ def main():
     inner = C.load_inner()
     prices, meta = PS.load_prices()
     drawings, draw_meta = load_drawings()
+    # 重さ（メーカー公式の梱包明細の重量）。tools/build-weights.py が作る（2026-12-29）
+    wpath = os.path.join(C.ROOT, "data", "weights.json")
+    weights = json.load(io.open(wpath, encoding="utf-8")).get("codes", {}) if os.path.exists(wpath) else {}
     srcs = sorted(meta.get("sources") or [])
     style = C.load_style()
     rows = []
@@ -191,6 +194,14 @@ def main():
             trs.append(("内寸（公式）<br><small>間口×奥行×高さ</small>", "%s×%s×%s mm" % tuple(fm(v) for v in inn[:3])))
         if inn and inn[3] is not None and inn[4] is not None:
             trs.append(("開口（公式）<br><small>幅×高さ</small>", "%s×%s mm" % (fm(inn[3]), fm(inn[4]))))
+        wt = weights.get(code)
+        if wt:
+            kg = wt["kg"]
+            val = ("約%s〜%skg（棚の種類による）" % (format(kg[0], "g"), format(kg[1], "g")) if isinstance(kg, list)
+                   else "約%skg" % format(kg, ",g"))
+            trs.append(('重さ<br><small>梱包明細の重量</small>',
+                        '%s<br><small>出典：<a href="%s" target="_blank" rel="noopener">%s</a>。届く梱包を合わせた重さです</small>'
+                        % (val, C.esc(wt["src"]), C.esc(wt["doc"]))))
         table = ('<table class="tbl"><tbody>%s</tbody></table>'
                  % "".join('<tr><th class="l">%s</th><td class="l m">%s</td></tr>' % (a, b) for a, b in trs))
         sib_t = ('<table class="tbl"><thead><tr><th class="l">型番</th><th>間口×奥行×高さ（mm）</th>'
