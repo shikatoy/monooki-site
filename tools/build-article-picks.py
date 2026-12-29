@@ -124,10 +124,70 @@ def pick_bousai(prods, prices, meta):
     return head, lead, tbl
 
 
+def pick_kumitate(prods, prices, meta):
+    """組立込みの記事（2026-12-29）。メーカー別に、組立込みの出品がある型番の数と、本体だけの出品との違いを並べる。"""
+    rows = []
+    tot = [0, 0, 0, 0]
+    for mk in ("inaba", "yodoko", "takubo"):
+        codes = [s[0] for p in prods if p["maker"] == mk for s in p["sizes"]]
+        body = sum(1 for c in codes if (prices.get(c) or {}).get("body") or (prices.get(c) or {}).get("body_lim"))
+        inst = sum(1 for c in codes if (prices.get(c) or {}).get("install"))
+        lim = sum(1 for c in codes if (prices.get(c) or {}).get("install_lim") and not (prices.get(c) or {}).get("install"))
+        for i, v in enumerate((len(codes), body, inst, lim)):
+            tot[i] += v
+        rows.append('<tr><td class="l">%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
+                    % (C.MAKER_JP[mk], fm(len(codes)), fm(body), fm(inst), fm(lim)))
+    rows.append('<tr><td class="l"><b>合計</b></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % tuple(fm(v) for v in tot))
+    head = "組立込みの出品がある型番の数（Yahoo!ショッピング）"
+    lead = ("当サイトの型番索引にある型番のうち、本体だけの出品と組立込みの出品がそれぞれ見つかった型番の数です。"
+            "組立込みは、出品名に「組立込」「組立設置込」「施工込」などと書かれたもので、「別途組立」「追加料金で組立」などは本体だけの出品に数えています。"
+            "地域を限った出品だけの型番は、右の列に分けています。")
+    tbl = ('<table class="tbl"><thead><tr><th class="l">メーカー</th><th>型番索引の型番</th><th>本体だけの出品がある<br><small>地域限定を含む</small></th>'
+           '<th>組立込みの出品がある<br><small>出品名に地域の限定がないもの</small></th><th>組立込みは地域限定の出品だけ</th></tr></thead><tbody>%s</tbody></table>'
+           % "".join(rows))
+    note = ("Yahoo!ショッピングの出品を %s に調べた数です。同じ型番で多雪型・豪雪型が選べるものは一般型で数えています。"
+            "出品は日々変わります。<br>"
+            % C.esc(meta.get("fetched_at", ""))) + PS.YAHOO_CREDIT
+    return head, lead, tbl, note
+
+
+def pick_depth(prods, prices, meta):
+    """奥行の記事（2026-12-29）。屋根を含む奥行の帯ごとに、型番数・中の奥行・外との差・実売の最安を並べる。"""
+    inn = C.load_inner()
+    rows = []
+    bands = ((0, 600), (600, 900), (900, 1200), (1200, 1500), (1500, 2000), (2000, 3000), (3000, 10 ** 6))
+    ps = [p for p in prods if p["cat"] not in ("ガレージ", "バイク車庫")]
+    for lo, hi in bands:
+        cs = [(p, s) for p in ps for s in p["sizes"] if lo <= s[2] < hi]
+        if not cs:
+            continue
+        wi = [(s[2], inn[s[0]][1]) for p, s in cs if s[0] in inn]
+        lab = ("%s mm 未満" % fm(hi)) if lo == 0 else ("%s mm 以上" % fm(lo) if hi >= 10 ** 6 else "%s〜%s mm" % (fm(lo), fm(hi - 1)))
+        inner = ("%s〜%s mm" % (fm(min(x[1] for x in wi)), fm(max(x[1] for x in wi)))) if wi else "—"
+        diff = ("%s〜%s mm" % (fm(min(x[0] - x[1] for x in wi)), fm(max(x[0] - x[1] for x in wi)))) if wi else "—"
+        lo_p, c = cheapest([s[0] for p, s in cs], prices)
+        if c:
+            p, s = next((p, s) for p, s in cs if s[0] == c)
+            cell = '<td class="l">%s<br><small>%s・奥行%s mm</small></td>%s' % (PS._code_link(c), series_link(p), fm(s[2]), PS._price_cell(c, prices))
+        else:
+            cell = "<td>—</td><td>—</td>"
+        rows.append('<tr><td class="l">%s</td><td>%d</td><td>%d</td><td>%s</td><td>%s</td>%s</tr>'
+                    % (lab, len(cs), len(wi), inner, diff, cell))
+    head = "屋根を含む奥行ごとの、中の奥行と実売の最安"
+    lead = ("当サイトの型番索引（ガレージとバイク車庫を除く）を、屋根を含む奥行で分けました。中の奥行は、メーカーが内寸を公開している型番だけの値です。"
+            "「外との差」は、屋根を含む奥行から中の奥行を引いた値です。")
+    tbl = ('<table class="tbl"><thead><tr><th class="l">屋根を含む奥行</th><th>型番</th><th>内寸が公開されている型番</th>'
+           '<th>中の奥行</th><th>外との差</th><th class="l">実売がいちばん安い型番</th><th>実売の最安</th></tr></thead><tbody>%s</tbody></table>'
+           % "".join(rows))
+    return head, lead, tbl
+
+
 PICKS = {
     "monooki-floor-load": pick_floor,
     "monooki-insulated-generation": pick_insulated,
     "monooki-bousai-souko": pick_bousai,
+    "monooki-kumitate-irai": pick_kumitate,
+    "monooki-okuyuki-naisun": pick_depth,
 }
 
 
@@ -139,8 +199,9 @@ def build():
         path = os.path.join(ROOT, "articles", slug + ".html")
         s = io.open(path, encoding="utf-8").read()
         PS._AFF_SEEN.clear()
-        head, lead, tbl = fn(prods, prices, meta)
-        note = PS._price_note(meta, meta.get("sources") or ["yahoo"])
+        res = fn(prods, prices, meta)
+        head, lead, tbl = res[:3]
+        note = res[3] if len(res) > 3 else PS._price_note(meta, meta.get("sources") or ["yahoo"])
         box = ('%s\n        <section class="picks">\n          <style>.picks td.pc{white-space:nowrap}.picks td.pc small{display:block;font-size:11px;color:#6b6b6b;line-height:1.5}.picks .tbl{margin:14px 0}</style>\n          <h2>%s</h2>\n          <p>%s</p>\n          %s\n'
                '          <p class="note">%s</p>\n        </section>\n        %s'
                % (BEG, head, lead, tbl, note, END))
