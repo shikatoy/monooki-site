@@ -199,6 +199,8 @@ def report(data):
 
 def main():
     args = sys.argv[1:]
+    if "--help" in args or "-h" in args:   # 2026-12-29 まで --help で全型番の取得が始まっていた
+        print(__doc__); return 0
     old = (json.load(io.open(OUT, encoding="utf-8"))
            if os.path.exists(OUT) else {"_meta": {}, "codes": {}})
     if "--report" in args:
@@ -240,6 +242,15 @@ def main():
               "       書き方は tools/_secrets.example.json を見てください。")
         return 0
 
+    # 一部だけ取る指定（--only/--series/--missing/--sample）を、前回の取得と別の日に動かさない（2026-12-29）。
+    # ページに出すのは「最後に取った日（_meta.fetched_at）に取れた型番」だけなので、別の日に一部だけ取ると
+    # fetched_at がその日になり、ほかの全型番の価格がページから消える。新しい型番は次の週次の取得で入る
+    partial = any(a in args for a in ("--only", "--series", "--missing", "--sample"))
+    last = (old.get("_meta") or {}).get("fetched_at")
+    if partial and last and last != datetime.date.today().isoformat() and "--allow-new-day" not in args:
+        print("[中止] 前回の取得は %s です。一部だけの取得を別の日に動かすと、ほかの型番の価格がページから消えます。\n"
+              "       新しい型番は次の週次の取得で入ります。全型番を取り直すなら、指定なしで動かしてください。" % last)
+        return 1
     rows = [(p["maker"], c) for p in load_products() for c, *_ in p["sizes"]]
     if "--only" in args:
         want = args[args.index("--only") + 1].upper()
