@@ -19,6 +19,7 @@
     if (p === '/' || p === '/index.html') return 'top';
     if (p.indexOf('/articles/') === 0) return 'article';
     if (p === '/products/codes.html') return 'codes';
+    if (p === '/products/identify.html') return 'identify';  /* いまの物置を調べるツール（2026-12-29） */
     if (p === '/products/discontinued.html') return 'discontinued';
     if (p.indexOf('/products/') === 0 && p.indexOf('catalog-') === 10) return 'catalog';  /* メーカーのカタログ（2026-12-28） */
     if (p.indexOf('/products/') === 0) return 'product';
@@ -410,6 +411,7 @@
     <p>機種分類表には、このシリーズの後継は書かれていません。</p>
 
     <h2>ほかのメーカー・ほかの調べ方</h2>
+    <p>型番が読めないとき、メーカーが分からないときは、質問に答えて絞り込む<a href="identify.html">いま置いてある物置のメーカーと型番を調べるツール</a>があります。</p>
     <p>型番がそのまま分かっている場合は<a href="codes.html">型番から探す</a>、置き場所の寸法から買い替え先を探す場合は<a href="../size/">寸法から探す</a>、ヨドコウのいまの全シリーズは<a href="catalog-yodoko.html">ヨド物置のカタログ</a>で見られます。廃盤になった物置の一覧は<a href="discontinued.html">廃盤・生産終了の記録</a>にあります。</p>
 
   </div>

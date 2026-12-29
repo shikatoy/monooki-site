@@ -123,6 +123,7 @@ def build():
     %(secs)s
 
     <h2>ほかのメーカー・ほかの調べ方</h2>
+    <p>型番が読めないとき、メーカーが分からないときは、質問に答えて絞り込む<a href="identify.html">いま置いてある物置のメーカーと型番を調べるツール</a>があります。</p>
     <p>型番がそのまま分かっている場合は<a href="codes.html">型番から探す</a>、置き場所の寸法から買い替え先を探す場合は<a href="../size/">寸法から探す</a>、ヨドコウのいまの全シリーズは<a href="catalog-yodoko.html">ヨド物置のカタログ</a>で見られます。廃盤になった物置の一覧は<a href="discontinued.html">廃盤・生産終了の記録</a>にあります。</p>
 """ % dict(h1=h1, pdf=SRC_PDF, faq=SRC_FAQ, checked=CHECKED, secs="".join(secs))
     crumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [

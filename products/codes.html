@@ -19,6 +19,7 @@
     if (p === '/' || p === '/index.html') return 'top';
     if (p.indexOf('/articles/') === 0) return 'article';
     if (p === '/products/codes.html') return 'codes';
+    if (p === '/products/identify.html') return 'identify';  /* いまの物置を調べるツール（2026-12-29） */
     if (p === '/products/discontinued.html') return 'discontinued';
     if (p.indexOf('/products/') === 0 && p.indexOf('catalog-') === 10) return 'catalog';  /* メーカーのカタログ（2026-12-28） */
     if (p.indexOf('/products/') === 0) return 'product';
@@ -405,6 +406,7 @@
       <p id="code-hit" style="margin:10px 0 0;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6b6b6b;min-height:1.2em"></p>
       <div id="code-old" hidden style="margin:14px 0 0;padding:14px 16px;border:1px solid #161616;background:#fff;font-size:14px;line-height:1.9"></div>
       <p style="margin:14px 0 0">※打ち込んだ文字を含む型番だけが残ります。シリーズ名でも絞れます。該当するシリーズはひとりでにひらきます。検索から型番で来られた方は、すでに絞り込まれた状態で表示されます。<b>見当たらないときは、生産が終わっている可能性があります。</b>ヨドコウの旧機種（エスモ・エルモ・ヨド蔵・あぜくら・ヨドガレージ）と、イナバのナイソー旧SMK型は、型番の頭文字を打つと、公式の機種一覧に載っている機種名と販売期間を出します。ここに並べているのは<b>原則として一般型の型番</b>です（ヨドコウのラヴィージュだけ豪雪型の VGCU も載せています）。タクボの多雪型（ND-S2215 のようにSが入るもの）は載せていません。Sを外した型番で引いてみてください。寸法は同じです。<a href="discontinued.html">廃盤・生産終了</a>のページに、公式発表で確認できたものを記録しています。</p>
+      <p style="margin:14px 0 0">※<b>型番が分からないとき</b>は、<a href="identify.html">いま置いてある物置のメーカーと型番を調べるツール</a>で、型番の書いてある場所、錠や屋根の形、測った寸法から調べられます。</p>
       <p style="margin:14px 0 0">※旧型番の寸法は載せていません。買い替え先をさがすときは、<b>いま置いてある物置を実際に測って</b>、<a href="../size/">寸法から探す</a>で当たるのが確実です。型番の数字は、メーカーが違えば指す寸法も違います。</p>
     </div>
 

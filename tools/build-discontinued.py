@@ -292,13 +292,13 @@ def build():
 %(blocks)s
 
     <h2 class="sec-h">廃盤になったあと、部品はいつまで手に入るか</h2>
-    <p class="sec-p">廃盤になった物置を使っている方から見て、後継より先に知りたいのがここだと思います。<b>年数を公式に出しているのは3社のうち1社だけ</b>でした。</p>
+    <p class="sec-p">廃盤になった物置を使っている方から見て、後継より先に知りたいのがここだと思います。<b>年数を公式に出しているのは、ヨドコウとイナバの2社</b>でした。</p>
 
     <table class="tbl">
       <thead><tr><th class="l">メーカー</th><th class="l">公式の記載</th><th class="l">出典</th></tr></thead>
       <tbody>
         <tr><td class="l">ヨドコウ</td><td class="l"><b>「商品廃番後、約10年間を基本に保有しております」</b></td><td class="l">公式サイトのよくある質問</td></tr>
-        <tr><td class="l">イナバ</td><td class="l"><b>年数の記載なし。</b>戸車などの部品は販売店とパーツショップで取り寄せ（「一部の部品を除く」）</td><td class="l">公式サイトのよくあるご質問</td></tr>
+        <tr><td class="l">イナバ</td><td class="l"><b>「取り替えパーツの供給は生産中止後10年まで」</b>。戸車などの部品は販売店とパーツショップで取り寄せ（「一部の部品を除く」）</td><td class="l">取扱説明書（物置系 MOF_2511h、2026年12月29日確認）、公式サイトのよくあるご質問</td></tr>
         <tr><td class="l">タクボ</td><td class="l"><b>年数の記載なし。</b>部品交換・修理は購入した販売店へ、と案内。保証はエクステリア製品5年、クリーンキーパー（CK型）2年</td><td class="l">公式サイトのQ&amp;A</td></tr>
       </tbody>
     </table>
@@ -319,7 +319,7 @@ def build():
     <div class="cta">
       <p class="cta-label">Next — 次に</p>
       <p class="cta-title">後継や、いま買える物置をさがす。</p>
-      <p class="cta-text">現行の%(nprod)d製品は製品一覧に、置ける寸法から絞り込む一覧は「寸法から探す」にまとめています。手元の型番から引くなら、<a href="codes.html">型番から探す</a>が早いです。</p>
+      <p class="cta-text">現行の%(nprod)d製品は製品一覧に、置ける寸法から絞り込む一覧は「寸法から探す」にまとめています。いまの物置の型番が分からないときは、<a href="identify.html">メーカーと型番を調べるツール</a>があります。手元の型番から引くなら、<a href="codes.html">型番から探す</a>が早いです。</p>
       <a class="cta-btn" href="./">製品一覧を見る <span class="arrow">→</span></a>
     </div>
 

@@ -19,6 +19,7 @@
     if (p === '/' || p === '/index.html') return 'top';
     if (p.indexOf('/articles/') === 0) return 'article';
     if (p === '/products/codes.html') return 'codes';
+    if (p === '/products/identify.html') return 'identify';  /* いまの物置を調べるツール（2026-12-29） */
     if (p === '/products/discontinued.html') return 'discontinued';
     if (p.indexOf('/products/') === 0 && p.indexOf('catalog-') === 10) return 'catalog';  /* メーカーのカタログ（2026-12-28） */
     if (p.indexOf('/products/') === 0) return 'product';
@@ -358,6 +359,8 @@
         <span class="mt-auto pt-4 block font-mono text-[11px] tracking-widest2 uppercase">型番索引へ <span class="inline-block transition-transform group-hover:translate-x-2">→</span></span>
       </a>
     </div>
+    <!-- いまの物置を調べるツールへの入口（2026-12-29。products/identify.html） -->
+    <p class="max-w-[1440px] mx-auto px-5 md:px-10 text-[13px] leading-relaxed" style="padding-bottom:28px">いま置いてある物置の型番が分からないときは、<a href="products/identify.html" style="text-decoration:underline;text-underline-offset:4px">メーカーと型番を調べるツール →</a></p>
   </div>
 </section>
 
@@ -1900,6 +1903,14 @@ const ARTICLES = [
     title:'イナバ・ヨドコウ・タクボの物置を比べる｜ラインナップの数と、公式が公開している情報の違い',
     lead:'3社の物置を、当サイトに載せているラインナップの数と実売の最安、公式が公開している情報（床の耐荷重、風、内寸、重さ、部品の保有期間、保証、価格改定）で並べました。どのメーカーが良いかは書きません。',
     url:'articles/inaba-yodo-takubo-monooki-compare.html' },
+  { date:'2026-12-29', tag:'設置の実務',
+    title:'古い物置を入れ替えるとき、メーカーは何を案内しているか',
+    lead:'古い物置の処分、移設、機種の調べ方、同じ場所に置くときの寸法。3社の公式の案内を並べました。',
+    url:'articles/monooki-removal-and-replacement.html' },
+  { date:'2026-12-29', tag:'設置の実務',
+    title:'物置の保証と修理｜保証書で無償にならないもの、鍵をなくしたとき、扉が重いとき',
+    lead:'イナバの取扱説明書と保証書、タクボの保証書見本、3社のよくある質問から、物置の保証期間（塗装・錆は2年など）、保証の対象外になるもの、鍵をなくしたときの頼み方、鍵がかからない・扉が重いときの公式の直し方、部品の年数を並べました。',
+    url:'articles/monooki-hosho-shuri.html' },
   { date:'2026-12-29', tag:'機種の見方',
     title:'物置の奥行は、中で使えるのは何mm？｜外の奥行との差と、間口・奥行・内寸の見方',
     lead:'物置のサイズ表の「奥行」は屋根を含む外の寸法で、中で使える奥行はそれより短くなります。当サイトの型番索引から、屋根を含む奥行ごとの型番の数、中の奥行、外との差、実売の最安を並べました。',
@@ -1916,10 +1927,6 @@ const ARTICLES = [
     title:'物置の安全のために説明書に書かれていること｜台風・地震・雪の前後にやること',
     lead:'イナバの取扱説明書、タクボとヨドコウの組立説明書、3社のよくある質問から、置いてはいけない場所、使い方の禁止事項、入れてはいけないもの、台風・地震・大雪の前後にやることを並べました。雪下ろしの目安の高さも公式の値で載せています。',
     url:'articles/monooki-safety-manual.html' },
-  { date:'2026-12-29', tag:'設置の実務',
-    title:'物置の保証と修理｜保証書で無償にならないもの、鍵をなくしたとき、扉が重いとき',
-    lead:'イナバの取扱説明書と保証書、タクボの保証書見本、3社のよくある質問から、物置の保証期間（塗装・錆は2年など）、保証の対象外になるもの、鍵をなくしたときの頼み方、鍵がかからない・扉が重いときの公式の直し方、部品の年数を並べました。',
-    url:'articles/monooki-hosho-shuri.html' },
   { date:'2026-12-29', tag:'選び方',
     title:'物置のオプションは何がある？ 最初から付いているもの、本体と一緒にしか頼めないもの',
     lead:'3社のオプションのページと梱包明細から、選べるオプションの種類、最初から本体に付いているもの、別売のもの、本体と一緒に頼むことが条件のもの、付けられない組み合わせを並べました。',
@@ -1928,10 +1935,6 @@ const ARTICLES = [
     title:'物置の重さは何kg？ 製品ページには無く、公式の梱包明細に型番ごとに書いてある',
     lead:'物置の重さを製品ページに書いているメーカーはありませんでした。イナバとタクボは型番ごとの「梱包明細」を公開していて、そこに重量があります。',
     url:'articles/monooki-weight.html' },
-  { date:'2026-12-29', tag:'設置の実務',
-    title:'古い物置を入れ替えるとき、メーカーは何を案内しているか',
-    lead:'古い物置の処分、移設、機種の調べ方、同じ場所に置くときの寸法。3社の公式の案内を並べました。',
-    url:'articles/monooki-removal-and-replacement.html' },
   { date:'2026-12-07', tag:'設置の実務',
     title:'物置に確認申請や固定資産税は要る？ 寸法と基礎で分かれる',
     lead:'物置に建築確認と固定資産税がかかるかは、物差しが別です。確認申請は国が「人が入らない物置は建築物ではない」とし、寸法の線は自治体ごとに違います。',

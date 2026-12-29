@@ -46,6 +46,7 @@ def static_pages(ncode):
         ("製品一覧（製品ごとのページ・型番ごとのサイズ表）", "/products/"),
         ("型番から探す（3社の全%s型番の索引。見積書やカタログの型番から"
          "間口・奥行・高さを引く）" % ncode, "/products/codes.html"),
+        ("いま置いてある物置のメーカー・型番を調べる（型番の書いてある場所、錠や屋根の形、測った寸法から）", "/products/identify.html"),
         ("廃盤・生産終了した機種", "/products/discontinued.html"),
         ("寸法から探す（置ける寸法から絞り込む入口）", "/size/"),
         ("記事一覧", "/articles/"),

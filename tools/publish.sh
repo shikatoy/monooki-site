@@ -26,6 +26,7 @@ python3 "$REPO/tools/build-product-nav.py" || { echo "[中止] 製品ページ�
 python3 "$REPO/tools/build-code-pages.py" || { echo "[中止] 型番ページの生成に失敗しました。"; exit 1; }
 python3 "$REPO/tools/build-catalog.py" || { echo "[中止] カタログページの生成に失敗しました。"; exit 1; }
 python3 "$REPO/tools/build-yodo-history.py" || { echo "[中止] ヨド物置の世代ページの生成に失敗しました。"; exit 1; }
+python3 "$REPO/tools/build-identify.py" || { echo "[中止] いまの物置を調べるツールの生成に失敗しました。"; exit 1; }
 python3 "$REPO/tools/build-price-revision.py" || { echo "[中止] 価格改定のページの生成に失敗しました。"; exit 1; }
 python3 "$REPO/tools/build-garage.py" || { echo "[中止] ガレージのページの生成に失敗しました。"; exit 1; }
 python3 "$REPO/tools/build-quiz-prices.py" || { echo "[中止] 診断の実売の最安の生成に失敗しました。"; exit 1; }

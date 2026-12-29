@@ -19,6 +19,7 @@
     if (p === '/' || p === '/index.html') return 'top';
     if (p.indexOf('/articles/') === 0) return 'article';
     if (p === '/products/codes.html') return 'codes';
+    if (p === '/products/identify.html') return 'identify';  /* いまの物置を調べるツール（2026-12-29） */
     if (p === '/products/discontinued.html') return 'discontinued';
     if (p.indexOf('/products/') === 0 && p.indexOf('catalog-') === 10) return 'catalog';  /* メーカーのカタログ（2026-12-28） */
     if (p.indexOf('/products/') === 0) return 'product';
@@ -443,6 +444,7 @@
         <p>替える前に、いまの物置のメーカーと機種が分かっていると、同じシリーズのいまの機種に進めます。</p>
         <ul>
         <li><strong>型番が分かる</strong> ── <a href="../products/codes.html">型番から探す</a>で引けます。現行の<span data-claim="codes_all">1,258</span>型番に加えて、ヨドコウの旧機種（エスモ・エルモ・ヨド蔵・あぜくら・ヨドガレージ）とイナバのナイソー旧SMK型は、型番の頭文字から機種名と販売期間を出します</li>
+        <li><strong>型番もメーカーも分からない</strong> ── <a href="../products/identify.html">いま置いてある物置のメーカーと型番を調べるツール</a>で、型番の書いてある場所、錠や屋根の形、測った寸法から調べられます</li>
         <li><strong>ヨドの物置で、世代が分からない</strong> ── <a href="../products/yodoko-history.html">ヨド物置の機種の見分け方</a>に、販売期間と見分けどころをまとめています</li>
         <li><strong>それでも分からない（ヨドコウ）</strong> ── ヨドコウは、機種名が分からないときは写真と商品情報を送れば調べる、と案内しています。送る項目として示されているのは、全体の写真、錠・取手・戸車の写真、間口・<a class="x-link" href="monooki-narrow-space-maker.html">奥行</a>・高さの寸法です</li>
         <li><strong>廃盤になっている</strong> ── 確認できた廃盤と後継は<a href="../products/discontinued.html">廃盤・生産終了になった物置と、その後継</a>に記録しています</li>
