@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ANALYTICS_START -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-B5453D0GBM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-B5453D0GBM');
+  /* 提携先（バリューコマース経由）のクリックを数える。
+     読者が最後まで進んだかを見る唯一の出口なので、ここだけは必ず取る。
+     2026-10-20 まで page_path と URL しか送っておらず、
+     「どのページ種別の、どの置き場所で、どのシリーズが押されたか」が分からなかった。
+     提携リンクは33ページから90ページに増えたので、ここを分けないと次の判断ができない。 */
+  function adPageType(p) {
+    if (p === '/' || p === '/index.html') return 'top';
+    if (p.indexOf('/articles/') === 0) return 'article';
+    if (p === '/products/codes.html') return 'codes';
+    if (p === '/products/discontinued.html') return 'discontinued';
+    if (p.indexOf('/products/') === 0 && p.indexOf('catalog-') === 10) return 'catalog';  /* メーカーのカタログ（2026-12-28） */
+    if (p.indexOf('/products/') === 0) return 'product';
+    /* サイズ帯の判定で、帯のパスを文字列として書かないこと。
+       Googleはスクリプトの中の文字列もURLの候補として拾う。
+       以前ここに書いていた文字列がそのままクロールされ、存在しないURLとして
+       404になっていた（Search Console の「見つかりませんでした（404）」。2026-10-26）。
+       コメントに書き戻すのも同じことになるので、パスそのものは残さない */
+    if (p.indexOf('/size/') === 0) return p.indexOf('band-') === 6 ? 'size_band' : 'size';
+    if (p.indexOf('/code/') === 0) return 'code';
+    return 'other';
+  }
+  function adPlacement(a) {
+    var c = ' ' + (a.getAttribute('class') || '') + ' ';
+    if (c.indexOf(' band-ad ') >= 0) return 'band_row';      /* サイズ帯のシリーズ行 */
+    if (c.indexOf(' vis-tag ') >= 0) return 'index_tag';     /* 索引カードの絵の右上 */
+    if (c.indexOf(' aff-quiz ') >= 0) return 'quiz_result';  /* 診断の結果 */
+    if (c.indexOf(' hero-photo ') >= 0) return 'hero_photo'; /* 製品ページの写真 */
+    if (c.indexOf(' shop ') >= 0) return 'product_exit';     /* 製品ページの出口 */
+    if (c.indexOf(' qp-link ') >= 0) return 'quiz_price';    /* 診断の結果の実売価格（2026-12-28） */
+    if (c.indexOf(' pc-link ') >= 0) return 'price_cell';    /* サイズ表の実売価格（2026-12-07） */
+    if (a.closest && a.closest('.rel-ad-list')) return 'article_tail';
+    return 'other';
+  }
+  function adDest(href) {
+    /* 行き先は vc_url に入っている。何重かエンコードされているので戻してから読む */
+    var s = String(href), i, d;
+    for (i = 0; i < 4; i++) {
+      try { d = decodeURIComponent(s); } catch (err) { break; }
+      if (d === s) break;
+      s = d;
+    }
+    var m = s.match(/se_series=series:([A-Za-z0-9_]+)/);
+    var series = m ? m[1] : '';
+    if (!series) { m = s.match(/search_word_like_ex=([^&]+)/); if (m) series = 'word:' + m[1]; }
+    if (!series) { m = s.match(/item_id=(\d+)/); if (m) series = 'item:' + m[1]; }
+    return {
+      series: series.slice(0, 100),
+      cat: /public_item_wh_/.test(s) ? 'wh'
+         : (/public_item_xz_/.test(s) ? 'xz' : (/public_item_mo_/.test(s) ? 'mo' : ''))
+    };
+  }
+  document.addEventListener('click', function (e) {
+    try {
+      var t = e.target;
+      var a = (t && t.closest) ? t.closest('a[href]') : null;
+      if (!a) return;
+      var isPrice = (' ' + (a.getAttribute('class') || '') + ' ').indexOf(' pc-link ') >= 0;
+      if (!isPrice && !/valuecommerce\.com/.test(a.href)) return;
+      var d = isPrice
+        ? { series: (a.getAttribute('data-code') || '').slice(0, 100),
+            cat: a.getAttribute('data-src') === 'yahoo' ? 'yh' : 'rk' }
+        : adDest(a.href);
+      gtag('event', 'affiliate_click', {
+        page_path: location.pathname,
+        page_type: adPageType(location.pathname),
+        ad_placement: adPlacement(a),
+        ad_series: d.series,
+        ad_cat: d.cat,
+        link_url: String(a.href).slice(0, 100)
+      });
+    } catch (err) { /* 計測で本文の動きを止めない */ }
+  }, true);
+</script>
+<!-- ANALYTICS_END -->
+<title>物置のオプションは何がある？ 最初から付いているもの、本体と一緒にしか頼めないもの｜物置どれがいい？</title>
+<meta name="description" content="3社のオプションのページと梱包明細から、選べるオプションの種類、最初から本体に付いているもの、別売のもの、本体と一緒に頼むことが条件のもの、付けられない組み合わせを並べました。棚やフックの耐荷重など、便利さの目安になる数字も公式の値で載せています。">
+<meta name="keywords" content="物置 オプション, 物置 オプション 必要, 物置 棚 追加, 物置 換気扇, 物置 雨どい, 物置 アンカーボルト, イナバ, ヨドコウ, タクボ">
+<meta name="theme-color" content="#161616">
+<link rel="canonical" href="https://monooki-erabi.com/articles/monooki-options-list.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="物置どれがいい？">
+<meta property="og:title" content="物置のオプションは何がある？ 最初から付いているもの、本体と一緒にしか頼めないもの">
+<meta property="og:description" content="3社のオプションのページと梱包明細から、選べるオプションの種類、最初から本体に付いているもの、別売のもの、本体と一緒に頼むことが条件のもの、付けられない組み合わせを並べました。棚やフックの耐荷重など、便利さの目安になる数字も公式の値で載せています。">
+<meta property="og:url" content="https://monooki-erabi.com/articles/monooki-options-list.html">
+<meta property="og:image" content="https://monooki-erabi.com/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "物置のオプションは何がある？ 最初から付いているもの、本体と一緒にしか頼めないもの",
+  "description": "3社のオプションのページと梱包明細から、選べるオプションの種類、最初から本体に付いているもの、別売のもの、本体と一緒に頼むことが条件のもの、付けられない組み合わせを並べました。棚やフックの耐荷重など、便利さの目安になる数字も公式の値で載せています。",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "author": { "@type": "Organization", "name": "物置どれがいい？" },
+  "publisher": { "@type": "Organization", "name": "物置どれがいい？" },
+  "mainEntityOfPage": "https://monooki-erabi.com/articles/monooki-options-list.html",
+  "image": "https://monooki-erabi.com/images/og-image.png",
+  "inLanguage": "ja",
+  "keywords": "物置 オプション, 物置 オプション 必要, 物置 棚 追加, 物置 換気扇, 物置 雨どい, 物置 アンカーボルト, イナバ, ヨドコウ, タクボ"
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/images/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ═══════ 記事ページ専用スタイル（index.html とは独立。共通化しないこと） ═══════ */
+  :root {
+    --ink: #161616;
+    --paper: #ffffff;
+    --line: #161616;
+    --linesoft: #e0e0e0;
+    --rust: #a3512b;
+    --mute: #6b6b6b;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 16px;
+    line-height: 2;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--rust); color: #fff; }
+  a { color: inherit; }
+  img { max-width: 100%; height: auto; }
+
+  .mono { font-family: 'IBM Plex Mono', monospace; letter-spacing:.2em; text-transform: uppercase; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+  /* ───── ヘッダー ───── */
+  .site-header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255,255,255, .95);
+    backdrop-filter: blur(4px);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header-inner {
+    max-width: 1440px; margin: 0 auto; padding: 0 20px;
+    height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-mark {
+    width: 32px; height: 32px; background: var(--ink); color: var(--paper);
+    font-family: 'Shippori Mincho B1', serif; font-weight: 700; font-size: 14px;
+    display: flex; align-items: center; justify-content: center; user-select: none;
+  }
+  .brand-name { font-family: 'Shippori Mincho B1', serif; font-weight: 700; font-size: 16px; letter-spacing: .02em; }
+  .header-link { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing:.2em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+  .header-link:hover { color: var(--rust); }
+
+  /* ───── パンくず ───── */
+  .crumbs { margin: 28px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .18em; color: var(--mute); }
+  .crumbs a { text-decoration: none; border-bottom: 1px solid var(--linesoft); }
+  .crumbs a:hover { color: var(--rust); border-bottom-color: currentColor; }
+  .crumbs span { margin: 0 8px; color: #bababa; }
+
+  /* ───── 記事ヘッダー ───── */
+  .article-head { padding: 40px 0 48px; border-bottom: 1px solid var(--line); }
+  .article-kicker { margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing:.2em; text-transform: uppercase; color: var(--rust); }
+  .article-title {
+    margin: 22px 0 0;
+    font-family: 'Shippori Mincho B1', serif; font-weight: 800;
+    font-size: clamp(1.8rem, 5.4vw, 2.9rem); line-height: 1.45; letter-spacing: -.01em;
+  }
+  .article-lead { margin: 26px 0 0; font-size: 14px; line-height: 2.1; color: var(--mute); }
+  .article-meta { margin: 30px 0 0; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center;
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .2em; color: #8f8f8f; }
+  .tags { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .08em; color: var(--mute);
+    border: 1px solid var(--linesoft); padding: 4px 10px; }
+
+
+  /* ───── 日本語の折り返し位置 ─────
+     既定では文字単位で折り返すため、語の途中で切れる。
+     auto-phrase は文節で折り返す指定（対応しないブラウザは無視する） */
+  .article-title, .article-lead, .article-body h2, .article-body h3,
+  .card-title, .card-desc, .cta-title {
+    word-break: auto-phrase; line-break: strict;
+  }
+  .pb { display: inline-block; }
+  /* ───── 本文 ───── */
+  .article-body { padding: 8px 0 56px; }
+  .article-body h2 {
+    margin: 72px 0 0; padding-top: 26px; border-top: 1px solid var(--line);
+    font-family: 'Shippori Mincho B1', serif; font-weight: 700;
+    font-size: clamp(1.3rem, 4vw, 1.75rem); line-height: 1.7; letter-spacing: -.01em;
+  }
+  .article-body > h2:first-child { margin-top: 44px; padding-top: 0; border-top: 0; }
+  .article-body h3 {
+    margin: 48px 0 0;
+    font-family: 'Shippori Mincho B1', serif; font-weight: 700;
+    font-size: clamp(1.05rem, 3.2vw, 1.25rem); line-height: 1.8;
+  }
+  .article-body h3::before { content: '—'; color: var(--rust); margin-right: 10px; }
+  .article-body p { margin: 26px 0 0; font-size: 15px; line-height: 2.15; }
+  .article-body strong { font-weight: 700; background: linear-gradient(transparent 62%, rgba(163, 81, 43, .18) 62%); }
+  /* ───── 引用（公式資料の文言をそのまま置く） ───── */
+  .article-body .note {
+    margin: 26px 0 0; padding: 18px 20px 18px 22px;
+    border-left: 2px solid var(--rust); background: #f4f4f4;
+    font-size: 14px; line-height: 2.05; color: #3a3a3a;
+  }
+  /* ───── 本文中の表（Markdownの表から生成） ───── */
+  .article-body table { width: 100%; border-collapse: collapse; margin: 26px 0 0; font-size: 13.5px; line-height: 1.9; }
+  .article-body th, .article-body td { padding: 9px 10px; border-bottom: 1px solid var(--linesoft); text-align: left; vertical-align: top; }
+  .article-body th { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: .1em; color: var(--mute); font-weight: 400; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .article-body td { font-variant-numeric: tabular-nums; }
+  .article-body tbody tr:hover { background: #f4f4f4; }
+  .article-body .table-wrap { margin: 26px 0 0; overflow-x: auto; }
+  .article-body .table-wrap table { margin: 0; }
+  @media (min-width: 768px) { .article-body table { font-size: 14.5px; } }
+  .article-body ul, .article-body ol { margin: 26px 0 0; padding-left: 0; list-style: none; counter-reset: li; }
+  .article-body li { position: relative; margin: 14px 0 0; padding-left: 30px; font-size: 15px; line-height: 2.1; }
+  .article-body ul > li::before { content: ''; position: absolute; left: 8px; top: 15px; width: 8px; height: 1px; background: var(--rust); }
+  .article-body ol > li { counter-increment: li; }
+  .article-body ol > li::before {
+    content: counter(li, decimal-leading-zero); position: absolute; left: 0; top: 1px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .05em; color: var(--rust);
+  }
+
+  /* ───── 記事フッター（導線） ───── */
+  .cta {
+    margin: 8px 0 0; padding: 34px 26px; border: 1px solid var(--line); background: #f4f4f4;
+  }
+  .cta-label { margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing:.2em; text-transform: uppercase; color: var(--rust); }
+  .cta-title { margin: 16px 0 0; font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: clamp(1.25rem, 4vw, 1.6rem); line-height: 1.7; }
+  .cta-text { margin: 16px 0 0; font-size: 14px; line-height: 2.1; color: var(--mute); }
+  .cta-btn {
+    display: inline-flex; align-items: center; gap: 14px; margin: 26px 0 0;
+    font-family: 'Shippori Mincho B1', serif; font-weight: 700; font-size: 18px;
+    text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 4px;
+  }
+  .cta-btn .arrow { font-family: 'IBM Plex Mono', monospace; transition: transform .3s cubic-bezier(.22,1,.36,1); }
+  .cta-btn:hover { color: var(--rust); border-bottom-color: var(--rust); }
+  .cta-btn:hover .arrow { transform: translateX(10px); }
+
+  .nav-links { margin: 40px 0 64px; display: flex; flex-wrap: wrap; gap: 14px 28px; }
+  .nav-links a { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .18em; text-decoration: none; border-bottom: 1px solid var(--linesoft); padding-bottom: 3px; }
+  .nav-links a:hover { color: var(--rust); border-bottom-color: currentColor; }
+
+  /* ───── サイトフッター ───── */
+  .site-footer { background: var(--ink); color: var(--paper); }
+  .site-footer-inner { max-width: 1440px; margin: 0 auto; padding: 48px 20px; }
+  .disclaimer { border: 1px solid #737373; padding: 24px; }
+  .disclaimer-label { margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing:.2em; text-transform: uppercase; color: var(--rust); }
+  .disclaimer p { margin: 16px 0 0; font-family: 'Shippori Mincho B1', serif; font-weight: 700; font-size: 14px; line-height: 2.1; }
+  .disclaimer p + p { padding-top: 14px; border-top: 1px solid #404040; color: #d4d4d4; }
+  .footer-meta { margin: 30px 0 0; display: flex; flex-direction: column; gap: 12px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .18em; color: #8f8f8f; }
+  .footer-meta a { text-decoration: none; }
+  .footer-meta a:hover { color: var(--paper); }
+
+  @media (min-width: 768px) {
+    body { font-size: 17px; }
+    .wrap { padding: 0 40px; }
+    .site-header-inner { padding: 0 40px; }
+    .brand-name { font-size: 18px; }
+    .header-link { font-size: 11px; }
+    .article-head { padding: 56px 0 60px; }
+    .article-body p, .article-body li { font-size: 16px; }
+    .cta { padding: 44px 40px; }
+    .site-footer-inner { padding: 56px 40px; }
+    .disclaimer { padding: 32px; }
+    .footer-meta { flex-direction: row; justify-content: space-between; }
+  }
+  /* TAPTARGET */
+  /* ───── タップの的を24px以上に（WCAG 2.2 / 2.5.8）
+     下線の位置を変えないよう、当たり判定だけ ::before で広げる ───── */
+  .crumbs a, .footer-meta a, .header-link,
+  .tbl a, .grp a, .sizes td a,
+  h2 > a, h3 > a, dd > a { position: relative; }
+  .crumbs a::before, .footer-meta a::before, .header-link::before,
+  .tbl a::before, .grp a::before, .sizes td a::before,
+  h2 > a::before, h3 > a::before, dd > a::before
+    { content: ''; position: absolute; left: 0; right: 0;
+    top: 50%; transform: translateY(-50%); height: 24px; }
+  .crumbs { line-height: 2; }
+/* AUTO_PLINK_CSS_START */
+  /* ───── 本文から製品ページへのリンク（tools/build-product-mentions.py が生成） ───── */
+  .p-link { border-bottom: 1px solid var(--linesoft); text-decoration: none; }
+  .p-link:hover { color: var(--rust); border-bottom-color: currentColor; }
+/* AUTO_PLINK_CSS_END */
+/* AUTO_XLINK_CSS_START */
+  /* ───── 記事どうしのリンク（tools/build-crosslinks.py が生成） ───── */
+  .x-link { border-bottom: 1px dotted var(--rust); text-decoration: none; }
+  .x-link:hover { color: var(--rust); border-bottom-style: solid; }
+/* AUTO_XLINK_CSS_END */
+/* AUTO_RELATED_CSS_START */
+  /* ───── 記事末尾の導線（tools/build-article-links.py が生成） ───── */
+  .rel { margin: 46px 0 0; border-top: 1px solid var(--line); padding-top: 26px; }
+  .rel-label { margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+  .rel-note { margin: 10px 0 18px; font-size: 12.5px; line-height: 1.9; color: var(--mute); }
+  .rel-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  @media (min-width: 700px) { .rel-list { grid-template-columns: 1fr 1fr; } }
+  .rel-list li { margin: 0; padding: 0; }
+  .rel-list li::before { content: none; }
+  .rel-list a { display: flex; align-items: center; gap: 12px; border: 1px solid var(--linesoft);
+    background: #fff; padding: 12px 14px; text-decoration: none;
+    transition: border-color .2s ease, box-shadow .2s ease; }
+  .rel-list a:hover { border-color: var(--rust); box-shadow: 3px 3px 0 var(--rust); }
+  .rel-txt { flex: 1; min-width: 0; }
+  .rel-kicker { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    letter-spacing: .14em; color: var(--mute); }
+  .rel-name { display: block; margin-top: 3px; font-family: 'Shippori Mincho B1', serif;
+    font-weight: 700; font-size: 15px; line-height: 1.4; }
+  .rel-go { flex: 0 0 auto; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--rust); }
+  /* 記事の末尾に置く、販売店への出口（広告）。本文の中には入れない */
+  .rel-ad { margin: 22px 0 0; border-top: 1px solid var(--linesoft); padding-top: 16px; }
+  .rel-ad-label { margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    letter-spacing: .14em; color: var(--rust); }
+  .rel-ad-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .rel-ad-list li { margin: 0; padding: 0; }
+  .rel-ad-list li::before { content: none; }
+  .rel-ad-list a { display: inline-flex; align-items: center; min-height: 24px;
+    border: 1px solid var(--rust); color: var(--rust); padding: 6px 12px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .08em;
+    text-decoration: none; }
+  .rel-ad-list a:hover { background: var(--rust); color: #fff; }
+  .rel-ad-note { margin: 12px 0 0; font-size: 12.5px; line-height: 1.9; color: var(--mute); }
+/* AUTO_RELATED_CSS_END */
+/* AUTO_ARTREL_CSS */
+  .rel.artrel { margin-top: 18px; }
+</style>
+<!-- AUTO_CRUMB_LD_START -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "トップ",
+      "item": "https://monooki-erabi.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "記事",
+      "item": "https://monooki-erabi.com/articles/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "物置のオプションは何がある？ 最初から付いているもの、本体と一緒にしか頼めないもの"
+    }
+  ]
+}
+</script>
+<!-- AUTO_CRUMB_LD_END -->
+</head>
+<body>
+
+<!-- ═══════════ ヘッダー ═══════════ -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="../" class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 128 128" width="23" height="23" fill="currentColor" aria-hidden="true"><rect x="10" y="27" width="108" height="14" rx="1"/><rect x="22" y="47" width="38" height="54"/><rect x="68" y="47" width="38" height="54"/></svg></span>
+      <span class="brand-name">物置どれがいい？</span>
+    </a>
+    <a href="../" class="header-link">← トップへ戻る</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <nav class="crumbs" aria-label="パンくずリスト">
+      <a href="../">トップ</a><span>/</span><a href="./">記事</a><span>/</span>物置のオプションは何がある？ 最初から付いているもの、本体と一緒にしか頼めないもの
+    </nav>
+
+    <!-- ═══════════ 記事ヘッダー ═══════════ -->
+    <article>
+      <header class="article-head">
+        <p class="article-kicker">Article — 選び方</p>
+        <h1 class="article-title"><span class="pb">物置の</span><span class="pb">オプションは</span><span class="pb">何が</span><span class="pb">ある？</span><span class="pb"> 最初から付いているもの、</span><span class="pb">本体と</span><span class="pb">一緒に</span><span class="pb">しか頼めないもの</span></h1>
+        <p class="article-lead">3社のオプションのページと梱包明細から、選べるオプションの種類、最初から本体に付いているもの、別売のもの、本体と一緒に頼むことが条件のもの、付けられない組み合わせを並べました。棚やフックの耐荷重など、便利さの目安になる数字も公式の値で載せています。</p>
+        <div class="article-meta">
+          <time datetime="2026-12-29">2026-12-29</time>
+          <span>Text — 編集部</span>
+        </div>
+        <div class="tags">
+          <span class="tag">物置 オプション</span>
+          <span class="tag">物置 オプション 必要</span>
+          <span class="tag">物置 棚 追加</span>
+          <span class="tag">物置 換気扇</span>
+          <span class="tag">物置 雨どい</span>
+          <span class="tag">物置 アンカーボルト</span>
+          <span class="tag">イナバ</span>
+          <span class="tag">ヨドコウ</span>
+          <span class="tag">タクボ</span>
+        </div>
+      </header>
+
+      <!-- ═══════════ 本文 ═══════════ -->
+      <div class="article-body">
+
+        <p>物置の見積もりには、オプションの欄がずらりと並びます。何があって、何が最初から付いていて、何が後からでは頼みにくいのか。3社のオプションのページ（タクボは Mr.ストックマン ダンディと<a class="p-link" href="../products/takubo-grand-prestage-jump.html">グランプレステージ ジャンプ</a>、ヨドコウは<a class="p-link" href="../products/yodoko-elmo.html">エルモ</a>）、イナバはフォルタの製品ページとオプション別梱包明細を当たりました。どれを付けるべきかは書きません。決めるための材料を並べます。</p>
+
+        <h2><span class="pb">3社で</span><span class="pb">選べるオプションの</span><span class="pb">種類</span></h2>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>種類</th><th>イナバ（フォルタ）</th><th>ヨドコウ（エルモ）</th><th>タクボ（ストックマン ダンディ）</th></tr></thead>
+          <tbody>
+            <tr><td>棚・収納</td><td>棚支柱セット・棚支持金具、引出し、タイヤラック</td><td>別売棚、大型棚、壁掛けフック</td><td>サイド棚、付属棚の追加、吊下げフック、ネット、長尺物収納ハンガー、ヘルメットハンガー、自転車収納ラック、棚落下防止ガード、タイヤストッパー</td></tr>
+            <tr><td>窓・換気</td><td>小窓パネル、20cm換気扇取付用パネル（フード付もあり）</td><td>小窓、換気扇用パネル、換気ガラリ付パネル、FIX窓付パネル</td><td>サッシ窓、換気窓、換気扇用パネル</td></tr>
+            <tr><td>出入口</td><td>壁面扉、内施錠付引戸、間仕切扉、框ドア</td><td>引き戸（側面専用）</td><td>サイド扉</td></tr>
+            <tr><td>雨とい</td><td>雨とい</td><td>トイセット</td><td>たて樋（1本セット）</td></tr>
+            <tr><td>屋根の結露</td><td>結露付屋根セット</td><td>結露低減材付屋根</td><td>結露減少型（屋根を替えた型番）</td></tr>
+            <tr><td>床</td><td>床用マット</td><td>床補強セット、床マット、スロープ</td><td>床保護マット、スロープ</td></tr>
+            <tr><td>固定・補強</td><td>アンカープレート、アンカーボルト、コンクリート用型枠、耐風・耐震補強セット、シャッター補強金具</td><td>内アンカーセット、アンカーボルト、シャッター補強ワイヤー</td><td>アンカーボルトセット</td></tr>
+            <tr><td>そのほか</td><td>掛金</td><td>庫内LED照明、間仕切りセット、ステンレス掛金セット、防災オプション（地震時自動解錠装置付きの防災倉庫、太陽光発電と蓄電池のセット、雨水タンクなど）</td><td>基礎カバー、掛金セット</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>イナバのオプションの詳しい説明は製品カタログに載っていて、製品ページは「オプションはカタログをご参照ください」という案内です。表のイナバの欄は、オプション別梱包明細に載っている品目名です。</p>
+
+        <h2><span class="pb">最初から本体に</span><span class="pb">付いているもの</span></h2>
+        <p>オプション欄に同じ名前があっても、本体の箱に入っているものがあります。</p>
+        <ul>
+        <li><strong><a class="x-link" href="monooki-options-and-anchor.html">アンカー</a>プレート</strong> ── イナバのフォルタは、梱包明細の部品箱に「アンカープレートRA」が4枚入っています。タクボの Mr.ストックマン ダンディも、梱包明細の共通梱包にアンカープレート4枚とアンカープレート小4枚があります。タクボのQ&amp;Aも「付属のプレートを使用して本体を地面に固定」と書いています</li>
+        <li><strong>雨とい</strong> ── タクボは、Q&amp;Aで中・大型物置は軒樋・たて樋を標準装備と書いています（オプションの「たて樋（1本セット）」は追加の1本です）。イナバのタフレージは「一般型は雨といも標準装備」です</li>
+        <li><strong>棚</strong> ── タクボのグランプレステージ ジャンプは、オプションが「付属棚の追加」という書き方で、棚は本体に付いています。ヨドコウのエルモの別売棚も、棚板を増やすためのものです</li>
+        </ul>
+
+        <h2><span class="pb">別売の</span><span class="pb">もの</span></h2>
+        <ul>
+        <li><strong>布基礎で使うアンカーボルト</strong> ── ヨドコウはエルモのオプションのページに「アンカーボルトは本体に付属しておりません。事前にお買い求めください」と書いています。イナバのフォルタも「アンカーボルト（別売）」、タクボはオプションに「アンカーボルトセット」があります</li>
+        <li><strong>雨とい</strong> ── ヨドコウのエルモは「トイセット」がオプションです。イナバのフォルタも、オプション別梱包明細に雨といがあります</li>
+        <li><strong>換気扇</strong> ── タクボもヨドコウも、オプションは換気扇を取り付けるパネルだけです。換気扇とフードは市販品を、と書いています（羽根径20cm）。ヨドコウは「コンセントは付属しておりません」とも書いています</li>
+        </ul>
+
+        <h2><span class="pb">本体と</span><span class="pb">一緒に</span><span class="pb">頼むことが条件の</span><span class="pb">もの</span></h2>
+        <p>後から頼めるかどうかと、頼むときの値段は、メーカーが分けて書いています。</p>
+        <ul>
+        <li><strong>タクボ</strong> ── 窓・換気窓・サイド扉・換気扇用パネルは、本体と一緒の「セット納入」と、組み上がったあとの「設置後納入」で<strong>品番が分かれていて、設置後納入の品番のほうが高く</strong>なっています（公式のオプションのページ）。壁パネル2枚用のサッシ窓は「設置後納入は、できません」です</li>
+        <li><strong>ヨドコウ</strong> ── 引き戸・小窓・換気扇用パネルなどは「本体と同時発注」と「本体納品後追加」で<strong>価格が分かれていて、後から追加するほうが高く</strong>なっています。<a class="x-link" href="monooki-insulated-generation.html">結露</a>低減材付屋根と間仕切りセットは本体と同時に注文、シャッターの延長は「本体納品後の変更は（中略）割高になります」と書いています</li>
+        <li><strong>イナバ</strong> ── 強風・地震に備える補強（コンクリート布基礎とアンカーボルトでの緊結）は「後付けはできませんので発注時にご検討ください」です</li>
+        </ul>
+        <p>販売店の値段にも、同じ条件がついています。Yahoo!ショッピングでタクボのオプションの型番を引くと、「本体と同時購入価格」「本体同時購入のみ」と書かれた出品が並びます（2026年12月29日。換気窓 HM-20AN は5件中5件、サイド扉 HD-20AN は5件中5件、換気扇用パネル N-KF-20A は6件中5件）。オプションだけを後から同じ値段で買えるとは限りません。</p>
+
+        <h2>付けられない組み合わせと条件</h2>
+        <p>公式のページに書かれている制限です。</p>
+        <ul>
+        <li><strong>窓・換気窓は、棚と同じ所に付けられない</strong>（タクボ）</li>
+        <li><strong>小窓を後ろの面に付けるなら、トイセットが必要</strong>。雨水の浸入を防ぐため（ヨドコウ）</li>
+        <li><strong>結露低減材付屋根は、バイクなど原動機を入れるなら付けられない</strong>。内装制限のため（ヨドコウ）</li>
+        <li><strong>トイセットは、積雪地では凍結で壊れるおそれがある</strong>（ヨドコウ）</li>
+        <li><strong>ソーラー式の庫内LED照明は、日中も日陰で充電できない場所では使えない</strong>（ヨドコウ）</li>
+        <li><strong>掛金セットは、本体への穴あけ（現地加工）が要る</strong>（タクボ）</li>
+        <li><strong>イナバのフォルタで「38」マークの無い機種は、壁補強セットを足しても高耐風圧対応にはならない</strong>。HSマークの無い機種は「耐風・耐震補強セット」が要る（イナバ）</li>
+        </ul>
+
+        <h2><span class="pb">便利さの目安に</span><span class="pb">なる数字</span></h2>
+        <p>オプションの効き目を、公式が数字で出しているものです。</p>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>オプション</th><th>公式の数字</th></tr></thead>
+          <tbody>
+            <tr><td>タクボ サイド棚（側面・背面に付ける棚）</td><td>耐荷重 81kg／95kg／110kg（壁パネルの組み合わせで3種類）、15cm間隔で4段階</td></tr>
+            <tr><td>タクボ グランプレステージ ジャンプ 付属棚の追加</td><td>耐荷重 43〜117kg（棚の幅と奥行で違う）</td></tr>
+            <tr><td>タクボ 吊下げフック</td><td>1本あたり5kg</td></tr>
+            <tr><td>タクボ ネット、長尺物収納ハンガー</td><td>10kg</td></tr>
+            <tr><td>タクボ ヘルメットハンガー</td><td>ヘルメット4個</td></tr>
+            <tr><td>ヨドコウ 壁掛けフック</td><td>フック1個あたり3kg</td></tr>
+            <tr><td>ヨドコウ 床補強セット</td><td>床の耐荷重を標準の2倍（12,000N/m²、約1,200kgf/m²）</td></tr>
+            <tr><td>ヨドコウ 別売棚</td><td>100mmピッチで、標準タイプ11段階・背高タイプ15段階</td></tr>
+            <tr><td>ヨドコウ 庫内LED照明（ソーラー）</td><td>点灯約10秒、100％点灯で約300回</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>棚の段数と耐荷重の話、転倒防止の工事が3社とも「必ず」と書かれている話は、<a href="monooki-options-and-anchor.html">物置のオプションは後から足せる？</a>にまとめています。</p>
+
+        <h2>まとめ</h2>
+        <ul>
+        <li>アンカープレートは、イナバのフォルタとタクボの Mr.ストックマン ダンディでは本体の梱包に入っています。<strong>布基礎で使うアンカーボルトは3社とも別売</strong>です</li>
+        <li>雨といは、タクボの中・大型は標準装備、ヨドコウのエルモとイナバのフォルタはオプションです</li>
+        <li>換気扇用のオプションはパネルだけで、換気扇は市販品です（羽根径20cm）</li>
+        <li>タクボとヨドコウは、<strong>本体と一緒に頼む場合と後から頼む場合で品番や価格が分かれ、後からのほうが高く</strong>なっています。後からでは頼めないものもあります</li>
+        <li>販売店のオプションの値段も「本体と同時購入」が条件のものが多く並んでいます</li>
+        <li>付けられない組み合わせ（棚と窓、バイクと結露低減材付屋根など）は、公式のオプションのページに書かれています</li>
+        </ul>
+        <p>2026年12月29日に、タクボ・ヨドコウのオプションのページ、イナバのフォルタの製品ページとオプション別梱包明細、各社の梱包明細とQ&amp;Aで確認しました。ご購入前に必ず公式サイト・最新カタログでご確認ください。</p>
+
+      </div>
+    </article>
+
+    <!-- AUTO_RELATED_START -->
+    <aside class="rel">
+      <p class="rel-label">Products — この記事に出てくる物置</p>
+      <p class="rel-note">本文に出てきた順に並べています。サイズ展開と仕様は、機種ごとのページにまとめてあります。</p>
+      <ul class="rel-list">
+        <li><a href="../products/takubo-mr-stockman-dandy.html"><span class="rel-txt"><span class="rel-kicker">タクボ — 中・大型物置</span><span class="rel-name">Mr.ストックマン ダンディ</span></span><span class="rel-go">&rarr;</span></a></li>
+        <li><a href="../products/takubo-grand-prestage-jump.html"><span class="rel-txt"><span class="rel-kicker">タクボ — 小型物置</span><span class="rel-name">グランプレステージ ジャンプ</span></span><span class="rel-go">&rarr;</span></a></li>
+        <li><a href="../products/yodoko-elmo.html"><span class="rel-txt"><span class="rel-kicker">ヨドコウ — 中・大型物置</span><span class="rel-name">エルモ</span></span><span class="rel-go">&rarr;</span></a></li>
+        <li><a href="../products/inaba-forta.html"><span class="rel-txt"><span class="rel-kicker">イナバ — 中・大型物置</span><span class="rel-name">フォルタ</span></span><span class="rel-go">&rarr;</span></a></li>
+      </ul>
+      <div class="rel-ad">
+        <p class="rel-ad-label">広告 — 販売店（エクスショップ）で見る</p>
+        <ul class="rel-ad-list">
+        <li><a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&pid=892682808&vc_url=https%3A%2F%2Fwww.ex-shop.net%2Findex.php%3Faction%3Dpublic_item_mo_search_execute%26se_series%3Dseries%253Atakubo_s2" rel="nofollow sponsored" target="_blank">Mr.ストックマン ダンディの価格・無料見積もりを見る &rarr;</a></li>
+        <li><a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&pid=892682808&vc_url=https%3A%2F%2Fwww.ex-shop.net%2Findex.php%3Faction%3Dpublic_item_mo_search_execute%26se_series%3Dseries%253Atakubo_s13" rel="nofollow sponsored" target="_blank">グランプレステージ ジャンプの価格・無料見積もりを見る &rarr;</a></li>
+        <li><a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&pid=892682808&vc_url=https%3A%2F%2Fwww.ex-shop.net%2Findex.php%3Faction%3Dpublic_item_mo_search_execute%26se_series%3Dseries%253Ayodoko_s3" rel="nofollow sponsored" target="_blank">エルモの価格・無料見積もりを見る &rarr;</a></li>
+        <li><a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&pid=892682808&vc_url=https%3A%2F%2Fwww.ex-shop.net%2Findex.php%3Faction%3Dpublic_item_mo_search_execute%26se_series%3Dseries%253Ainaba_s12" rel="nofollow sponsored" target="_blank">フォルタの価格・無料見積もりを見る &rarr;</a></li>
+        </ul>
+        <p class="rel-ad-note">提携リンクです。ここから購入・お見積もりがあった場合に紹介料が支払われることがあります。並びは本文に出てきた順で、紹介料では変えていません。販売店に取り扱いの無いシリーズと、4件を超えたぶんは出していません。上の一覧から、機種ごとのページへ行けます。</p>
+      </div>
+    </aside>
+    <!-- AUTO_RELATED_END -->
+
+    <!-- AUTO_ARTREL_START -->
+    <aside class="rel artrel">
+      <p class="rel-label">Related — あわせて読む</p>
+      <ul class="rel-list">
+        <li><a href="monooki-options-and-anchor.html"><span class="rel-txt"><span class="rel-kicker">選び方</span><span class="rel-name">物置のオプションは後から足せる？ 公式が「設置後は不可」と書いているもの</span></span><span class="rel-go">&rarr;</span></a></li>
+        <li><a href="monooki-wind-rating.html"><span class="rel-txt"><span class="rel-kicker">選び方</span><span class="rel-name">物置は風にどこまで耐えるのか。製品ページに数値を出しているのは1社だけ</span></span><span class="rel-go">&rarr;</span></a></li>
+        <li><a href="inaba-yodo-takubo-monooki-compare.html"><span class="rel-txt"><span class="rel-kicker">選び方</span><span class="rel-name">イナバ・ヨドコウ・タクボの物置を比べる｜ラインナップの数と、公式が公開している情報の違い</span></span><span class="rel-go">&rarr;</span></a></li>
+      </ul>
+    </aside>
+    <!-- AUTO_ARTREL_END -->
+
+    <!-- ═══════════ お問い合わせ導線 ═══════════ -->
+    <aside class="cta">
+      <p class="cta-label">Consultation — ご相談</p>
+      <p class="cta-title">物置選びの疑問に、お答えします。</p>
+      <p class="cta-text">「うちは砂利敷きだけれど自分で置けるか」「この寸法で扉の前は足りるか」など、設置まわりの迷いはお気軽にお寄せください。編集部より折り返しご連絡いたします。</p>
+      <a href="../contact.html" class="cta-btn">お問い合わせへ <span class="arrow">→</span></a>
+    </aside>
+
+    <nav class="nav-links">
+      <a href="./">← 記事一覧へ</a>
+      <a href="../">物置マッチング診断（トップ）へ</a>
+      <a href="../contact.html">お問い合わせ</a>
+      <a href="../about.html">運営者情報</a>
+    </nav>
+
+  </div>
+</main>
+
+<!-- ═══════════ フッター ═══════════ -->
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="disclaimer">
+      <p class="disclaimer-label">Disclaimer — 注意書き</p>
+      <p>※当サイトは物置選びの参考としてご利用ください。実際の設置スペースやサイズ違いによるトラブルの責任は負いかねます。ご購入前には、必ず専門業者による現地の設置・測量調査をご依頼ください。</p>
+      <p>※設置の際は、本体の下に基礎用コンクリートブロック（基本 高さ約10cm）を敷きます。実際の高さは「本体高さ＋約10cm」となるため、高さに制限のある場所ではブロック分を含めた収まりをご確認ください。</p>
+    </div>
+    <div class="footer-meta">
+      <a href="../">← 物置どれがいい？ トップへ</a>
+      <a href="../about.html">運営者情報</a>
+      <a href="../privacy.html">プライバシーポリシー</a>
+      <span>© 2026 物置どれがいい？ — 非公式情報比較メディア</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
