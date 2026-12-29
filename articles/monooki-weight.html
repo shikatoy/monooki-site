@@ -300,6 +300,11 @@
   .p-link { border-bottom: 1px solid var(--linesoft); text-decoration: none; }
   .p-link:hover { color: var(--rust); border-bottom-color: currentColor; }
 /* AUTO_PLINK_CSS_END */
+/* AUTO_XLINK_CSS_START */
+  /* ───── 記事どうしのリンク（tools/build-crosslinks.py が生成） ───── */
+  .x-link { border-bottom: 1px dotted var(--rust); text-decoration: none; }
+  .x-link:hover { color: var(--rust); border-bottom-style: solid; }
+/* AUTO_XLINK_CSS_END */
 /* AUTO_RELATED_CSS_START */
   /* ───── 記事末尾の導線（tools/build-article-links.py が生成） ───── */
   .rel { margin: 46px 0 0; border-top: 1px solid var(--line); padding-top: 26px; }
@@ -431,14 +436,19 @@
         <table>
           <thead><tr><th>シリーズ</th><th>読み取れた型番</th><th>重さの幅</th></tr></thead>
           <tbody>
-            <tr><td>タクボ グランプレステージ ジャンプ（小型）</td><td>57／77</td><td>45.1〜125.0kg</td></tr>
-            <tr><td>タクボ リジュー（小型）</td><td>3／3</td><td>127.7〜197.0kg</td></tr>
-            <tr><td>タクボ Mr.ストックマン ダンディ</td><td>44／51</td><td>156.6〜457.3kg</td></tr>
-            <tr><td>タクボ Mr.トールマン ダンディ</td><td>24／44</td><td>270.6〜537.8kg</td></tr>
+            <tr><td>イナバ アイビーストッカー（小型）</td><td>29／29</td><td>約29.9〜100kg</td></tr>
+            <tr><td>イナバ シンプリー（小型）</td><td>88／88</td><td>約34.7〜141.6kg</td></tr>
+            <tr><td>イナバ ナイソーシスター（小型・断熱）</td><td>63／63</td><td>約48.8〜178.9kg</td></tr>
+            <tr><td>タクボ グランプレステージ ジャンプ（小型）</td><td>57／77</td><td>45.1〜125kg</td></tr>
+            <tr><td>タクボ ペインタ（小型）</td><td>16／24</td><td>70.1〜119.2kg</td></tr>
+            <tr><td>タクボ リジュー（小型）</td><td>3／3</td><td>127.7〜197kg</td></tr>
             <tr><td>イナバ フォルタ</td><td>72／72</td><td>約144〜637kg</td></tr>
+            <tr><td>タクボ Mr.ストックマン ダンディ</td><td>51／51</td><td>156.6〜681.2kg</td></tr>
             <tr><td>イナバ フォルタ 屋根傾斜変更タイプ</td><td>17／17</td><td>約213〜428kg</td></tr>
             <tr><td>イナバ ドマール</td><td>18／18</td><td>約234〜603kg</td></tr>
-            <tr><td>イナバ フォルタ ウィズ</td><td>20／20</td><td>約352〜513kg</td></tr>
+            <tr><td>タクボ Mr.ストックマン プラスアルファ（駐輪スペース付き）</td><td>40／40</td><td>247.7〜487.3kg</td></tr>
+            <tr><td>タクボ Mr.トールマン ダンディ</td><td>44／44</td><td>270.6〜821.8kg</td></tr>
+            <tr><td>イナバ フォルタ ウィズ（駐輪スペース付き）</td><td>20／20</td><td>約352〜513kg</td></tr>
             <tr><td>イナバ フォルタ縦長大型</td><td>6／6</td><td>約540〜914kg</td></tr>
             <tr><td>イナバ フォルタ大型</td><td>15／15</td><td>約627〜1,100kg</td></tr>
             <tr><td>イナバ フォルタプラス（断熱）</td><td>27／27</td><td>約224〜844kg</td></tr>
@@ -447,11 +457,14 @@
             <tr><td>イナバ バイク保管庫</td><td>31／31</td><td>約196〜495kg</td></tr>
             <tr><td>イナバ アルシアフィット</td><td>32／32</td><td>約310〜636kg</td></tr>
             <tr><td>タクボ バイクシャッターマン</td><td>8／8</td><td>331.7〜499.9kg</td></tr>
+            <tr><td>イナバ ガレーディア（ガレージ）</td><td>5／40</td><td>694.6〜788kg</td></tr>
+            <tr><td>イナバ アルシア（ガレージ）</td><td>16／32</td><td>936.5〜1,345.8kg</td></tr>
+            <tr><td>イナバ 倉庫・ガレージ SGN</td><td>24／24</td><td>1,095.5〜2,254.4kg</td></tr>
             <tr><td>イナバ タフレージ（ガレージ）</td><td>13／19</td><td>約1,351〜1,957kg</td></tr>
           </tbody>
         </table>
         </div>
-        <p>グランプレステージ ジャンプは、棚の種類で梱包明細が2つあり、型番によって1kg前後違います。表は両方を含めた幅です。読み方を決められなかった型番（タクボの一部、イナバの<a class="p-link" href="../products/inaba-simply.html">シンプリー</a>・<a class="p-link" href="../products/inaba-ivy-stocker.html">アイビーストッカー</a>・<a class="p-link" href="../products/inaba-nyso-sister.html">ナイソーシスター</a>・ガレーディアなど梱包明細の形が違うもの）は、まだ入れていません。</p>
+        <p><a class="p-link" href="../products/takubo-grand-prestage-jump.html">グランプレステージ ジャンプ</a>・<a class="p-link" href="../products/takubo-peinte.html">ペインタ</a>・<a class="p-link" href="../products/inaba-simply.html">シンプリー</a>・ナイソーシスターは、棚の種類で梱包明細の値が2つあり、表は両方を含めた幅です。タクボの横に長い型番（Mr.ストックマン ダンディの間口4,415mm以上など）は「基本部」と「連棟部」、Mr.ストックマン プラスアルファは「物置側」と「駐輪スペース側」の2つの梱包明細で1棟なので、両方を足した値です。ガレーディアは一般型・結露軽減材なしの値、アルシアは独立型の値です。梱包明細が見当たらないか、読み方を決められなかった型番（タクボの <a class="p-link" href="../products/takubo-belos.html">BELOS</a>・スクード、グランプレステージ ジャンプの間口1,879mm以上、ペインタの一部、ガレーディアの多くなど）は、まだ入れていません。</p>
 
         <h2>同じくらいの大きさで並べると</h2>
         <div class="table-wrap">
@@ -467,7 +480,7 @@
           </tbody>
         </table>
         </div>
-        <p>同じシリーズでも、高さの段で重さは変わります。フォルタの間口2,210mm・奥行1,530mm（本体）では、高さ2,085mmの <a class="p-link" href="../products/inaba-forta.html">FS-2215S</a> が約244kg、2,385mmの FS-2215H が約280kgです。断熱材の入るフォルタプラス FP-2214SD は約258kgで、同じ大きさのフォルタ FS-2214S（約234kg）より重くなっています。</p>
+        <p>同じシリーズでも、高さの段で重さは変わります。フォルタの間口2,210mm・<a class="x-link" href="monooki-narrow-space-maker.html">奥行</a>1,530mm（本体）では、高さ2,085mmの FS-2215S が約244kg、2,385mmの FS-2215H が約280kgです。<a class="x-link" href="monooki-insulated-generation.html">断熱</a>材の入るフォルタプラス FP-2214SD は約258kgで、同じ大きさのフォルタ FS-2214S（約234kg）より重くなっています。</p>
 
         <h2><span class="pb">床の</span><span class="pb">耐荷重と</span><span class="pb">は別の</span><span class="pb">数字</span></h2>
         <p><strong>中に何kgまで入れられるか</strong>は、物置自体の重さではなく、床の耐荷重の話です。タクボは型番ごとに床の耐荷重（全体で何kgまで）を出していて、<a href="monooki-floor-load.html">物置の床は何kgまで？</a>にまとめています。</p>
@@ -494,11 +507,16 @@
       <ul class="rel-list">
         <li><a href="../products/inaba-forta.html"><span class="rel-txt"><span class="rel-kicker">イナバ — 中・大型物置</span><span class="rel-name">フォルタ</span></span><span class="rel-go">&rarr;</span></a></li>
         <li><a href="../products/takubo-mr-stockman-dandy.html"><span class="rel-txt"><span class="rel-kicker">タクボ — 中・大型物置</span><span class="rel-name">Mr.ストックマン ダンディ</span></span><span class="rel-go">&rarr;</span></a></li>
+        <li><a href="../products/inaba-ivy-stocker.html"><span class="rel-txt"><span class="rel-kicker">イナバ — ドア型収納庫</span><span class="rel-name">アイビーストッカー</span></span><span class="rel-go">&rarr;</span></a></li>
+        <li><a href="../products/inaba-simply.html"><span class="rel-txt"><span class="rel-kicker">イナバ — 小型物置</span><span class="rel-name">シンプリー</span></span><span class="rel-go">&rarr;</span></a></li>
+        <li><a href="../products/inaba-nyso-sister.html"><span class="rel-txt"><span class="rel-kicker">イナバ — 断熱物置</span><span class="rel-name">ナイソーシスター</span></span><span class="rel-go">&rarr;</span></a></li>
         <li><a href="../products/takubo-grand-prestage-jump.html"><span class="rel-txt"><span class="rel-kicker">タクボ — 小型物置</span><span class="rel-name">グランプレステージ ジャンプ</span></span><span class="rel-go">&rarr;</span></a></li>
+        <li><a href="../products/takubo-peinte.html"><span class="rel-txt"><span class="rel-kicker">タクボ — 小型物置</span><span class="rel-name">ペインタ</span></span><span class="rel-go">&rarr;</span></a></li>
         <li><a href="../products/takubo-leisure.html"><span class="rel-txt"><span class="rel-kicker">タクボ — 小型物置</span><span class="rel-name">リジュー</span></span><span class="rel-go">&rarr;</span></a></li>
-        <li><a href="../products/takubo-mr-tallman-dandy.html"><span class="rel-txt"><span class="rel-kicker">タクボ — 大型物置</span><span class="rel-name">Mr.トールマン ダンディ</span></span><span class="rel-go">&rarr;</span></a></li>
         <li><a href="../products/inaba-forta-roof-slope.html"><span class="rel-txt"><span class="rel-kicker">イナバ — 中型物置</span><span class="rel-name">フォルタ 屋根傾斜変更タイプ</span></span><span class="rel-go">&rarr;</span></a></li>
         <li><a href="../products/inaba-domaru.html"><span class="rel-txt"><span class="rel-kicker">イナバ — 中・大型物置</span><span class="rel-name">ドマール</span></span><span class="rel-go">&rarr;</span></a></li>
+        <li><a href="../products/takubo-mr-stockman-plus-alpha.html"><span class="rel-txt"><span class="rel-kicker">タクボ — 駐輪スペース付き物置</span><span class="rel-name">Mr.ストックマン プラスアルファ</span></span><span class="rel-go">&rarr;</span></a></li>
+        <li><a href="../products/takubo-mr-tallman-dandy.html"><span class="rel-txt"><span class="rel-kicker">タクボ — 大型物置</span><span class="rel-name">Mr.トールマン ダンディ</span></span><span class="rel-go">&rarr;</span></a></li>
         <li><a href="../products/inaba-forta-with.html"><span class="rel-txt"><span class="rel-kicker">イナバ — 駐輪スペース付き物置</span><span class="rel-name">フォルタ ウィズ</span></span><span class="rel-go">&rarr;</span></a></li>
         <li><a href="../products/inaba-forta-tall.html"><span class="rel-txt"><span class="rel-kicker">イナバ — 大型物置</span><span class="rel-name">フォルタ縦長大型</span></span><span class="rel-go">&rarr;</span></a></li>
         <li><a href="../products/inaba-forta-large.html"><span class="rel-txt"><span class="rel-kicker">イナバ — 大型物置</span><span class="rel-name">フォルタ大型</span></span><span class="rel-go">&rarr;</span></a></li>
@@ -509,18 +527,17 @@
         <li><a href="../products/inaba-arcia.html"><span class="rel-txt"><span class="rel-kicker">イナバ — ガレージ</span><span class="rel-name">アルシア</span></span><span class="rel-go">&rarr;</span></a></li>
         <li><a href="../products/inaba-arcia-fit.html"><span class="rel-txt"><span class="rel-kicker">イナバ — バイク車庫</span><span class="rel-name">アルシアフィット</span></span><span class="rel-go">&rarr;</span></a></li>
         <li><a href="../products/takubo-bike-shutterman.html"><span class="rel-txt"><span class="rel-kicker">タクボ — バイク車庫</span><span class="rel-name">バイクシャッターマン</span></span><span class="rel-go">&rarr;</span></a></li>
-        <li><a href="../products/inaba-simply.html"><span class="rel-txt"><span class="rel-kicker">イナバ — 小型物置</span><span class="rel-name">シンプリー</span></span><span class="rel-go">&rarr;</span></a></li>
-        <li><a href="../products/inaba-ivy-stocker.html"><span class="rel-txt"><span class="rel-kicker">イナバ — ドア型収納庫</span><span class="rel-name">アイビーストッカー</span></span><span class="rel-go">&rarr;</span></a></li>
-        <li><a href="../products/inaba-nyso-sister.html"><span class="rel-txt"><span class="rel-kicker">イナバ — 断熱物置</span><span class="rel-name">ナイソーシスター</span></span><span class="rel-go">&rarr;</span></a></li>
         <li><a href="../products/inaba-garudia.html"><span class="rel-txt"><span class="rel-kicker">イナバ — ガレージ</span><span class="rel-name">ガレーディア</span></span><span class="rel-go">&rarr;</span></a></li>
+        <li><a href="../products/inaba-sgn.html"><span class="rel-txt"><span class="rel-kicker">イナバ — ガレージ</span><span class="rel-name">倉庫・ガレージ SGN</span></span><span class="rel-go">&rarr;</span></a></li>
+        <li><a href="../products/takubo-belos.html"><span class="rel-txt"><span class="rel-kicker">タクボ — 中型物置</span><span class="rel-name">BELOS</span></span><span class="rel-go">&rarr;</span></a></li>
       </ul>
       <div class="rel-ad">
         <p class="rel-ad-label">広告 — 販売店（エクスショップ）で見る</p>
         <ul class="rel-ad-list">
         <li><a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&pid=892682808&vc_url=https%3A%2F%2Fwww.ex-shop.net%2Findex.php%3Faction%3Dpublic_item_mo_search_execute%26se_series%3Dseries%253Ainaba_s12" rel="nofollow sponsored" target="_blank">フォルタの価格・無料見積もりを見る &rarr;</a></li>
         <li><a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&pid=892682808&vc_url=https%3A%2F%2Fwww.ex-shop.net%2Findex.php%3Faction%3Dpublic_item_mo_search_execute%26se_series%3Dseries%253Atakubo_s2" rel="nofollow sponsored" target="_blank">Mr.ストックマン ダンディの価格・無料見積もりを見る &rarr;</a></li>
-        <li><a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&pid=892682808&vc_url=https%3A%2F%2Fwww.ex-shop.net%2Findex.php%3Faction%3Dpublic_item_mo_search_execute%26se_series%3Dseries%253Atakubo_s13" rel="nofollow sponsored" target="_blank">グランプレステージ ジャンプの価格・無料見積もりを見る &rarr;</a></li>
-        <li><a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&pid=892682808&vc_url=https%3A%2F%2Fwww.ex-shop.net%2Findex.php%3Faction%3Dpublic_item_mo_search_execute%26se_series%3Dseries%253Atakubo_s29" rel="nofollow sponsored" target="_blank">リジューの価格・無料見積もりを見る &rarr;</a></li>
+        <li><a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&pid=892682808&vc_url=https%3A%2F%2Fwww.ex-shop.net%2Findex.php%3Faction%3Dpublic_item_mo_search_execute%26se_series%3Dseries%253Ainaba_s1" rel="nofollow sponsored" target="_blank">アイビーストッカーの価格・無料見積もりを見る &rarr;</a></li>
+        <li><a href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&pid=892682808&vc_url=https%3A%2F%2Fwww.ex-shop.net%2Findex.php%3Faction%3Dpublic_item_mo_search_execute%26se_series%3Dseries%253Ainaba_s2" rel="nofollow sponsored" target="_blank">シンプリーの価格・無料見積もりを見る &rarr;</a></li>
         </ul>
         <p class="rel-ad-note">提携リンクです。ここから購入・お見積もりがあった場合に紹介料が支払われることがあります。並びは本文に出てきた順で、紹介料では変えていません。販売店に取り扱いの無いシリーズと、4件を超えたぶんは出していません。上の一覧から、機種ごとのページへ行けます。</p>
       </div>

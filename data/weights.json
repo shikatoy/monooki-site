@@ -2,6 +2,157 @@
  "_説明": "型番ごとの重さ。メーカー公式の梱包明細に書かれた重量（届く梱包を合わせた重さ）。tools/build-weights.py が作る。kg が [a, b] のものは、棚の種類で梱包明細が2つあるもの",
  "_確認日": "2026-12-29",
  "codes": {
+  "BJX-065A": {
+   "kg": 29.9,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-065C": {
+   "kg": 37.5,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-065D": {
+   "kg": [
+    41.2,
+    43.1
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-065E": {
+   "kg": [
+    44.6,
+    46.5
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-067D": {
+   "kg": 50.8,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-067E": {
+   "kg": 54.8,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-095A": {
+   "kg": 38.6,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-095C": {
+   "kg": 47.1,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-095D": {
+   "kg": 55.5,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-095E": {
+   "kg": 61.1,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-097D": {
+   "kg": 64.2,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-097E": {
+   "kg": 70.4,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-099D": {
+   "kg": 70.2,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-099E": {
+   "kg": 77.5,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-115A": {
+   "kg": 44.9,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-115C": {
+   "kg": 54.3,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-115D": {
+   "kg": 64.0,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-115E": {
+   "kg": 69.4,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-117D": {
+   "kg": 74.0,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-117E": {
+   "kg": 80.0,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-119D": {
+   "kg": 81.0,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-119E": {
+   "kg": 88.1,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-135C": {
+   "kg": 59.6,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-135D": {
+   "kg": 69.8,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-135E": {
+   "kg": 76.7,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-137D": {
+   "kg": 82.0,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-137E": {
+   "kg": 89.5,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-139D": {
+   "kg": 91.4,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "BJX-139E": {
+   "kg": 100.0,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_bjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
   "BS-1826WH": {
    "kg": 331.7,
    "src": "https://www.e-ty.co.jp/media/BS-1826WH-KM.pdf",
@@ -200,6 +351,86 @@
   "DM-2635HYB": {
    "kg": 636.0,
    "src": "https://www.inaba-ss.co.jp/data/meisai/dm/pdf/DM-Y_2710.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "DR-3157HPA": {
+   "kg": 936.5,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/dr/pdf/dr.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "DR-3157HPB": {
+   "kg": 1096.2,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/dr/pdf/dr.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "DR-3157JPA": {
+   "kg": 1030.6,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/dr/pdf/dr.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "DR-3157JPB": {
+   "kg": 1186.3,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/dr/pdf/dr.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "DR-3162HPA": {
+   "kg": 968.6,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/dr/pdf/dr.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "DR-3162HPB": {
+   "kg": 1135.3,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/dr/pdf/dr.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "DR-3162JPA": {
+   "kg": 1067.8,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/dr/pdf/dr.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "DR-3162JPB": {
+   "kg": 1230.5,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/dr/pdf/dr.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "DR-3657HPA": {
+   "kg": 1018.5,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/dr/pdf/dr.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "DR-3657HPB": {
+   "kg": 1203.4,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/dr/pdf/dr.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "DR-3657JPA": {
+   "kg": 1117.3,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/dr/pdf/dr.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "DR-3657JPB": {
+   "kg": 1299.1,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/dr/pdf/dr.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "DR-3662HPA": {
+   "kg": 1051.7,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/dr/pdf/dr.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "DR-3662HPB": {
+   "kg": 1245.0,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/dr/pdf/dr.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "DR-3662JPA": {
+   "kg": 1155.6,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/dr/pdf/dr.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "DR-3662JPB": {
+   "kg": 1345.8,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/dr/pdf/dr.pdf",
    "doc": "イナバ公式 梱包明細（一般型）"
   },
   "FB-3630H": {
@@ -1688,6 +1919,31 @@
    "src": "https://www.e-ty.co.jp/media/GPY-179H-KM.pdf",
    "doc": "タクボ公式 梱包明細"
   },
+  "GRN-3152H": {
+   "kg": 721.6,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/gr/pdf/grn.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "GRN-3157H": {
+   "kg": 759.7,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/gr/pdf/grn.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "GRN-3162H": {
+   "kg": 788.0,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/gr/pdf/grn.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "GRN-3647S": {
+   "kg": 694.6,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/gr/pdf/grn.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "GRN-3657S": {
+   "kg": 770.0,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/gr/pdf/grn.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
   "JN-2215": {
    "kg": 270.6,
    "src": "https://www.e-ty.co.jp/media/JN-2215-KM.pdf",
@@ -1758,6 +2014,56 @@
    "src": "https://www.e-ty.co.jp/media/JN-3229-KM.pdf",
    "doc": "タクボ公式 梱包明細"
   },
+  "JN-4419": {
+   "kg": 514.4,
+   "src": "https://www.e-ty.co.jp/media/JN-4419-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
+  "JN-4422": {
+   "kg": 547.4,
+   "src": "https://www.e-ty.co.jp/media/JN-4422-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
+  "JN-4426": {
+   "kg": 608.4,
+   "src": "https://www.e-ty.co.jp/media/JN-4426-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
+  "JN-5019": {
+   "kg": 584.7,
+   "src": "https://www.e-ty.co.jp/media/JN-5019-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
+  "JN-5022": {
+   "kg": 625.7,
+   "src": "https://www.e-ty.co.jp/media/JN-5022-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
+  "JN-5026": {
+   "kg": 701.9,
+   "src": "https://www.e-ty.co.jp/media/JN-5026-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
+  "JN-5029": {
+   "kg": 738.6,
+   "src": "https://www.e-ty.co.jp/media/JN-5029-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
+  "JN-5822": {
+   "kg": 704.9,
+   "src": "https://www.e-ty.co.jp/media/JN-5822-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
+  "JN-5826": {
+   "kg": 778.7,
+   "src": "https://www.e-ty.co.jp/media/JN-5826-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
+  "JN-5829": {
+   "kg": 819.9,
+   "src": "https://www.e-ty.co.jp/media/JN-5829-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
   "JNA-2215": {
    "kg": 272.1,
    "src": "https://www.e-ty.co.jp/media/JNA-2215-KM.pdf",
@@ -1808,6 +2114,542 @@
    "src": "https://www.e-ty.co.jp/media/JNA-2929-KM.pdf",
    "doc": "タクボ公式 梱包明細"
   },
+  "JNA-4419": {
+   "kg": 515.9,
+   "src": "https://www.e-ty.co.jp/media/JNA-4419-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
+  "JNA-4422": {
+   "kg": 548.9,
+   "src": "https://www.e-ty.co.jp/media/JNA-4422-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
+  "JNA-4426": {
+   "kg": 609.9,
+   "src": "https://www.e-ty.co.jp/media/JNA-4426-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
+  "JNA-5019": {
+   "kg": 586.5,
+   "src": "https://www.e-ty.co.jp/media/JNA-5019-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
+  "JNA-5022": {
+   "kg": 627.5,
+   "src": "https://www.e-ty.co.jp/media/JNA-5022-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
+  "JNA-5026": {
+   "kg": 703.7,
+   "src": "https://www.e-ty.co.jp/media/JNA-5026-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
+  "JNA-5029": {
+   "kg": 740.4,
+   "src": "https://www.e-ty.co.jp/media/JNA-5029-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
+  "JNA-5822": {
+   "kg": 706.8,
+   "src": "https://www.e-ty.co.jp/media/JNA-5822-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
+  "JNA-5826": {
+   "kg": 780.6,
+   "src": "https://www.e-ty.co.jp/media/JNA-5826-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
+  "JNA-5829": {
+   "kg": 821.8,
+   "src": "https://www.e-ty.co.jp/media/JNA-5829-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
+  "KMW-095B": {
+   "kg": [
+    48.8,
+    50.9
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-095C": {
+   "kg": [
+    56.5,
+    58.1
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-095D": {
+   "kg": [
+    63.9,
+    65.9
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-096B": {
+   "kg": [
+    52.6,
+    55.0
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-096C": {
+   "kg": [
+    61.5,
+    63.0
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-096D": {
+   "kg": [
+    69.2,
+    71.1
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-096E": {
+   "kg": [
+    76.7,
+    78.9
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-097C": {
+   "kg": [
+    69.0,
+    70.5
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-097D": {
+   "kg": [
+    77.9,
+    79.8
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-097E": {
+   "kg": [
+    86.6,
+    88.8
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-115B": {
+   "kg": [
+    54.2,
+    55.0
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-115C": {
+   "kg": [
+    63.1,
+    63.3
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-115D": {
+   "kg": [
+    71.5,
+    72.1
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-116B": {
+   "kg": [
+    58.4,
+    59.0
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-116C": {
+   "kg": [
+    68.2,
+    68.6
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-116D": {
+   "kg": 77.3,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-116E": {
+   "kg": [
+    86.0,
+    86.3
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-117C": {
+   "kg": [
+    76.3,
+    76.7
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-117D": {
+   "kg": 86.6,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-117E": {
+   "kg": [
+    96.5,
+    96.8
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-119D": {
+   "kg": 96.7,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-119E": {
+   "kg": [
+    107.3,
+    107.6
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-135B": {
+   "kg": [
+    60.6,
+    61.4
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-135C": {
+   "kg": [
+    70.7,
+    70.9
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-135D": {
+   "kg": [
+    80.0,
+    80.6
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-136B": {
+   "kg": [
+    65.1,
+    65.6
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-136C": {
+   "kg": [
+    76.2,
+    76.6
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-136D": {
+   "kg": 86.2,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-136E": {
+   "kg": [
+    95.4,
+    95.7
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-137C": {
+   "kg": [
+    84.4,
+    84.8
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-137D": {
+   "kg": 95.6,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-137E": {
+   "kg": [
+    106.0,
+    106.3
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-139D": {
+   "kg": 107.1,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-139E": {
+   "kg": [
+    118.2,
+    118.5
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-156B": {
+   "kg": [
+    74.6,
+    76.3
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-156C": {
+   "kg": [
+    86.4,
+    90.0
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-156D": {
+   "kg": [
+    97.0,
+    100.6
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-156E": {
+   "kg": [
+    107.2,
+    110.8
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-157C": {
+   "kg": [
+    95.2,
+    98.8
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-157D": {
+   "kg": [
+    107.0,
+    110.6
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-157E": {
+   "kg": [
+    118.4,
+    122.0
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-159D": {
+   "kg": [
+    120.0,
+    123.6
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-159E": {
+   "kg": [
+    132.1,
+    135.7
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-176C": {
+   "kg": [
+    96.1,
+    99.6
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-176D": {
+   "kg": [
+    107.8,
+    111.3
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-176E": {
+   "kg": [
+    119.3,
+    122.8
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-177C": {
+   "kg": [
+    105.2,
+    108.7
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-177D": {
+   "kg": [
+    118.1,
+    121.6
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-177E": {
+   "kg": [
+    130.8,
+    134.3
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-179D": {
+   "kg": [
+    131.6,
+    135.1
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-179E": {
+   "kg": [
+    145.0,
+    148.5
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-196C": {
+   "kg": [
+    110.7,
+    114.0
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-196D": {
+   "kg": [
+    123.9,
+    127.2
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-196E": {
+   "kg": [
+    137.0,
+    140.3
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-197C": {
+   "kg": [
+    122.1,
+    125.4
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-197D": {
+   "kg": [
+    136.5,
+    139.8
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-197E": {
+   "kg": [
+    150.8,
+    154.1
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-199D": {
+   "kg": [
+    148.9,
+    152.2
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-199E": {
+   "kg": [
+    163.9,
+    167.2
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-216E": {
+   "kg": [
+    147.3,
+    151.4
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-217E": {
+   "kg": [
+    161.6,
+    165.7
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-219D": {
+   "kg": [
+    157.6,
+    161.7
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "KMW-219E": {
+   "kg": [
+    174.8,
+    178.9
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/pdf_kmw.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
   "LSN-1808": {
    "kg": 127.7,
    "src": "https://www.e-ty.co.jp/media/LSN-1808-KM.pdf",
@@ -1822,6 +2664,695 @@
    "kg": 197.0,
    "src": "https://www.e-ty.co.jp/media/LSN-2215-KM.pdf",
    "doc": "タクボ公式 梱包明細"
+  },
+  "MJX-094A": {
+   "kg": [
+    34.7,
+    35.6
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-094B": {
+   "kg": [
+    38.5,
+    39.5
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-094D": {
+   "kg": [
+    49.4,
+    49.6
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-095A": {
+   "kg": [
+    38.2,
+    39.2
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-095B": {
+   "kg": [
+    42.2,
+    43.3
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-095C": {
+   "kg": [
+    48.5,
+    48.7
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-096C": {
+   "kg": [
+    53.4,
+    53.6
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-096D": {
+   "kg": 59.1,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-097C": {
+   "kg": [
+    60.1,
+    60.3
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-097D": {
+   "kg": [
+    66.9,
+    67.0
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-097E": {
+   "kg": 71.8,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-114A": {
+   "kg": [
+    40.4,
+    40.7
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-114B": {
+   "kg": [
+    44.9,
+    45.3
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-114D": {
+   "kg": [
+    56.3,
+    56.4
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-115A": {
+   "kg": [
+    44.1,
+    44.3
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-115B": {
+   "kg": [
+    48.8,
+    49.1
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-115C": {
+   "kg": [
+    55.2,
+    55.6
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-115D": {
+   "kg": [
+    60.9,
+    61.1
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-115E": {
+   "kg": [
+    66.8,
+    66.9
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-116C": {
+   "kg": [
+    59.3,
+    59.7
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-116D": {
+   "kg": [
+    65.3,
+    65.5
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-116E": {
+   "kg": [
+    72.0,
+    72.1
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-117B": {
+   "kg": 57.6,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-117C": {
+   "kg": [
+    66.4,
+    67.2
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-117D": {
+   "kg": [
+    73.5,
+    74.2
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-117E": {
+   "kg": [
+    79.3,
+    79.9
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-119D": {
+   "kg": [
+    78.3,
+    79.0
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-119E": {
+   "kg": [
+    85.4,
+    86.0
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-134A": {
+   "kg": 46.0,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-134B": {
+   "kg": [
+    50.9,
+    51.0
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-134D": {
+   "kg": [
+    63.2,
+    63.5
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-135A": {
+   "kg": 49.0,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-135B": {
+   "kg": [
+    54.1,
+    54.2
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-135C": {
+   "kg": [
+    60.8,
+    61.6
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-135D": {
+   "kg": [
+    67.1,
+    67.7
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-135E": {
+   "kg": [
+    73.4,
+    73.9
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-136C": {
+   "kg": [
+    65.4,
+    66.2
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-136D": {
+   "kg": [
+    72.0,
+    72.6
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-136E": {
+   "kg": [
+    79.1,
+    79.6
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-137B": {
+   "kg": [
+    63.3,
+    63.4
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-137C": {
+   "kg": [
+    72.6,
+    74.3
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-137D": {
+   "kg": [
+    80.3,
+    81.9
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-137E": {
+   "kg": [
+    86.5,
+    88.0
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-139D": {
+   "kg": [
+    85.2,
+    86.8
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-139E": {
+   "kg": [
+    92.7,
+    94.2
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-155A": {
+   "kg": [
+    56.2,
+    56.9
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-155B": {
+   "kg": [
+    61.7,
+    62.3
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-155C": {
+   "kg": [
+    69.6,
+    71.4
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-155D": {
+   "kg": [
+    76.6,
+    78.2
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-155E": {
+   "kg": [
+    83.5,
+    84.9
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-156C": {
+   "kg": [
+    74.1,
+    75.9
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-156D": {
+   "kg": [
+    81.4,
+    83.0
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-156E": {
+   "kg": [
+    89.1,
+    90.5
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-157B": {
+   "kg": [
+    71.3,
+    72.4
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-157C": {
+   "kg": [
+    81.9,
+    84.9
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-157D": {
+   "kg": [
+    90.2,
+    93.1
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-157E": {
+   "kg": [
+    97.1,
+    99.7
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-159D": {
+   "kg": [
+    95.9,
+    98.8
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-159E": {
+   "kg": [
+    104.1,
+    106.7
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx-f.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-175B": {
+   "kg": [
+    67.8,
+    68.1
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-175C": {
+   "kg": [
+    76.2,
+    77.9
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-175D": {
+   "kg": [
+    83.9,
+    85.4
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-175E": {
+   "kg": [
+    91.7,
+    93.0
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-176C": {
+   "kg": [
+    80.5,
+    82.2
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-176D": {
+   "kg": [
+    88.5,
+    90.0
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-176E": {
+   "kg": [
+    97.1,
+    98.4
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-177C": {
+   "kg": [
+    89.5,
+    92.0
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-177D": {
+   "kg": [
+    98.5,
+    100.9
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-177E": {
+   "kg": [
+    106.3,
+    108.4
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-179D": {
+   "kg": [
+    104.0,
+    106.4
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-179E": {
+   "kg": [
+    113.1,
+    115.2
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-195C": {
+   "kg": [
+    90.8,
+    90.9
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-195D": {
+   "kg": [
+    100.9,
+    101.2
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-195E": {
+   "kg": [
+    110.6,
+    111.2
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-196C": {
+   "kg": [
+    95.3,
+    95.4
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-196D": {
+   "kg": [
+    105.7,
+    106.0
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-196E": {
+   "kg": [
+    116.2,
+    116.8
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-197C": {
+   "kg": [
+    103.5,
+    104.3
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-197D": {
+   "kg": [
+    114.1,
+    114.7
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-197E": {
+   "kg": [
+    125.3,
+    125.5
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-199D": {
+   "kg": [
+    122.2,
+    122.8
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-199E": {
+   "kg": [
+    133.6,
+    133.8
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-216D": {
+   "kg": [
+    112.1,
+    112.6
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-216E": {
+   "kg": [
+    123.5,
+    124.3
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-217D": {
+   "kg": [
+    120.8,
+    121.6
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-217E": {
+   "kg": [
+    132.9,
+    133.3
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-219D": {
+   "kg": [
+    128.9,
+    129.7
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "MJX-219E": {
+   "kg": [
+    141.2,
+    141.6
+   ],
+   "src": "https://www.inaba-ss.co.jp/data/meisai/mjx/pdf/mjx.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
   },
   "ND-1315": {
    "kg": 162.6,
@@ -2043,6 +3574,289 @@
    "src": "https://www.e-ty.co.jp/media/ND-3229-KM.pdf",
    "doc": "タクボ公式 梱包明細"
   },
+  "ND-4415": {
+   "kg": 390.9,
+   "src": "https://www.e-ty.co.jp/media/ND-4415-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
+  "ND-4419": {
+   "kg": 457.8,
+   "src": "https://www.e-ty.co.jp/media/ND-4419-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
+  "ND-4422": {
+   "kg": 492.3,
+   "src": "https://www.e-ty.co.jp/media/ND-4422-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
+  "ND-5019": {
+   "kg": 522.1,
+   "src": "https://www.e-ty.co.jp/media/ND-5019-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
+  "ND-5022": {
+   "kg": 560.3,
+   "src": "https://www.e-ty.co.jp/media/ND-5022-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
+  "ND-5822": {
+   "kg": 633.4,
+   "src": "https://www.e-ty.co.jp/media/ND-5822-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
+  "ND-5826": {
+   "kg": 681.2,
+   "src": "https://www.e-ty.co.jp/media/ND-5826-KM.pdf",
+   "doc": "タクボ公式 梱包明細（基本部と連棟部の合計）"
+  },
+  "PY-155A": {
+   "kg": [
+    80.0,
+    82.0
+   ],
+   "src": "https://www.e-ty.co.jp/media/PY-155A-KM.pdf",
+   "doc": "タクボ公式 梱包明細"
+  },
+  "PY-155B": {
+   "kg": [
+    70.1,
+    71.0
+   ],
+   "src": "https://www.e-ty.co.jp/media/PY-155B-KM.pdf",
+   "doc": "タクボ公式 梱包明細"
+  },
+  "PY-156A": {
+   "kg": [
+    86.9,
+    88.9
+   ],
+   "src": "https://www.e-ty.co.jp/media/PY-156A-KM.pdf",
+   "doc": "タクボ公式 梱包明細"
+  },
+  "PY-156B": {
+   "kg": [
+    76.5,
+    77.4
+   ],
+   "src": "https://www.e-ty.co.jp/media/PY-156B-KM.pdf",
+   "doc": "タクボ公式 梱包明細"
+  },
+  "PY-157A": {
+   "kg": [
+    90.4,
+    92.4
+   ],
+   "src": "https://www.e-ty.co.jp/media/PY-157A-KM.pdf",
+   "doc": "タクボ公式 梱包明細"
+  },
+  "PY-157B": {
+   "kg": [
+    79.8,
+    80.7
+   ],
+   "src": "https://www.e-ty.co.jp/media/PY-157B-KM.pdf",
+   "doc": "タクボ公式 梱包明細"
+  },
+  "PY-159A": {
+   "kg": [
+    101.0,
+    106.0
+   ],
+   "src": "https://www.e-ty.co.jp/media/PY-159A-KM.pdf",
+   "doc": "タクボ公式 梱包明細"
+  },
+  "PY-159B": {
+   "kg": [
+    88.6,
+    91.4
+   ],
+   "src": "https://www.e-ty.co.jp/media/PY-159B-KM.pdf",
+   "doc": "タクボ公式 梱包明細"
+  },
+  "PY-175A": {
+   "kg": [
+    90.8,
+    93.9
+   ],
+   "src": "https://www.e-ty.co.jp/media/PY-175A-KM.pdf",
+   "doc": "タクボ公式 梱包明細"
+  },
+  "PY-175B": {
+   "kg": [
+    79.2,
+    81.1
+   ],
+   "src": "https://www.e-ty.co.jp/media/PY-175B-KM.pdf",
+   "doc": "タクボ公式 梱包明細"
+  },
+  "PY-176A": {
+   "kg": [
+    98.3,
+    101.4
+   ],
+   "src": "https://www.e-ty.co.jp/media/PY-176A-KM.pdf",
+   "doc": "タクボ公式 梱包明細"
+  },
+  "PY-176B": {
+   "kg": [
+    86.2,
+    88.1
+   ],
+   "src": "https://www.e-ty.co.jp/media/PY-176B-KM.pdf",
+   "doc": "タクボ公式 梱包明細"
+  },
+  "PY-177A": {
+   "kg": [
+    102.0,
+    105.1
+   ],
+   "src": "https://www.e-ty.co.jp/media/PY-177A-KM.pdf",
+   "doc": "タクボ公式 梱包明細"
+  },
+  "PY-177B": {
+   "kg": [
+    89.7,
+    91.6
+   ],
+   "src": "https://www.e-ty.co.jp/media/PY-177B-KM.pdf",
+   "doc": "タクボ公式 梱包明細"
+  },
+  "PY-179A": {
+   "kg": [
+    112.5,
+    119.2
+   ],
+   "src": "https://www.e-ty.co.jp/media/PY-179A-KM.pdf",
+   "doc": "タクボ公式 梱包明細"
+  },
+  "PY-179B": {
+   "kg": [
+    98.4,
+    102.6
+   ],
+   "src": "https://www.e-ty.co.jp/media/PY-179B-KM.pdf",
+   "doc": "タクボ公式 梱包明細"
+  },
+  "SGN-358GPB": {
+   "kg": 1204.5,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/sg/pdf/sgn.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "SGN-358GPB-2": {
+   "kg": 1780.0,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/sg/pdf/sgn.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "SGN-358GPN": {
+   "kg": 1204.5,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/sg/pdf/sgn.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "SGN-358GPN-2": {
+   "kg": 1780.0,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/sg/pdf/sgn.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "SGN-358MPB": {
+   "kg": 1095.5,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/sg/pdf/sgn.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "SGN-358MPB-2": {
+   "kg": 1636.8,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/sg/pdf/sgn.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "SGN-358MPN": {
+   "kg": 1095.5,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/sg/pdf/sgn.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "SGN-358MPN-2": {
+   "kg": 1636.8,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/sg/pdf/sgn.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "SGN-358TPB": {
+   "kg": 1157.0,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/sg/pdf/sgn.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "SGN-358TPB-2": {
+   "kg": 1719.8,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/sg/pdf/sgn.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "SGN-358TPN": {
+   "kg": 1157.0,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/sg/pdf/sgn.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "SGN-358TPN-2": {
+   "kg": 1719.8,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/sg/pdf/sgn.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "SGN-366GPB-2": {
+   "kg": 2023.0,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/sg/pdf/sgn_2.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "SGN-366GPN-2": {
+   "kg": 2023.0,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/sg/pdf/sgn_2.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "SGN-366TPB-2": {
+   "kg": 1954.2,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/sg/pdf/sgn_2.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "SGN-366TPN-2": {
+   "kg": 1954.2,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/sg/pdf/sgn_2.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "SGN-376GPB-2": {
+   "kg": 2139.7,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/sg/pdf/sgn_2.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "SGN-376GPN-2": {
+   "kg": 2139.7,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/sg/pdf/sgn_2.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "SGN-376TPB-2": {
+   "kg": 2067.4,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/sg/pdf/sgn_2.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "SGN-376TPN-2": {
+   "kg": 2067.4,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/sg/pdf/sgn_2.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "SGN-386GPB-2": {
+   "kg": 2254.4,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/sg/pdf/sgn_2.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "SGN-386GPN-2": {
+   "kg": 2254.4,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/sg/pdf/sgn_2.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "SGN-386TPB-2": {
+   "kg": 2179.7,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/sg/pdf/sgn_2.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "SGN-386TPN-2": {
+   "kg": 2179.7,
+   "src": "https://www.inaba-ss.co.jp/data/meisai/sg/pdf/sgn_2.pdf",
+   "doc": "イナバ公式 梱包明細（一般型）"
+  },
   "SML-1313HA": {
    "kg": 278.0,
    "src": "https://www.inaba-ss.co.jp/data/meisai/sml/pdf/SMXL1_D1320_PF.pdf",
@@ -2252,6 +4066,206 @@
    "kg": 727.0,
    "src": "https://www.inaba-ss.co.jp/data/meisai/smx/pdf/SMX1_PF.pdf",
    "doc": "イナバ公式 梱包明細（一般型）"
+  },
+  "TP-2815": {
+   "kg": 247.7,
+   "src": "https://www.e-ty.co.jp/media/TP-2815-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-2819": {
+   "kg": 282.6,
+   "src": "https://www.e-ty.co.jp/media/TP-2819-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-2822": {
+   "kg": 305.9,
+   "src": "https://www.e-ty.co.jp/media/TP-2822-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-2826": {
+   "kg": 345.1,
+   "src": "https://www.e-ty.co.jp/media/TP-2826-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-3015": {
+   "kg": 259.9,
+   "src": "https://www.e-ty.co.jp/media/TP-3015-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-3019": {
+   "kg": 294.6,
+   "src": "https://www.e-ty.co.jp/media/TP-3019-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-3022": {
+   "kg": 321.5,
+   "src": "https://www.e-ty.co.jp/media/TP-3022-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-3026": {
+   "kg": 359.2,
+   "src": "https://www.e-ty.co.jp/media/TP-3026-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-31R15": {
+   "kg": 259.5,
+   "src": "https://www.e-ty.co.jp/media/TP-31R15-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-31R19": {
+   "kg": 295.6,
+   "src": "https://www.e-ty.co.jp/media/TP-31R19-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-31R22": {
+   "kg": 320.2,
+   "src": "https://www.e-ty.co.jp/media/TP-31R22-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-31R26": {
+   "kg": 360.7,
+   "src": "https://www.e-ty.co.jp/media/TP-31R26-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-3315": {
+   "kg": 289.9,
+   "src": "https://www.e-ty.co.jp/media/TP-3315-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-3319": {
+   "kg": 330.9,
+   "src": "https://www.e-ty.co.jp/media/TP-3319-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-3322": {
+   "kg": 358.7,
+   "src": "https://www.e-ty.co.jp/media/TP-3322-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-3326": {
+   "kg": 402.4,
+   "src": "https://www.e-ty.co.jp/media/TP-3326-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-33R15": {
+   "kg": 271.7,
+   "src": "https://www.e-ty.co.jp/media/TP-33R15-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-33R19": {
+   "kg": 307.6,
+   "src": "https://www.e-ty.co.jp/media/TP-33R19-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-33R22": {
+   "kg": 335.8,
+   "src": "https://www.e-ty.co.jp/media/TP-33R22-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-33R26": {
+   "kg": 374.8,
+   "src": "https://www.e-ty.co.jp/media/TP-33R26-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-3715": {
+   "kg": 311.4,
+   "src": "https://www.e-ty.co.jp/media/TP-3715-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-3719": {
+   "kg": 355.0,
+   "src": "https://www.e-ty.co.jp/media/TP-3719-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-3722": {
+   "kg": 384.7,
+   "src": "https://www.e-ty.co.jp/media/TP-3722-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-3726": {
+   "kg": 429.5,
+   "src": "https://www.e-ty.co.jp/media/TP-3726-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-37R15": {
+   "kg": 301.7,
+   "src": "https://www.e-ty.co.jp/media/TP-37R15-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-37R19": {
+   "kg": 343.9,
+   "src": "https://www.e-ty.co.jp/media/TP-37R19-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-37R22": {
+   "kg": 373.0,
+   "src": "https://www.e-ty.co.jp/media/TP-37R22-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-37R26": {
+   "kg": 418.0,
+   "src": "https://www.e-ty.co.jp/media/TP-37R26-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-4015": {
+   "kg": 340.8,
+   "src": "https://www.e-ty.co.jp/media/TP-4015-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-4019": {
+   "kg": 385.9,
+   "src": "https://www.e-ty.co.jp/media/TP-4019-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-4022": {
+   "kg": 418.8,
+   "src": "https://www.e-ty.co.jp/media/TP-4022-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-4026": {
+   "kg": 471.7,
+   "src": "https://www.e-ty.co.jp/media/TP-4026-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-40R15": {
+   "kg": 323.2,
+   "src": "https://www.e-ty.co.jp/media/TP-40R15-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-40R19": {
+   "kg": 368.0,
+   "src": "https://www.e-ty.co.jp/media/TP-40R19-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-40R22": {
+   "kg": 399.0,
+   "src": "https://www.e-ty.co.jp/media/TP-40R22-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-40R26": {
+   "kg": 445.1,
+   "src": "https://www.e-ty.co.jp/media/TP-40R26-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-43R15": {
+   "kg": 352.6,
+   "src": "https://www.e-ty.co.jp/media/TP-43R15-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-43R19": {
+   "kg": 398.9,
+   "src": "https://www.e-ty.co.jp/media/TP-43R19-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-43R22": {
+   "kg": 433.1,
+   "src": "https://www.e-ty.co.jp/media/TP-43R22-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+  },
+  "TP-43R26": {
+   "kg": 487.3,
+   "src": "https://www.e-ty.co.jp/media/TP-43R26-KM.pdf",
+   "doc": "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
   },
   "WG-D3666MP": {
    "kg": 1351.0,

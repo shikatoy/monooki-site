@@ -55,6 +55,71 @@ def inaba(ours):
     return res
 
 
+def _url(f):
+    return "https://www.inaba-ss.co.jp/" + os.path.basename(f).replace("data_meisai_", "data/meisai/").replace("_pdf_", "/pdf/")
+
+
+def inaba_tables(ours):
+    """梱包明細が表の形のもの（2026-12-29 追加）。
+       シンプリー・アイビーストッカー・タイヤストッカー・ナイソーシスター：型番の行の下に「全面棚 34.7kg(5梱包)」のような行。
+         棚の種類で2つあるものは幅で持つ。
+       ガレーディア：型番の下に「【重量】 一般型結露無 694.6㎏」。一般型・結露軽減材なしの値。
+       倉庫・ガレージ SGN：「SGN-358MP□」の下に「【重量】N型: …kg」「B型: …kg」（□に N・B が入る）。
+       アルシア：「ＤＲ－３１５７Ｈ」の下に「PA [重量] …kg / PB …」（P=一般型、A・B=TypeA・B）。独立型だけ読む"""
+    import unicodedata
+    res = {}
+    def put(c, kg, f):
+        if c in ours and c not in res:
+            res[c] = {"kg": kg, "src": _url(f), "doc": "イナバ公式 梱包明細（一般型）"}
+    for f in sorted(glob.glob(os.path.join(DOCS, "inaba", "meisai", "*.pdf"))):
+        b = os.path.basename(f)
+        t = [unicodedata.normalize("NFKC", x) for x in text(f)]
+        if re.search(r"_(mjx|mjx-f|bjx|bjx-t|kmw)\.pdf$", b):
+            for i, l in enumerate(t):
+                codes = [(m.start(), m.group(0)) for m in re.finditer(r"(?:MJX|BJX|KMW)-\d{3}[A-Z]{1,2}", l)]
+                if len(codes) < 1 or "kg" in l:
+                    continue
+                vals = {c: [] for _, c in codes}
+                for j in range(i + 1, min(len(t), i + 5)):
+                    toks = [(m.start(), float(m.group(1))) for m in re.finditer(r"([\d.]+)kg\(", t[j])]
+                    if not toks:
+                        continue
+                    for pos, kg in toks:
+                        c = min(codes, key=lambda x: abs(x[0] - pos) if x[0] <= pos + 8 else 10 ** 6)[1]
+                        vals[c].append(kg)
+                for c, v in vals.items():
+                    c2 = re.sub(r"F$", "", c) if c.endswith("F") and len(c) > 8 else c
+                    if v:
+                        put(c2, v[0] if len(set(v)) == 1 else [min(v), max(v)], f)
+        elif b.endswith("_grn.pdf"):
+            for i, l in enumerate(t):
+                codes = [(m.start(), m.group(0)) for m in re.finditer(r"GRN-\d{4}[A-Z]+(?:-\d)?", l)]
+                if not codes or "重量" in l:
+                    continue
+                for j in range(i + 1, min(len(t), i + 3)):
+                    for m in re.finditer(r"【重量】\s*一般型結露無\s*([\d.]+)\s*[kK㎏]", t[j]):
+                        c = min(codes, key=lambda x: abs(x[0] - m.start()))[1]
+                        put(c, float(m.group(1)), f)
+        elif re.search(r"_sgn(_\d)?\.pdf$", b):
+            for i, l in enumerate(t):
+                codes = [(m.start(), m.group(1), m.group(2) or "") for m in re.finditer(r"(SGN-\d{3}[MTG]P)□(-\d)?", l)]
+                if not codes:
+                    continue
+                for j in range(i + 1, min(len(t), i + 4)):
+                    for m in re.finditer(r"【重量】\s*([NB])型\s*:\s*([\d.]+)kg", t[j]):
+                        pos, base, suf = min(codes, key=lambda x: abs(x[0] - m.start()))
+                        put(base + m.group(1) + suf, float(m.group(2)), f)
+        elif b.endswith("_dr.pdf"):
+            for i, l in enumerate(t):
+                m0 = re.fullmatch(r"\s*(DR-\d{4}[HJ])\s*", l)
+                if not m0:
+                    continue
+                for j in range(i + 1, min(len(t), i + 3)):
+                    for m in re.finditer(r"P([AB])\s*\[重量\]\s*([\d.]+)kg", t[j]):
+                        put(m0.group(1) + "P" + m.group(1), float(m.group(2)), f)
+    return res
+
+
 def takubo(ours):
     res = {}
     for f in sorted(glob.glob(os.path.join(DOCS, "takubo", "km", "*-KM.pdf"))):
@@ -68,6 +133,8 @@ def takubo(ours):
         heads = [(i, m.start(), m.group(1)) for i, l in enumerate(t)
                  for m in re.finditer(r"◎\s*([A-Z]{1,4}-[0-9A-Z]+)（[^）]*）の場合", l)]
         kg = None
+        doc = "タクボ公式 梱包明細"
+        alltxt = "".join(t).replace(" ", "")
         if heads:
             hs = [h for h in heads if h[2] == code]
             if hs:
@@ -77,10 +144,15 @@ def takubo(ours):
                     kg = min((x for x in cand if x[0] == ln), key=lambda x: abs(x[1] - hs[0][1]))[2]
         elif len(tots) == 1:
             kg = tots[0][2]
-        elif key.startswith("GP-") and len(tots) == 2:
+        elif len(tots) == 2 and "基本部" in alltxt and "連棟部" in alltxt:
+            # 横大型（ND-58○○ など）は、基本部と連棟部の2つの梱包明細で1棟（2026-12-29）
+            kg = round(tots[0][2] + tots[1][2], 1); doc = "タクボ公式 梱包明細（基本部と連棟部の合計）"
+        elif len(tots) == 2 and "物置側" in alltxt and "駐輪スペース側" in alltxt:
+            kg = round(tots[0][2] + tots[1][2], 1); doc = "タクボ公式 梱包明細（物置側と駐輪スペース側の合計）"
+        elif key.startswith(("GP-", "PY-")) and len(tots) == 2:
             kg = sorted([tots[0][2], tots[1][2]])   # 棚の種類（F・T など）で2つ
         if kg is not None:
-            res[key] = {"kg": kg, "src": url, "doc": "タクボ公式 梱包明細"}
+            res[key] = {"kg": kg, "src": url, "doc": doc}
     return res
 
 
@@ -89,6 +161,8 @@ def main():
     ours_i = {c for p in prods if p["maker"] == "inaba" for c, *_ in p["sizes"]}
     ours_t = {c for p in prods if p["maker"] == "takubo" for c, *_ in p["sizes"]}
     data = inaba(ours_i)
+    for k, v in inaba_tables(ours_i).items():
+        data.setdefault(k, v)
     data.update(takubo(ours_t))
     doc = {"_説明": "型番ごとの重さ。メーカー公式の梱包明細に書かれた重量（届く梱包を合わせた重さ）。tools/build-weights.py が作る。"
                     "kg が [a, b] のものは、棚の種類で梱包明細が2つあるもの",
