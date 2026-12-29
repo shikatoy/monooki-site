@@ -131,6 +131,9 @@ def main():
     # 重さ（メーカー公式の梱包明細の重量）。tools/build-weights.py が作る（2026-12-29）
     wpath = os.path.join(C.ROOT, "data", "weights.json")
     weights = json.load(io.open(wpath, encoding="utf-8")).get("codes", {}) if os.path.exists(wpath) else {}
+    # シリーズのオプション（公式のオプションのページ）。tools/build-options.py が作る（2026-12-29）
+    opath = os.path.join(C.ROOT, "data", "options.json")
+    options = json.load(io.open(opath, encoding="utf-8")).get("series", {}) if os.path.exists(opath) else {}
     srcs = sorted(meta.get("sources") or [])
     style = C.load_style()
     rows = []
@@ -222,6 +225,23 @@ def main():
             oth_t = ('<p>同じ区分の他社で、間口と奥行が±%dmm・高さが±%dmm に収まる型番は、'
                      '当サイトの掲載分には見当たりませんでした。</p>' % (TOL_WD, TOL_H))
         note = PS._price_note(meta, srcs) if PS._has_price(e) else ""
+        opt_html = ""
+        og = options.get(p["id"])
+        if og and og.get("items"):
+            lab = {"set": "本体と一緒に頼む",
+                   "both": ("本体と一緒にも後からも（後からは別の品番で、価格が上がる）" if p["maker"] == "takubo"
+                            else "本体と一緒にも後からも（後からは価格が上がる）"),
+                   "": "—"}
+            trs_o = "".join('<tr><td class="l">%s</td><td class="l">%s</td></tr>' % (C.esc(x["name"]), lab[x["timing"]])
+                            for x in og["items"])
+            opt_html = ('<h2>このシリーズのオプション（公式）</h2>'
+                        '<table class="tbl"><thead><tr><th class="l">オプション</th><th class="l">頼む時期</th></tr></thead>'
+                        '<tbody>%s</tbody></table>'
+                        '<p class="note">%sに載っているオプションの一覧です。型番や壁パネルの位置、棚との組み合わせによって'
+                        '付けられないものがあります。付けられる場所と条件は<a href="%s" target="_blank" rel="noopener">公式のページ</a>で確かめてください。'
+                        '「—」はページに頼む時期の区分が書かれていないものです。何が最初から付いていて、何が別売かは'
+                        '<a href="../articles/monooki-options-list.html">物置のオプションは何がある？</a>にまとめています。</p>'
+                        % (trs_o, C.esc(og.get("maker_note", "公式のオプションのページ")), C.esc(og["src"])))
         prod_link = ('<a href="../%s">%s %s の製品ページ</a>' % (p["page"], maker, C.esc(p["name"]))
                      if p.get("page") else "%s %s" % (maker, C.esc(p["name"])))
         body_html = """
@@ -244,6 +264,8 @@ def main():
     <h2>公式の図面</h2>
     %(draw)s
 
+    %(opt)s
+
     <h2>同じシリーズで寸法が近い型番</h2>
     %(sib)s
 
@@ -254,7 +276,7 @@ def main():
 """ % dict(code=C.esc(code), maker=maker, name=C.esc(p["name"]), cat=C.esc(p["cat"]),
            w=fm(w), d=fm(d), h=fm(h), price=ph,
            note_html=('<p class="note">%s</p>' % note) if note else "",
-           table=table, draw=draw_html, sib=sib_t, rev=REV.get(p["maker"], ""), gar=(GAR if p["cat"] == "ガレージ" else ""), oth=oth_t, prod=prod_link)
+           table=table, draw=draw_html, sib=sib_t, rev=REV.get(p["maker"], ""), gar=(GAR if p["cat"] == "ガレージ" else ""), oth=oth_t, prod=prod_link, opt=opt_html)
         url = C.SITE + "code/" + slug(code) + ".html"
         crumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "トップ", "item": C.SITE},

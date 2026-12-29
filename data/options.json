@@ -1,0 +1,512 @@
+{
+ "_説明": "シリーズごとのオプション（公式のオプションのページの見出し）。timing: both=本体と一緒にも後からも頼める（後からは別の品番・価格）、set=本体と一緒に頼むことが条件、空=ページに区分の記載なし。tools/build-options.py が作る",
+ "_確認日": "2026-12-29",
+ "series": {
+  "t-gp": {
+   "src": "https://www.e-ty.co.jp/seihin/gp/gp-option/",
+   "items": [
+    {
+     "name": "付属棚の追加",
+     "timing": ""
+    },
+    {
+     "name": "付属棚（ネット）の追加",
+     "timing": ""
+    },
+    {
+     "name": "タイヤストッパー",
+     "timing": ""
+    },
+    {
+     "name": "連結金具",
+     "timing": ""
+    },
+    {
+     "name": "棚落下防止ガード",
+     "timing": ""
+    },
+    {
+     "name": "線材ポケット",
+     "timing": ""
+    },
+    {
+     "name": "ヘルメットハンガー",
+     "timing": ""
+    },
+    {
+     "name": "床保護マット",
+     "timing": ""
+    }
+   ],
+   "maker_note": "タクボ公式のオプションのページ"
+  },
+  "t-nd": {
+   "src": "https://www.e-ty.co.jp/seihin/nd/nd-option/",
+   "items": [
+    {
+     "name": "別売棚",
+     "timing": ""
+    },
+    {
+     "name": "サッシ窓 壁パネル1枚用（網戸付）",
+     "timing": "both"
+    },
+    {
+     "name": "サッシ窓 壁パネル2枚用（網戸付）",
+     "timing": "set"
+    },
+    {
+     "name": "換気窓",
+     "timing": "both"
+    },
+    {
+     "name": "たて樋（1本セット）",
+     "timing": ""
+    },
+    {
+     "name": "アンカーボルトセット",
+     "timing": ""
+    },
+    {
+     "name": "サイド扉",
+     "timing": "both"
+    },
+    {
+     "name": "サイド棚",
+     "timing": ""
+    },
+    {
+     "name": "スロープ",
+     "timing": ""
+    },
+    {
+     "name": "換気扇用パネル",
+     "timing": "both"
+    },
+    {
+     "name": "タイヤストッパー",
+     "timing": ""
+    },
+    {
+     "name": "基礎カバー",
+     "timing": ""
+    },
+    {
+     "name": "吊下げフック",
+     "timing": ""
+    },
+    {
+     "name": "ヘルメットハンガー",
+     "timing": ""
+    },
+    {
+     "name": "ネット",
+     "timing": ""
+    },
+    {
+     "name": "棚落下防止ガード",
+     "timing": ""
+    },
+    {
+     "name": "長尺物収納ハンガー",
+     "timing": ""
+    },
+    {
+     "name": "自転車収納ラック",
+     "timing": ""
+    },
+    {
+     "name": "床保護マット",
+     "timing": ""
+    },
+    {
+     "name": "掛金セット",
+     "timing": ""
+    }
+   ],
+   "maker_note": "タクボ公式のオプションのページ"
+  },
+  "t-jn": {
+   "src": "https://www.e-ty.co.jp/seihin/jn/jn-option/",
+   "items": [
+    {
+     "name": "別売棚",
+     "timing": ""
+    },
+    {
+     "name": "ロフト棚",
+     "timing": ""
+    },
+    {
+     "name": "サッシ窓 壁パネル1枚用（網戸付）",
+     "timing": "both"
+    },
+    {
+     "name": "サッシ窓 壁パネル2枚用（網戸付）",
+     "timing": "set"
+    },
+    {
+     "name": "換気窓",
+     "timing": "both"
+    },
+    {
+     "name": "たて樋（1本セット）",
+     "timing": ""
+    },
+    {
+     "name": "アンカーボルトセット",
+     "timing": ""
+    },
+    {
+     "name": "サイド扉",
+     "timing": "both"
+    },
+    {
+     "name": "サイド棚",
+     "timing": ""
+    },
+    {
+     "name": "スロープ",
+     "timing": ""
+    },
+    {
+     "name": "換気扇用パネル",
+     "timing": "both"
+    },
+    {
+     "name": "タイヤストッパー",
+     "timing": ""
+    },
+    {
+     "name": "基礎カバー",
+     "timing": ""
+    },
+    {
+     "name": "吊下げフック",
+     "timing": ""
+    },
+    {
+     "name": "ヘルメットハンガー",
+     "timing": ""
+    },
+    {
+     "name": "ネット",
+     "timing": ""
+    },
+    {
+     "name": "棚落下防止ガード",
+     "timing": ""
+    },
+    {
+     "name": "長尺物収納ハンガー",
+     "timing": ""
+    },
+    {
+     "name": "自転車収納ラック",
+     "timing": ""
+    },
+    {
+     "name": "床保護マット",
+     "timing": ""
+    },
+    {
+     "name": "掛金セット",
+     "timing": ""
+    },
+    {
+     "name": "明かり窓",
+     "timing": "set"
+    }
+   ],
+   "maker_note": "タクボ公式のオプションのページ"
+  },
+  "t-tp": {
+   "src": "https://www.e-ty.co.jp/seihin/tp/tp-option/",
+   "items": [
+    {
+     "name": "別売棚",
+     "timing": ""
+    },
+    {
+     "name": "サッシ窓 壁パネル1枚用（網戸付）",
+     "timing": "both"
+    },
+    {
+     "name": "サッシ窓 壁パネル2枚用（網戸付）",
+     "timing": "set"
+    },
+    {
+     "name": "換気窓",
+     "timing": "both"
+    },
+    {
+     "name": "たて樋（1本セット）",
+     "timing": ""
+    },
+    {
+     "name": "アンカーボルトセット",
+     "timing": ""
+    },
+    {
+     "name": "サイド扉",
+     "timing": "both"
+    },
+    {
+     "name": "サイド棚",
+     "timing": ""
+    },
+    {
+     "name": "スロープ",
+     "timing": ""
+    },
+    {
+     "name": "換気扇用パネル",
+     "timing": "both"
+    },
+    {
+     "name": "タイヤストッパー",
+     "timing": ""
+    },
+    {
+     "name": "吊下げフック",
+     "timing": ""
+    },
+    {
+     "name": "ヘルメットハンガー",
+     "timing": ""
+    },
+    {
+     "name": "ネット",
+     "timing": ""
+    },
+    {
+     "name": "棚落下防止ガード",
+     "timing": ""
+    },
+    {
+     "name": "長尺物収納ハンガー",
+     "timing": ""
+    },
+    {
+     "name": "自転車収納ラック",
+     "timing": ""
+    },
+    {
+     "name": "床保護マット",
+     "timing": ""
+    },
+    {
+     "name": "掛金セット",
+     "timing": ""
+    }
+   ],
+   "maker_note": "タクボ公式のオプションのページ"
+  },
+  "t-lsn": {
+   "src": "https://www.e-ty.co.jp/seihin/ls/ls-option/",
+   "items": [
+    {
+     "name": "アンカーボルトセット",
+     "timing": ""
+    },
+    {
+     "name": "サイド棚",
+     "timing": ""
+    },
+    {
+     "name": "スロープ",
+     "timing": ""
+    },
+    {
+     "name": "タイヤストッパー",
+     "timing": ""
+    },
+    {
+     "name": "吊下げフック",
+     "timing": ""
+    },
+    {
+     "name": "ヘルメットハンガー",
+     "timing": ""
+    },
+    {
+     "name": "ネット",
+     "timing": ""
+    },
+    {
+     "name": "棚落下防止ガード",
+     "timing": ""
+    },
+    {
+     "name": "自転車収納ラック",
+     "timing": ""
+    },
+    {
+     "name": "床保護マット",
+     "timing": ""
+    },
+    {
+     "name": "掛金セット",
+     "timing": ""
+    },
+    {
+     "name": "別売棚・別売棚の追加",
+     "timing": ""
+    }
+   ],
+   "maker_note": "タクボ公式のオプションのページ"
+  },
+  "y-lmd": {
+   "src": "https://www.yodomonooki.jp/products/lumberroom/erumo_option/index.html",
+   "items": [
+    {
+     "name": "別売棚（庫内設置用）",
+     "timing": ""
+    },
+    {
+     "name": "大型棚",
+     "timing": ""
+    },
+    {
+     "name": "壁掛けフック",
+     "timing": ""
+    },
+    {
+     "name": "結露低減材付屋根",
+     "timing": "set"
+    },
+    {
+     "name": "トイセット",
+     "timing": ""
+    },
+    {
+     "name": "引き戸（側面専用）",
+     "timing": "both"
+    },
+    {
+     "name": "小窓",
+     "timing": "both"
+    },
+    {
+     "name": "換気扇用パネル（木枠付）",
+     "timing": "both"
+    },
+    {
+     "name": "換気ガラリ付パネル",
+     "timing": "both"
+    },
+    {
+     "name": "FIX窓付パネル",
+     "timing": "both"
+    },
+    {
+     "name": "床補強セット",
+     "timing": ""
+    },
+    {
+     "name": "スロープ",
+     "timing": ""
+    },
+    {
+     "name": "床マット",
+     "timing": ""
+    },
+    {
+     "name": "庫内LED照明",
+     "timing": ""
+    },
+    {
+     "name": "内アンカーセット",
+     "timing": ""
+    },
+    {
+     "name": "アンカーボルト",
+     "timing": ""
+    }
+   ],
+   "maker_note": "ヨドコウ公式のオプションのページ"
+  },
+  "y-lod": {
+   "src": "https://www.yodomonooki.jp/products/lumberroom/erumo_option/index.html",
+   "items": [
+    {
+     "name": "別売棚（庫内設置用）",
+     "timing": ""
+    },
+    {
+     "name": "大型棚",
+     "timing": ""
+    },
+    {
+     "name": "壁掛けフック",
+     "timing": ""
+    },
+    {
+     "name": "結露低減材付屋根",
+     "timing": "set"
+    },
+    {
+     "name": "トイセット",
+     "timing": ""
+    },
+    {
+     "name": "引き戸（側面専用）",
+     "timing": "both"
+    },
+    {
+     "name": "小窓",
+     "timing": "both"
+    },
+    {
+     "name": "換気扇用パネル（木枠付）",
+     "timing": "both"
+    },
+    {
+     "name": "換気ガラリ付パネル",
+     "timing": "both"
+    },
+    {
+     "name": "FIX窓付パネル",
+     "timing": "both"
+    },
+    {
+     "name": "床補強セット",
+     "timing": ""
+    },
+    {
+     "name": "スロープ",
+     "timing": ""
+    },
+    {
+     "name": "床マット",
+     "timing": ""
+    },
+    {
+     "name": "庫内LED照明",
+     "timing": ""
+    },
+    {
+     "name": "シャッター補強ワイヤー",
+     "timing": ""
+    },
+    {
+     "name": "シャッターの延長（土間タイプのみ）",
+     "timing": ""
+    },
+    {
+     "name": "間仕切りセット",
+     "timing": "set"
+    },
+    {
+     "name": "内アンカーセット",
+     "timing": ""
+    },
+    {
+     "name": "アンカーボルト",
+     "timing": ""
+    }
+   ],
+   "maker_note": "ヨドコウ公式のオプションのページ"
+  }
+ }
+}
