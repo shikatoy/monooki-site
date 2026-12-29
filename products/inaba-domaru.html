@@ -19,6 +19,7 @@
     if (p === '/' || p === '/index.html') return 'top';
     if (p.indexOf('/articles/') === 0) return 'article';
     if (p === '/products/codes.html') return 'codes';
+    if (p === '/products/fit.html') return 'fit';  /* 入る物から探すツール（2026-12-29） */
     if (p === '/products/identify.html') return 'identify';  /* いまの物置を調べるツール（2026-12-29） */
     if (p === '/products/discontinued.html') return 'discontinued';
     if (p.indexOf('/products/') === 0 && p.indexOf('catalog-') === 10) return 'catalog';  /* メーカーのカタログ（2026-12-28） */
@@ -441,24 +442,24 @@
           <tr><th>型番</th><th>内寸 W</th><th>内寸 D</th><th>内寸 H</th><th>開口 W</th><th>開口 H</th></tr>
         </thead>
         <tbody>
-          <tr><td>FF-2214HD</td><td>2,053</td><td>1,206</td><td>&mdash;</td><td>&mdash;</td><td>1,948</td></tr>
-          <tr><td>FF-2214HY</td><td>2,153</td><td>1,248</td><td>&mdash;</td><td>&mdash;</td><td>1,886</td></tr>
-          <tr><td>FF-2218HD</td><td>2,053</td><td>1,626</td><td>&mdash;</td><td>&mdash;</td><td>1,948</td></tr>
-          <tr><td>FF-2218HY</td><td>2,153</td><td>1,668</td><td>&mdash;</td><td>&mdash;</td><td>1,886</td></tr>
-          <tr><td>FF-2618HD</td><td>2,473</td><td>1,626</td><td>&mdash;</td><td>&mdash;</td><td>1,948</td></tr>
-          <tr><td>FF-2618HY</td><td>2,573</td><td>1,668</td><td>&mdash;</td><td>&mdash;</td><td>1,886</td></tr>
-          <tr><td>FF-2622HD</td><td>2,473</td><td>2,046</td><td>&mdash;</td><td>&mdash;</td><td>1,948</td></tr>
-          <tr><td>FF-2622HY</td><td>2,573</td><td>2,088</td><td>&mdash;</td><td>&mdash;</td><td>1,886</td></tr>
-          <tr><td>FF-2626HD</td><td>2,473</td><td>2,466</td><td>&mdash;</td><td>&mdash;</td><td>1,948</td></tr>
-          <tr><td>FF-2626HY</td><td>2,573</td><td>2,508</td><td>&mdash;</td><td>&mdash;</td><td>1,886</td></tr>
-          <tr><td>FF-2630HD</td><td>2,473</td><td>2,886</td><td>&mdash;</td><td>&mdash;</td><td>1,948</td></tr>
-          <tr><td>FF-2630HY</td><td>2,573</td><td>2,928</td><td>&mdash;</td><td>&mdash;</td><td>1,886</td></tr>
-          <tr><td>FF-3026HD</td><td>2,893</td><td>2,466</td><td>&mdash;</td><td>&mdash;</td><td>1,948</td></tr>
-          <tr><td>FF-3026HY</td><td>2,993</td><td>2,508</td><td>&mdash;</td><td>&mdash;</td><td>1,886</td></tr>
-          <tr><td>FF-3030HD</td><td>2,893</td><td>2,886</td><td>&mdash;</td><td>&mdash;</td><td>1,948</td></tr>
-          <tr><td>FF-3030HY</td><td>2,993</td><td>2,928</td><td>&mdash;</td><td>&mdash;</td><td>1,886</td></tr>
-          <tr><td>FF-3035HD</td><td>2,893</td><td>3,306</td><td>&mdash;</td><td>&mdash;</td><td>1,948</td></tr>
-          <tr><td>FF-3035HY</td><td>2,993</td><td>3,348</td><td>&mdash;</td><td>&mdash;</td><td>1,886</td></tr>
+          <tr><td>FF-2214HD</td><td>2,053</td><td>1,206</td><td>2,206</td><td>1,964</td><td>1,948</td></tr>
+          <tr><td>FF-2214HY</td><td>2,153</td><td>1,248</td><td>2,144</td><td>1,964</td><td>1,886</td></tr>
+          <tr><td>FF-2218HD</td><td>2,053</td><td>1,626</td><td>2,190</td><td>1,964</td><td>1,948</td></tr>
+          <tr><td>FF-2218HY</td><td>2,153</td><td>1,668</td><td>2,128</td><td>1,964</td><td>1,886</td></tr>
+          <tr><td>FF-2618HD</td><td>2,473</td><td>1,626</td><td>2,190</td><td>2,384</td><td>1,948</td></tr>
+          <tr><td>FF-2618HY</td><td>2,573</td><td>1,668</td><td>2,128</td><td>2,384</td><td>1,886</td></tr>
+          <tr><td>FF-2622HD</td><td>2,473</td><td>2,046</td><td>2,190</td><td>2,384</td><td>1,948</td></tr>
+          <tr><td>FF-2622HY</td><td>2,573</td><td>2,088</td><td>2,128</td><td>2,384</td><td>1,886</td></tr>
+          <tr><td>FF-2626HD</td><td>2,473</td><td>2,466</td><td>2,181</td><td>2,384</td><td>1,948</td></tr>
+          <tr><td>FF-2626HY</td><td>2,573</td><td>2,508</td><td>2,119</td><td>2,384</td><td>1,886</td></tr>
+          <tr><td>FF-2630HD</td><td>2,473</td><td>2,886</td><td>2,181</td><td>2,384</td><td>1,948</td></tr>
+          <tr><td>FF-2630HY</td><td>2,573</td><td>2,928</td><td>2,119</td><td>2,384</td><td>1,886</td></tr>
+          <tr><td>FF-3026HD</td><td>2,893</td><td>2,466</td><td>2,151</td><td>2,804</td><td>1,948</td></tr>
+          <tr><td>FF-3026HY</td><td>2,993</td><td>2,508</td><td>2,089</td><td>2,804</td><td>1,886</td></tr>
+          <tr><td>FF-3030HD</td><td>2,893</td><td>2,886</td><td>2,151</td><td>2,804</td><td>1,948</td></tr>
+          <tr><td>FF-3030HY</td><td>2,993</td><td>2,928</td><td>2,089</td><td>2,804</td><td>1,886</td></tr>
+          <tr><td>FF-3035HD</td><td>2,893</td><td>3,306</td><td>2,146</td><td>2,804</td><td>1,948</td></tr>
+          <tr><td>FF-3035HY</td><td>2,993</td><td>3,348</td><td>2,084</td><td>2,804</td><td>1,886</td></tr>
         </tbody>
       </table>
       </div>

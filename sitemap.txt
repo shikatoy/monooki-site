@@ -4,6 +4,7 @@ https://monooki-erabi.com/articles/black-monooki-size-lineup.html
 https://monooki-erabi.com/articles/homecenter-monooki-vs-major3.html
 https://monooki-erabi.com/articles/inaba-yodo-takubo-monooki-compare.html
 https://monooki-erabi.com/articles/kogata-chugata-ogata-chigai.html
+https://monooki-erabi.com/articles/monooki-bike.html
 https://monooki-erabi.com/articles/monooki-bousai-souko.html
 https://monooki-erabi.com/articles/monooki-diy-assembly.html
 https://monooki-erabi.com/articles/monooki-diy-tools.html
@@ -12,6 +13,7 @@ https://monooki-erabi.com/articles/monooki-floor-load.html
 https://monooki-erabi.com/articles/monooki-front-clearance.html
 https://monooki-erabi.com/articles/monooki-hosho-shuri.html
 https://monooki-erabi.com/articles/monooki-insulated-generation.html
+https://monooki-erabi.com/articles/monooki-jimen.html
 https://monooki-erabi.com/articles/monooki-kakunin-shinsei-koteishisanzei.html
 https://monooki-erabi.com/articles/monooki-kumitate-irai.html
 https://monooki-erabi.com/articles/monooki-level-blocks.html
@@ -30,6 +32,7 @@ https://monooki-erabi.com/articles/monooki-safety-manual.html
 https://monooki-erabi.com/articles/monooki-shutter-vs-slide-opening.html
 https://monooki-erabi.com/articles/monooki-size-and-placement.html
 https://monooki-erabi.com/articles/monooki-snow-type-dimensions.html
+https://monooki-erabi.com/articles/monooki-tatami.html
 https://monooki-erabi.com/articles/monooki-tire-bicycle-capacity.html
 https://monooki-erabi.com/articles/monooki-weight.html
 https://monooki-erabi.com/articles/monooki-wind-rating.html
@@ -38,6 +41,7 @@ https://monooki-erabi.com/articles/takubo-height-by-series.html
 https://monooki-erabi.com/articles/yodo-shutter-height-one-step.html
 https://monooki-erabi.com/products/index.html
 https://monooki-erabi.com/products/codes.html
+https://monooki-erabi.com/products/fit.html
 https://monooki-erabi.com/products/identify.html
 https://monooki-erabi.com/products/catalog-inaba.html
 https://monooki-erabi.com/products/catalog-takubo.html

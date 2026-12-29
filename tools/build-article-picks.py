@@ -182,12 +182,80 @@ def pick_depth(prods, prices, meta):
     return head, lead, tbl
 
 
+BIKE_SER = (("i-fxn", "HD|SD", "土間"), ("i-fxn", "HY", "床付"), ("i-dm", "HD", "土間"), ("i-dm", "HY", "床付"), ("t-bs", "", "床付"),
+            ("i-ff", "HD", "土間"), ("i-ff", "HY", "床付"), ("t-nde", "", "床付"), ("t-ws", "", "公式に床の耐荷重の記載なし"), ("y-lod", "", "床付・土間を選ぶ"))
+
+
+def pick_bike(prods, prices, meta):
+    """バイクの記事（2026-12-29）。シャッターの型だけ。シリーズと床の別に、内寸の奥行・開口・実売の最安。あわせてバイクの全長ごとの最安"""
+    inn = C.load_inner(); by = {p["id"]: p for p in prods}
+    rows, allc = [], []
+    for pid, suf, floor in BIKE_SER:
+        p = by.get(pid)
+        cs = [x for x in (p["sizes"] if p else []) if not suf or re.search(r"(%s)[AB]?$" % suf, x[0])]
+        wi = [inn[x[0]] for x in cs if x[0] in inn]
+        lo, c = cheapest([x[0] for x in cs], prices)
+        if not c or not wi:
+            continue
+        allc += [(x[0], p, floor) for x in cs if x[0] in inn]
+        rng = lambda i: ("%s〜%s" % (fm(min(v[i] for v in wi if v[i])), fm(max(v[i] for v in wi if v[i])))) if min(v[i] for v in wi if v[i]) != max(v[i] for v in wi if v[i]) else fm(max(v[i] for v in wi if v[i]))
+        rows.append('<tr><td class="l">%s</td><td class="l">%s</td><td>%s</td><td>%s</td><td>%s</td><td class="l">%s</td>%s</tr>'
+                    % (series_link(p), floor, rng(1), rng(3), rng(4), PS._code_link(c), PS._price_cell(c, prices)))
+    r2 = []
+    for L in (1800, 2000, 2200, 2400, 2600):
+        ok = [t for t in allc if inn[t[0]][1] >= L + 300]
+        lo, c = cheapest([t[0] for t in ok], prices)
+        if c:
+            p, floor = next((t[1], t[2]) for t in ok if t[0] == c); v = inn[c]
+            r2.append('<tr><td class="l">%smm まで</td><td>%d</td><td class="l">%s<br><small>%s・%s</small></td><td>%s×%s</td><td>%s×%s</td>%s</tr>'
+                      % (fm(L), len(ok), PS._code_link(c), series_link(p), floor, fm(v[0]), fm(v[1]), fm(v[3]) if v[3] else "—", fm(v[4]), PS._price_cell(c, prices)))
+    head = "バイクを入れられるシャッターの型と、実売の最安"
+    lead = ("3社のシャッター付きの物置・バイク車庫を、床の別に並べました。寸法は公式の内寸と開口で、単位はmmです。"
+            "土間の型は、本体の値段のほかに基礎とコンクリートの工事が要ります。")
+    tbl = ('<table class="tbl"><thead><tr><th class="l">シリーズ</th><th class="l">床</th><th>中の奥行</th><th>入口の幅</th><th>入口の高さ</th>'
+           '<th class="l">実売がいちばん安い型番</th><th>実売の最安</th></tr></thead><tbody>%s</tbody></table>'
+           '<h3 style="margin-top:28px;font-weight:700">バイクの全長から見る</h3><p>バイクの全長に、シャッターとの間の30cm（イナバの取扱説明書が空けるよう書いている寸法）を足した長さが、中の奥行に収まる型番です。横幅は、入口の幅とハンドルの幅を比べてください。</p>'
+           '<table class="tbl"><thead><tr><th class="l">バイクの全長</th><th>収まる型番</th><th class="l">その中で実売がいちばん安い型番</th><th>内寸<br><small>間口×奥行</small></th><th>入口<br><small>幅×高さ</small></th><th>実売の最安</th></tr></thead><tbody>%s</tbody></table>'
+           % ("".join(rows), "".join(r2)))
+    return head, lead, tbl
+
+
+def pick_tatami(prods, prices, meta):
+    """畳数の記事（2026-12-29）。本体の床面積÷1.62㎡ を畳数とし、近い型番を並べる"""
+    bd = C.load_body(); rows = []
+    ps = [p for p in prods if p["cat"] not in ("ガレージ", "バイク車庫", "宅配ボックス", "駐輪スペース付き物置")]
+    al = [(p, s, bd[s[0]][0] * bd[s[0]][1] / 1e6 / 1.62) for p in ps for s in p["sizes"]]
+    for n in (0.5, 1, 1.5, 2, 2.5, 3, 4, 4.5, 6, 8):
+        cs = [t for t in al if abs(t[2] - n) <= 0.2]
+        if not cs:
+            continue
+        lo, c = cheapest([t[1][0] for t in cs], prices)
+        ws = sorted(set((bd[t[1][0]][0], bd[t[1][0]][1]) for t in cs), key=lambda q: q[0])
+        a, b = ws[0], ws[-1]
+        shape = "%s×%s 〜 %s×%s" % (fm(a[0] / 10), fm(a[1] / 10), fm(b[0] / 10), fm(b[1] / 10)) if a != b else "%s×%s" % (fm(a[0] / 10), fm(a[1] / 10))
+        if c:
+            p, s, v = next(t for t in cs if t[1][0] == c)
+            cell = '<td class="l">%s<br><small>%s・本体%s×%scm（%.1f畳）</small></td>%s' % (PS._code_link(c), series_link(p), fm(bd[c][0] / 10), fm(bd[c][1] / 10), v, PS._price_cell(c, prices))
+        else:
+            cell = "<td>—</td><td>—</td>"
+        nm = {0.5: "半畳", 1.5: "1畳半", 2.5: "2畳半", 4.5: "4畳半"}.get(n, "%d畳" % n)
+        rows.append('<tr><td class="l">%s</td><td>%.2f㎡</td><td>%d</td><td>%s</td>%s</tr>' % (nm, n * 1.62, len(cs), shape, cell))
+    head = "畳数ごとの、物置の大きさと実売の最安"
+    lead = ("本体の間口×奥行を1畳＝1.62㎡で割って畳数にし、それぞれの畳数から±0.2畳に入る型番を数えました（ガレージ・バイク車庫・宅配ボックスと、開放スペースの付いた型は除く）。"
+            "「本体の大きさ」は、いちばん間口の狭い型番と、いちばん広い型番です。")
+    tbl = ('<table class="tbl"><thead><tr><th class="l">畳数</th><th>広さ</th><th>型番</th><th>本体の大きさ（間口×奥行 cm）</th><th class="l">実売がいちばん安い型番</th><th>実売の最安</th></tr></thead><tbody>%s</tbody></table>'
+           % "".join(rows))
+    return head, lead, tbl
+
+
 PICKS = {
     "monooki-floor-load": pick_floor,
     "monooki-insulated-generation": pick_insulated,
     "monooki-bousai-souko": pick_bousai,
     "monooki-kumitate-irai": pick_kumitate,
     "monooki-okuyuki-naisun": pick_depth,
+    "monooki-bike": pick_bike,
+    "monooki-tatami": pick_tatami,
 }
 
 

@@ -116,11 +116,11 @@ def build():
     ntr = []
     for mk, when, what, rate, more, srcs in NOTICES:
         links = "<br>".join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (u, C.esc(t)) for t, u in srcs) or "—"
-        ntr.append('<tr><td class="l">%s</td><td class="l">%s</td><td class="l">%s</td><td class="l"><b>%s</b></td>'
+        ntr.append('<tr><td class="l">%s</td><td class="l">%s</td><td class="l"><b>%s</b></td><td class="l">%s</td>'
                    '<td class="l">%s</td><td class="l">%s</td></tr>'
-                   % (C.MAKER_JP[mk], when, what, rate, C.esc(more), links))
-    notice = ('<table class="tbl"><thead><tr><th class="l">メーカー</th><th class="l">いつから</th><th class="l">対象</th>'
-              '<th class="l">改定率（公式）</th><th class="l">補足</th><th class="l">出典</th></tr></thead><tbody>%s</tbody></table>'
+                   % (C.MAKER_JP[mk], when, rate, what, C.esc(more), links))
+    notice = ('<table class="tbl"><thead><tr><th class="l">メーカー</th><th class="l">いつから</th><th class="l">改定率（公式）</th>'
+              '<th class="l">対象</th><th class="l">補足</th><th class="l">出典</th></tr></thead><tbody>%s</tbody></table>'
               % "".join(ntr))
 
     # 取得日ごとの動き（メーカー別）
@@ -163,22 +163,32 @@ def build():
     <table class="tbl"><thead><tr><th class="l">シリーズ</th><th>比べた型番</th><th>上がった</th><th>下がった</th><th>中央値</th><th>いちばん上がった型番</th></tr></thead>
     <tbody>%(rows)s</tbody></table>""" % dict(mk=C.MAKER_JP[mk], head=head, rows="".join(rows)))
 
-    title = "物置の価格改定2027｜イナバは1月・タクボは2月から。実売価格の動きを週1回記録"
-    desc = ("イナバ（2027年1月1日から約4〜5%%）とタクボ（2027年2月1日ご注文分から製品約3%%・標準組立費約10%%）の価格改定の告知と、"
-            "通販の実売価格の動きを、型番ごとの最安で週1回並べています（最新 %s）。" % d1)
+    # いまの答えを先に：メーカーごとに、上がった型番の数
+    li = []
+    for mk in ("inaba", "takubo", "yodoko"):
+        r = compare(hist[d0], hist[d1], [s[0] for p in by_maker[mk] for s in p["sizes"]])
+        if r:
+            li.append("<li><b>%s</b>：%d型番のうち%s（%s → %s）</li>" % (C.MAKER_JP[mk], r["n"],
+                      "%d型番で最安が上がりました。中央値は%s" % (r["up"], pct(r["med"])) if r["up"] else "最安が上がった型番はありません", d0, d1))
+    now = "<ul>%s</ul>" % "".join(li)
+
+    title = "物置の値上げはいつから？ 2027年のイナバ・タクボの価格改定と、実売価格の動き"
+    desc = ("物置の値上げは、イナバが2027年1月1日から約4〜5%%、タクボが2027年2月1日ご注文分から製品約3%%・標準組立費約10%%。ヨドコウの告知は見当たりません。"
+            "通販の実売価格がどれだけ上がったかも、型番ごとの最安で週1回並べています（最新 %s）。" % d1)
     url = C.SITE + "products/price-revision-2027.html"
     body = """
     <div class="page-head">
       <p class="page-kicker">Price — 価格改定の記録</p>
-      <h1 class="page-title">物置の価格改定（2027年）と、実売価格の動き</h1>
-      <p class="page-lead">イナバは2027年1月1日から、タクボは2月1日のご注文分から、価格を改定すると告知しています。メーカーの改定が通販の実売価格にいつ・どれだけ表れるかを、<b>型番ごとの最安を週1回取って</b>並べています（最新の取得 %(d1)s）。</p>
+      <h1 class="page-title">物置の値上げはいつから？ 2027年の価格改定と、実売価格の動き</h1>
+      <p class="page-lead">イナバは<b>2027年1月1日から約4〜5%%</b>、タクボは<b>2月1日のご注文分から製品 約3%%・標準組立費 約10%%</b>の値上げを告知しています。ヨドコウの告知は見当たりません。メーカーの改定が通販の実売価格にいつ・どれだけ表れるかを、<b>型番ごとの最安を週1回取って</b>並べています（最新の取得 %(d1)s）。</p>
     </div>
 
-    <h2>各社の告知</h2>
+    <h2>いつから、どれだけ上がるか（各社の告知）</h2>
     <p>各社の公式のお知らせに書かれているとおりです（%(checked)s に確認）。</p>
     %(notice)s
 
-    <h2>実売価格の動き</h2>
+    <h2>通販の値段は、もう上がっているか</h2>
+    %(now)s
     <p>型番ごとの<b>本体のみの最安</b>（Yahoo!ショッピング、地域限定の出品を含む、税込）を、当サイトが価格を取り始めた <b>%(d0)s</b> の値と比べています。±%(th)s%%未満の動きは「変わらない」として数え、変化率は中央値です。メーカーの価格（希望小売価格）ではなく、各販売店が付けている価格なので、改定が反映される時期は出品ごとに違います。</p>
     <h3>取得日ごと（%(d0)s から最安が上がった型番の数）</h3>
     %(timeline)s
@@ -186,7 +196,7 @@ def build():
     %(secs)s
 
     <p class="note">型番ごとのいまの最安と販売店へのリンクは、各シリーズの製品ページか、メーカーごとのカタログ（<a href="catalog-inaba.html">イナバ</a>・<a href="catalog-takubo.html">タクボ</a>・<a href="catalog-yodoko.html">ヨドコウ</a>）から型番を選ぶと見られます。このページは価格の週次更新のたびに作り直しています。</p>
-""" % dict(d0=d0, d1=d1, checked=CHECKED, notice=notice, timeline=timeline, secs="".join(secs), th=THRESH)
+""" % dict(now=now, d0=d0, d1=d1, checked=CHECKED, notice=notice, timeline=timeline, secs="".join(secs), th=THRESH)
     crumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "トップ", "item": C.SITE},
         {"@type": "ListItem", "position": 2, "name": "製品", "item": C.SITE + "products/"},

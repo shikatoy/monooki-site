@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ANALYTICS_START -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-B5453D0GBM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-B5453D0GBM');
+  /* 提携先（バリューコマース経由）のクリックを数える。
+     読者が最後まで進んだかを見る唯一の出口なので、ここだけは必ず取る。
+     2026-10-20 まで page_path と URL しか送っておらず、
+     「どのページ種別の、どの置き場所で、どのシリーズが押されたか」が分からなかった。
+     提携リンクは33ページから90ページに増えたので、ここを分けないと次の判断ができない。 */
+  function adPageType(p) {
+    if (p === '/' || p === '/index.html') return 'top';
+    if (p.indexOf('/articles/') === 0) return 'article';
+    if (p === '/products/codes.html') return 'codes';
+    if (p === '/products/fit.html') return 'fit';  /* 入る物から探すツール（2026-12-29） */
+    if (p === '/products/identify.html') return 'identify';  /* いまの物置を調べるツール（2026-12-29） */
+    if (p === '/products/discontinued.html') return 'discontinued';
+    if (p.indexOf('/products/') === 0 && p.indexOf('catalog-') === 10) return 'catalog';  /* メーカーのカタログ（2026-12-28） */
+    if (p.indexOf('/products/') === 0) return 'product';
+    /* サイズ帯の判定で、帯のパスを文字列として書かないこと。
+       Googleはスクリプトの中の文字列もURLの候補として拾う。
+       以前ここに書いていた文字列がそのままクロールされ、存在しないURLとして
+       404になっていた（Search Console の「見つかりませんでした（404）」。2026-10-26）。
+       コメントに書き戻すのも同じことになるので、パスそのものは残さない */
+    if (p.indexOf('/size/') === 0) return p.indexOf('band-') === 6 ? 'size_band' : 'size';
+    if (p.indexOf('/code/') === 0) return 'code';
+    return 'other';
+  }
+  function adPlacement(a) {
+    var c = ' ' + (a.getAttribute('class') || '') + ' ';
+    if (c.indexOf(' band-ad ') >= 0) return 'band_row';      /* サイズ帯のシリーズ行 */
+    if (c.indexOf(' vis-tag ') >= 0) return 'index_tag';     /* 索引カードの絵の右上 */
+    if (c.indexOf(' aff-quiz ') >= 0) return 'quiz_result';  /* 診断の結果 */
+    if (c.indexOf(' hero-photo ') >= 0) return 'hero_photo'; /* 製品ページの写真 */
+    if (c.indexOf(' shop ') >= 0) return 'product_exit';     /* 製品ページの出口 */
+    if (c.indexOf(' qp-link ') >= 0) return 'quiz_price';    /* 診断の結果の実売価格（2026-12-28） */
+    if (c.indexOf(' pc-link ') >= 0) return 'price_cell';    /* サイズ表の実売価格（2026-12-07） */
+    if (a.closest && a.closest('.rel-ad-list')) return 'article_tail';
+    return 'other';
+  }
+  function adDest(href) {
+    /* 行き先は vc_url に入っている。何重かエンコードされているので戻してから読む */
+    var s = String(href), i, d;
+    for (i = 0; i < 4; i++) {
+      try { d = decodeURIComponent(s); } catch (err) { break; }
+      if (d === s) break;
+      s = d;
+    }
+    var m = s.match(/se_series=series:([A-Za-z0-9_]+)/);
+    var series = m ? m[1] : '';
+    if (!series) { m = s.match(/search_word_like_ex=([^&]+)/); if (m) series = 'word:' + m[1]; }
+    if (!series) { m = s.match(/item_id=(\d+)/); if (m) series = 'item:' + m[1]; }
+    return {
+      series: series.slice(0, 100),
+      cat: /public_item_wh_/.test(s) ? 'wh'
+         : (/public_item_xz_/.test(s) ? 'xz' : (/public_item_mo_/.test(s) ? 'mo' : ''))
+    };
+  }
+  document.addEventListener('click', function (e) {
+    try {
+      var t = e.target;
+      var a = (t && t.closest) ? t.closest('a[href]') : null;
+      if (!a) return;
+      var isPrice = (' ' + (a.getAttribute('class') || '') + ' ').indexOf(' pc-link ') >= 0;
+      if (!isPrice && !/valuecommerce\.com/.test(a.href)) return;
+      var d = isPrice
+        ? { series: (a.getAttribute('data-code') || '').slice(0, 100),
+            cat: a.getAttribute('data-src') === 'yahoo' ? 'yh' : 'rk' }
+        : adDest(a.href);
+      gtag('event', 'affiliate_click', {
+        page_path: location.pathname,
+        page_type: adPageType(location.pathname),
+        ad_placement: adPlacement(a),
+        ad_series: d.series,
+        ad_cat: d.cat,
+        link_url: String(a.href).slice(0, 100)
+      });
+    } catch (err) { /* 計測で本文の動きを止めない */ }
+  }, true);
+</script>
+<!-- ANALYTICS_END -->
+<title>タイヤ8本・自転車が入る物置のサイズは？ 内寸と入口の寸法で、入る型番を調べるツール｜物置どれがいい？</title>
+<meta name="description" content="タイヤの本数、自転車の台数、ほかに入れたい物の大きさから、床に並んで入口も通る物置の型番を調べます。イナバ・ヨドコウ・タクボの公式の内寸と開口753型番分から計算し、実売の最安が安い順に、並べた図つきで出します。">
+<meta name="theme-color" content="#161616">
+<link rel="canonical" href="https://monooki-erabi.com/products/fit.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="物置どれがいい？">
+<meta property="og:title" content="タイヤ8本・自転車が入る物置のサイズは？ 内寸と入口の寸法で、入る型番を調べるツール">
+<meta property="og:description" content="タイヤの本数、自転車の台数、ほかに入れたい物の大きさから、床に並んで入口も通る物置の型番を調べます。イナバ・ヨドコウ・タクボの公式の内寸と開口753型番分から計算し、実売の最安が安い順に、並べた図つきで出します。">
+<meta property="og:url" content="https://monooki-erabi.com/products/fit.html">
+<meta property="og:image" content="https://monooki-erabi.com/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/images/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ═══════ 記事一覧ページ専用スタイル（index.html とは独立。共通化しないこと） ═══════ */
+  :root {
+    --ink: #161616;
+    --paper: #ffffff;
+    --line: #161616;
+    --linesoft: #e0e0e0;
+    --rust: #a3512b;
+    --mute: #6b6b6b;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 16px;
+    line-height: 2;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--rust); color: #fff; }
+  a { color: inherit; }
+
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+  /* ───── ヘッダー ───── */
+  .site-header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255,255,255, .95);
+    backdrop-filter: blur(4px);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header-inner {
+    max-width: 1440px; margin: 0 auto; padding: 0 20px;
+    height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-mark {
+    width: 32px; height: 32px; background: var(--ink); color: var(--paper);
+    font-family: 'Shippori Mincho B1', serif; font-weight: 700; font-size: 14px;
+    display: flex; align-items: center; justify-content: center; user-select: none;
+  }
+  .brand-name { font-family: 'Shippori Mincho B1', serif; font-weight: 700; font-size: 16px; letter-spacing: .02em; }
+  .header-link { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing:.2em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+  .header-link:hover { color: var(--rust); }
+
+  /* ───── ページ見出し ───── */
+  .page-head { padding: 56px 0 44px; border-bottom: 1px solid var(--line); }
+  .page-kicker { margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing:.2em; text-transform: uppercase; color: var(--rust); }
+  .page-title {
+    margin: 22px 0 0;
+    font-family: 'Shippori Mincho B1', serif; font-weight: 800;
+    font-size: clamp(2.1rem, 7vw, 3.6rem); line-height: 1.3; letter-spacing: -.02em;
+  }
+  .page-lead { margin: 24px 0 0; max-width: 34em; font-size: 14px; line-height: 2.1; color: var(--mute); }
+
+  /* ───── 記事カード ───── */
+  .card-list { list-style: none; margin: 0; padding: 0; }
+  .card { border-bottom: 1px solid var(--line); }
+  .card-inner {
+    display: block; text-decoration: none; padding: 36px 0;
+    display: grid; grid-template-columns: 1fr; gap: 12px;
+    transition: opacity .3s ease;
+  }
+  .card-date { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .12em; color: #8f8f8f; }
+  .card-date .card-tag { display: block; margin-top: 6px; font-size: 11px; letter-spacing:.2em; text-transform: uppercase; color: var(--rust); }
+  .card-title {
+    margin: 0; font-family: 'Shippori Mincho B1', serif; font-weight: 700;
+    font-size: clamp(1.2rem, 4.4vw, 1.8rem); line-height: 1.6;
+    transition: color .3s ease;
+  }
+  .card-desc { margin: 0; font-size: 14px; line-height: 2.1; color: var(--mute); }
+  .card-more { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing:.2em; text-transform: uppercase; }
+  .card-more .arrow { display: inline-block; transition: transform .35s cubic-bezier(.22,1,.36,1); }
+  .card-inner:hover .card-title { color: var(--rust); }
+  .card-inner:hover .arrow { transform: translateX(12px); }
+
+  .nav-links { margin: 40px 0 64px; display: flex; flex-wrap: wrap; gap: 14px 28px; }
+  .nav-links a { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .18em; text-decoration: none; border-bottom: 1px solid var(--linesoft); padding-bottom: 3px; }
+  .nav-links a:hover { color: var(--rust); border-bottom-color: currentColor; }
+
+  /* ───── サイトフッター ───── */
+  .site-footer { background: var(--ink); color: var(--paper); }
+  .site-footer-inner { max-width: 1440px; margin: 0 auto; padding: 48px 20px; }
+  .footer-meta { display: flex; flex-direction: column; gap: 12px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .18em; color: #8f8f8f; }
+  .footer-meta a { text-decoration: none; }
+  .footer-meta a:hover { color: var(--paper); }
+
+  @media (min-width: 768px) {
+    body { font-size: 17px; }
+    .wrap { padding: 0 40px; }
+    .site-header-inner { padding: 0 40px; }
+    .brand-name { font-size: 18px; }
+    .header-link { font-size: 11px; }
+    .card-inner { grid-template-columns: 150px 1fr; gap: 8px 32px; padding: 48px 0; align-items: baseline; }
+    .card-date { grid-row: span 3; }
+    .card-desc { font-size: 14px; }
+    .site-footer-inner { padding: 56px 40px; }
+    .footer-meta { flex-direction: row; justify-content: space-between; }
+  }
+  /* TAPTARGET */
+  /* ───── タップの的を24px以上に（WCAG 2.2 / 2.5.8）
+     下線の位置を変えないよう、当たり判定だけ ::before で広げる ───── */
+  .crumbs a, .footer-meta a, .header-link,
+  .tbl a, .grp a, .sizes td a,
+  h2 > a, h3 > a, dd > a { position: relative; }
+  .crumbs a::before, .footer-meta a::before, .header-link::before,
+  .tbl a::before, .grp a::before, .sizes td a::before,
+  h2 > a::before, h3 > a::before, dd > a::before
+    { content: ''; position: absolute; left: 0; right: 0;
+    top: 50%; transform: translateY(-50%); height: 24px; }
+  .crumbs { line-height: 2; }
+</style>
+<style>
+  /* AUTO_IDENTIFY_CSS（build-identify.py） */
+  .idt { margin:34px 0 0; border:1px solid var(--line); }
+  .idt-h { display:flex; align-items:baseline; gap:14px; padding:14px 18px; border-bottom:1px solid var(--line); background:#f4f4f4; }
+  .idt-h h2 { margin:0; font-family:'Shippori Mincho B1',serif; font-weight:700; font-size:18px; line-height:1.6; }
+  .idt-h span { font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--rust); }
+  .idt-b { padding:18px; }
+  .idt-b > p:first-child { margin-top:0; }
+  .idt-b p { font-size:14px; line-height:2; margin:12px 0 0; }
+  .idt input[type=text], .idt input[type=number], .idt select { width:100%; min-height:46px; padding:8px 10px; border:1px solid var(--line); background:#fff; color:var(--ink);
+    font-family:'IBM Plex Mono',monospace; font-size:17px; border-radius:0; -webkit-appearance:none; appearance:none; }
+  .idt select { font-family:inherit; font-size:15px; -webkit-appearance:auto; appearance:auto; }
+  .idt input:focus-visible, .idt select:focus-visible, .idt button:focus-visible { outline:2px solid var(--rust); outline-offset:2px; }
+  .idt label { display:block; font-size:13px; line-height:1.7; }
+  .idt-f { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; align-items:end; }
+  .idt-f fieldset { grid-column:1/-1; border:0; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:4px 20px; }
+  .idt-f legend { font-size:13px; padding:0; }
+  .idt-f fieldset label { display:inline-flex; align-items:center; gap:8px; min-height:32px; font-size:14px; }
+  .idt-q { margin:0 !important; font-family:'Shippori Mincho B1',serif; font-weight:700; font-size:18px !important; line-height:1.7 !important; }
+  .idt-o { display:grid; grid-template-columns:1fr; gap:8px; margin-top:14px; }
+  .idt-o button { display:flex; align-items:center; gap:14px; width:100%; min-height:52px; padding:10px 14px; text-align:left; border:1px solid var(--line); background:#fff; color:var(--ink);
+    font:inherit; font-size:15px; line-height:1.6; cursor:pointer; border-radius:0; }
+  .idt-o button:hover { background:#f4f4f4; border-color:var(--ink); }
+  .idt-o small { display:block; font-size:12px; color:var(--mute); line-height:1.6; }
+  .idt-o svg { flex:none; width:44px; height:44px; fill:none; stroke:currentColor; stroke-width:2; }
+  .idt-n { display:flex; gap:18px; margin-top:16px; }
+  .idt-n button { border:0; background:none; padding:6px 0; min-height:32px; font:inherit; font-size:13px; color:var(--mute); text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+  .idt-r { margin-top:16px; padding:16px 18px; border:1px solid var(--ink); background:#fff; }
+  .idt-r + .idt-r { margin-top:10px; }
+  .idt-r h3 { margin:2px 0 0; font-family:'Shippori Mincho B1',serif; font-weight:700; font-size:18px; line-height:1.6; }
+  .idt-r .mk { margin:0; font-size:12px; line-height:1.6; color:var(--rust); }
+  .idt-r dl { margin:12px 0 0; display:grid; grid-template-columns:7em 1fr; gap:6px 12px; font-size:14px; line-height:1.9; }
+  .idt-r dt { color:var(--mute); font-size:13px; } .idt-r dd { margin:0; }
+  .idt-r ul { margin:4px 0 0; padding-left:1.2em; font-size:14px; line-height:2; }
+  .idt-r .src { font-size:12px; color:var(--mute); line-height:1.8; }
+  .idt-lead { margin:16px 0 0 !important; font-size:14px; }
+  .idt-go { display:inline-block; margin-top:12px; padding:9px 16px; min-height:44px; border:1px solid var(--ink); background:var(--ink); color:var(--paper); font:inherit; font-size:14px; cursor:pointer; border-radius:0; }
+  .idt-go:hover { background:var(--paper); color:var(--ink); }
+  .idt a { text-underline-offset:3px; }
+  .idt ul.idt-l { list-style:none; margin:12px 0 0; padding:0; border-top:1px solid var(--line); }
+  .idt-l li { display:grid; grid-template-columns:auto 1fr; gap:0 14px; padding:10px 2px; border-bottom:1px solid var(--linesoft); font-size:14px; line-height:1.8; }
+  .idt-l b { font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:15px; }
+  .idt-l .dm, .idt-l .pr { grid-column:1/-1; font-size:13px; color:var(--mute); font-variant-numeric:tabular-nums; }
+  .idt-ph { display:inline-block; }
+  @media (min-width:720px){ .idt-o { grid-template-columns:1fr 1fr; } .idt-f { grid-template-columns:repeat(5,1fr); } .idt-b { padding:22px; } }
+</style>
+
+<style>
+  /* AUTO_FIT_CSS（build-fit.py） */
+  .fit-p { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .fit-p button { min-height:44px; padding:8px 14px; border:1px solid var(--line); background:#fff; color:var(--ink); font:inherit; font-size:14px; cursor:pointer; border-radius:0; }
+  .fit-p button:hover { background:#f4f4f4; }
+  .fit-p button[aria-pressed=true] { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .fit-g { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px; align-items:end; }
+  .fit-g h3, .idt-b h3.fit-h { grid-column:1/-1; margin:10px 0 0; font-size:15px; font-weight:700; }
+  .fit-l { list-style:none; margin:14px 0 0 !important; padding:0 !important; border-top:1px solid var(--line); }
+  .fit-l li { display:grid; grid-template-columns:84px 1fr; gap:14px; padding:14px 0; border-bottom:1px solid var(--linesoft); align-items:start; font-size:14px; line-height:1.8; }
+  .fit-l svg { width:84px; height:auto; display:block; }
+  .fit-l b.cd { font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:16px; }
+  .fit-l .pr { font-weight:700; }
+  .fit-l small { display:block; font-size:12.5px; color:var(--mute); line-height:1.75; }
+  .fit-k { display:flex; flex-wrap:wrap; gap:4px 16px; margin-top:12px; font-size:12.5px; color:var(--mute); }
+  .fit-k i { display:inline-block; width:11px; height:11px; border:1px solid var(--ink); margin-right:6px; vertical-align:-1px; }
+  .fit-t td { white-space:normal !important; } .fit-t td:first-child { white-space:nowrap !important; }
+  @media (min-width:720px){ .fit-g { grid-template-columns:repeat(4,1fr); } .fit-l li { grid-template-columns:120px 1fr; } .fit-l svg { width:120px; } }
+</style>
+
+
+<style>
+    @media (max-width: 520px) {
+    .tbl { font-size: 13px; }
+    .tbl td.na { color:var(--mute); font-size:12px; }
+  .tbl th, .tbl td { padding: 10px 5px; }
+  }
+  /* 列の多い表が画面からはみ出し、ページごと横にずれるのを防ぐ。
+     2026-10-19 に 400px から 860px へ広げた。サイズ帯の表に内寸と開口の2列を足したところ、
+     414〜768px でページが横スクロールしていた。列の少ない表は、はみ出さないかぎり見た目は変わらない */
+  @media (max-width: 860px) {
+    .tbl { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    /* 横に流れる表では、文字を折り返さない。
+       折り返すとシリーズ名が1文字ずつ縦に並んで、かえって読めなくなる */
+    .tbl th, .tbl td { white-space: nowrap; }
+  }
+/* TAPTARGET */
+
+  /* ───── タップの的を24px以上に（WCAG 2.2 / 2.5.8）───── */
+  .crumbs a, .footer-meta a, .header-link,
+  .tbl td.l a, .sizes td a, h2 > a, h3 > a,
+  dd > a, .codes-list a { display: inline-flex; align-items: center; min-height: 24px; }
+  .crumbs { line-height: 2; }
+  .crumbs { margin:28px 0 0; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.18em; color:var(--mute); }
+  .crumbs a { text-decoration:none; border-bottom:1px solid var(--linesoft); }
+  .crumbs a:hover { color:var(--rust); border-bottom-color:currentColor; }
+  .crumbs span { margin:0 8px; color:#bababa; }
+  .note { margin:22px 0 0; padding:18px 20px; border:1px solid var(--linesoft); background:#f4f4f4; font-size:14px; line-height:2; }
+  .note a { color:inherit; text-decoration:none; border-bottom:1px solid #bababa; }
+  .note a:hover { color:var(--rust); border-bottom-color:currentColor; }
+  .tbl { width:100%; border-collapse:collapse; margin:18px 0 0; font-size:14px; }
+  .tbl th, .tbl td { padding:10px 8px; border-bottom:1px solid var(--linesoft); text-align:right; font-variant-numeric:tabular-nums; }
+  .tbl th { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); font-weight:400; border-bottom:1px solid var(--line); white-space:nowrap; }
+  .tbl td.l, .tbl th.l { text-align:left; }
+  .tbl td.m { font-family:'IBM Plex Mono',monospace; letter-spacing:.02em; }
+  .tbl tbody tr:hover { background:#f4f4f4; }
+  .tbl a { text-decoration:none; border-bottom:1px solid var(--linesoft); }
+  .tbl a:hover { color:var(--rust); border-bottom-color:currentColor; }
+  .grp { margin:44px 0 0; padding:14px 16px; border:1px solid var(--line); background:#f4f4f4; }
+  .grp h2 { margin:0; font-family:'Shippori Mincho B1',serif; font-weight:700; font-size:17px; line-height:1.6; }
+  .grp p { margin:5px 0 0; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; color:var(--mute); }
+  /* BANDAD */
+  /* ───── サイズ帯のシリーズ行に置く、販売店への出口（広告） ───── */
+  .band-row { display:flex; flex-wrap:wrap; align-items:baseline;
+    justify-content:space-between; gap:6px 12px; }
+  .band-txt { flex:1 1 auto; min-width:0; }
+  .band-ad { margin-left:10px; display:inline-flex; align-items:center; gap:7px; min-height:24px;
+    padding:2px 8px; border:1px solid var(--rust); color:var(--rust);
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.08em;
+    text-decoration:none; white-space:nowrap; }
+  .band-ad b { font-weight:500; }
+  .band-ad:hover { background:var(--rust); color:#fff; }
+  .grp a { text-decoration:none; border-bottom:1px solid var(--linesoft); }
+  .grp a:hover { color:var(--rust); }
+  /* GRPD */
+  /* ───── 型番索引：シリーズごとに畳む（tools/build-codes.py が生成） ───── */
+  .grpd { margin:0; }
+  .grpd > summary { display:block; cursor:pointer; position:relative; list-style:none; }
+  .grpd > summary::-webkit-details-marker { display:none; }
+  .grpd > summary:hover { background:#ececec; }
+  .grpd > summary:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+  .grpd .grpd-mk { display:block; margin:8px 0 0; font-family:'IBM Plex Mono',monospace;
+    font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
+  .grpd > summary .grpd-mk::after { content:'＋ ひらく'; }
+  .grpd[open] > summary .grpd-mk::after { content:'− たたむ'; }
+  .grpd-in { padding:0 0 4px; }
+  .grpd-to { margin:18px 0 0; font-size:14px; }
+  .grpd-to a { text-decoration:none; border-bottom:1px solid var(--linesoft); }
+  .grpd-to a:hover { color:var(--rust); }
+  .grpd-bar { margin:26px 0 0; padding:14px 16px; border:1px solid var(--line);
+    display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; justify-content:space-between; }
+  .grpd-note { margin:0; font-size:13px; line-height:1.9; color:var(--mute); }
+  .grpd-all { flex:none; border:1px solid var(--ink); background:var(--ink); color:var(--paper);
+    padding:9px 16px; min-height:24px; cursor:pointer; border-radius:0;
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
+  .grpd-all:hover { background:var(--paper); color:var(--ink); }
+  .jump a { position:relative; }
+  .jump-n { display:block; margin-top:3px; font-family:'Shippori Mincho B1',serif;
+    font-size:11px; letter-spacing:0; color:var(--mute); }
+  .jump a:hover .jump-n { color:inherit; }
+  @media (min-width:768px){
+    .grpd > summary { padding-right:104px; }
+    .grpd .grpd-mk { position:absolute; right:16px; top:14px; margin:0; }
+  }
+  .jump { margin:26px 0 0; display:flex; flex-wrap:wrap; gap:8px; }
+  .jump a { border:1px solid var(--line); padding:7px 12px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.08em; text-decoration:none; }
+  .jump a:hover { background:var(--ink); color:var(--paper); }
+  .links { margin:40px 0 0; display:flex; flex-wrap:wrap; gap:10px; }
+  .links a { border:1px solid var(--line); padding:9px 14px; font-size:13px; text-decoration:none; }
+  .links a:hover { background:var(--ink); color:var(--paper); }
+  .links a.is-here { background:var(--ink); color:var(--paper); pointer-events:none; }
+  .cta { margin:40px 0 0; padding:34px 26px; border:1px solid var(--line); background:#f4f4f4; }
+  .cta-label { margin:0; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--rust); }
+  .cta-title { margin:16px 0 0; font-family:'Shippori Mincho B1',serif; font-weight:800; font-size:clamp(1.25rem,4vw,1.6rem); line-height:1.7; }
+  .cta-text { margin:16px 0 0; font-size:14px; line-height:2.1; color:var(--mute); }
+  .cta-btn { display:inline-flex; align-items:center; gap:14px; margin:26px 0 0; font-family:'Shippori Mincho B1',serif; font-weight:700; font-size:18px; text-decoration:none; border-bottom:1px solid var(--ink); padding-bottom:4px; }
+  .cta-btn .arrow { font-family:'IBM Plex Mono',monospace; transition:transform .3s cubic-bezier(.22,1,.36,1); }
+  .cta-btn:hover { color:var(--rust); border-bottom-color:var(--rust); }
+  .cta-btn:hover .arrow { transform:translateX(10px); }
+  .sec-h { margin:48px 0 0; font-family:'Shippori Mincho B1',serif; font-weight:700; font-size:clamp(1.05rem,3.2vw,1.3rem); line-height:1.7; padding-bottom:12px; border-bottom:1px solid var(--line); }
+  .sec-p { margin:16px 0 0; font-size:14px; line-height:2.1; color:var(--mute); }
+  .sec-p a { color:inherit; text-decoration:none; border-bottom:1px solid var(--linesoft); }
+  .sec-p a:hover { color:var(--rust); border-bottom-color:currentColor; }
+  .sec-p + .links { margin-top:20px; }
+  .fine { margin:44px 0 0; padding-top:18px; border-top:1px solid var(--linesoft); font-size:11px; line-height:1.9; color:var(--mute); }
+  @media (min-width:768px){ .tbl th, .tbl td { font-size:14px; padding:12px 10px; } .grp h2 { font-size:19px; } }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "トップ",
+      "item": "https://monooki-erabi.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "製品",
+      "item": "https://monooki-erabi.com/products/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "タイヤや自転車が入る物置を、内寸から探す"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="../" class="brand"><span class="brand-mark"><svg viewBox="0 0 128 128" width="23" height="23" fill="currentColor" aria-hidden="true"><rect x="10" y="27" width="108" height="14" rx="1"/><rect x="22" y="47" width="38" height="54"/><rect x="68" y="47" width="38" height="54"/></svg></span><span class="brand-name">物置どれがいい？</span></a>
+    <a href="../" class="header-link">← トップへ戻る</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="パンくずリスト"><a href="../">トップ</a><span>/</span><a href="./">製品</a><span>/</span>入る物から探す</nav>
+
+    <div class="page-head">
+      <p class="page-kicker">Fit — 入る物から探す</p>
+      <h1 class="page-title"><span class="idt-ph">タイヤや自転車が</span><span class="idt-ph">入る物置を、</span><span class="idt-ph">内寸から探す</span></h1>
+      <p class="page-lead">入れたい物を選ぶと、<b>床に重ならずに並び、入口も通る型番</b>を、実売の最安が安い順に出します。サイズ表の間口・奥行（外の寸法）ではなく、メーカー公式の内寸と開口で計算しています。</p>
+    </div>
+
+    <section class="idt" id="fit">
+      <div class="idt-h"><h2>入れたい物</h2></div>
+      <div class="idt-b">
+        <p>よくある組み合わせ</p>
+        <div class="fit-p" id="pre"><button type="button" data-t="4" data-b="0">タイヤ4本</button><button type="button" data-t="8" data-b="0">タイヤ8本</button><button type="button" data-t="12" data-b="0">タイヤ12本</button><button type="button" data-t="0" data-b="1">自転車1台</button><button type="button" data-t="0" data-b="2">自転車2台</button><button type="button" data-t="0" data-b="3">自転車3台</button><button type="button" data-t="4" data-b="1">タイヤ4本＋自転車1台</button><button type="button" data-t="8" data-b="1">タイヤ8本＋自転車1台</button><button type="button" data-t="8" data-b="2">タイヤ8本＋自転車2台</button><button type="button" data-t="8" data-b="3">タイヤ8本＋自転車3台</button></div>
+        <form id="f" class="fit-g">
+          <h3>数を変える</h3>
+          <label>タイヤ（本）<input type="number" id="nt" inputmode="numeric" min="0" max="16" value="8"></label>
+          <label>自転車（台）<input type="number" id="nb" inputmode="numeric" min="0" max="4" value="2"></label>
+          <label>タイヤのサイズ<select id="ts"><option>155/65R14</option><option>165/70R14</option><option>175/65R15</option><option>185/65R15</option><option selected>195/65R15</option><option>205/55R16</option><option>205/60R16</option><option>215/60R17</option><option>225/55R18</option><option>225/60R18</option><option>235/60R18</option><option>265/65R17</option></select></label>
+          <label>タイヤの置き方<select id="tm"><option value="f">4本ずつ重ねる</option><option value="s">立てて並べる</option></select></label>
+          <h3>ほかに入れたい物（cm、分かれば）</h3>
+          <label>幅<input type="number" class="bw" inputmode="decimal" min="0" max="400"></label>
+          <label>奥行<input type="number" class="bd" inputmode="decimal" min="0" max="400"></label>
+          <label>高さ<input type="number" class="bh" inputmode="decimal" min="0" max="250"></label>
+          <label>数<input type="number" class="bn" inputmode="numeric" min="0" max="3" value="1"></label>
+          <h3>置き場所と、すきま</h3>
+          <label>置ける間口 cm<input type="number" id="pw" inputmode="decimal" min="0" max="1000"></label>
+          <label>置ける奥行 cm<input type="number" id="pd" inputmode="decimal" min="0" max="1000"></label>
+          <label>手前に空ける幅<select id="gap"><option value="0">空けない</option><option value="300">30cm</option><option value="500">50cm</option></select></label>
+          <label>メーカー<select id="mk"><option value="">すべて</option><option>イナバ</option><option>ヨドコウ</option><option>タクボ</option></select></label>
+        </form>
+      </div>
+    </section>
+
+    <section class="idt">
+      <div class="idt-h"><h2>入る型番</h2></div>
+      <div class="idt-b"><div id="out" aria-live="polite"><p>この欄は JavaScript で動きます。動かないときは、下の表を見てください。</p></div></div>
+    </section>
+
+    <h2>タイヤの本数・自転車の台数と、入る型番</h2>
+    <p>タイヤは195/65R15を4本ずつ重ねた場合、自転車は法令で決まっている普通自転車のいちばん大きい寸法で計算しました。すきまなく並べたときの結果です。</p>
+    <table class="tbl fit-t"><thead><tr><th class="l">入れる物</th><th>入る型番</th><th class="l">その中で実売がいちばん安い型番</th><th>実売の最安</th><th class="l">床がいちばん小さい型番</th></tr></thead><tbody><tr><td class="l">タイヤ4本</td><td>506</td><td class="l"><a href="../code/ESF-0807Y.html">ESF-0807Y</a><br><small>ヨドコウ エスモ・内寸795×644</small></td><td class="pc"><a class="pc-link" href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&amp;pid=892768758&amp;vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fclover8888%2Fyodo220909-030-000004-i.html" rel="nofollow sponsored" target="_blank" data-code="ESF-0807Y" data-src="yahoo">46,400円</a><small>本体・16件</small><a class="pc-link" href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&amp;pid=892768758&amp;vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fexis%2Fesf-0807y-1.html" rel="nofollow sponsored" target="_blank" data-code="ESF-0807Y" data-src="yahoo">57,500円</a><small>組立込・2件</small></td><td class="l"><a href="../code/ESF-0807Y.html">ESF-0807Y</a><br><small>ヨドコウ エスモ・内寸795×644</small></td></tr><tr><td class="l">タイヤ8本</td><td>459</td><td class="l"><a href="../code/MJX-157B.html">MJX-157B</a><br><small>イナバ シンプリー・内寸1,460×655</small></td><td class="pc"><a class="pc-link" href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&amp;pid=892768758&amp;vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fclover8888%2Finaba20210910-0598-z.html" rel="nofollow sponsored" target="_blank" data-code="MJX-157B" data-src="yahoo">65,104円</a><small>本体・21件</small><a class="pc-link" href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&amp;pid=892768758&amp;vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fex-tama%2F10000378.html" rel="nofollow sponsored" target="_blank" data-code="MJX-157B" data-src="yahoo">97,900円</a><small>組立込・2件・地域限定なら88,660円〜</small></td><td class="l"><a href="../code/LMD-1508.html">LMD-1508</a><br><small>ヨドコウ エルモ・内寸1,418×636</small></td></tr><tr><td class="l">タイヤ12本</td><td>368</td><td class="l"><a href="../code/MJX-217D.html">MJX-217D</a><br><small>イナバ シンプリー・内寸2,100×655</small></td><td class="pc"><a class="pc-link" href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&amp;pid=892768758&amp;vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fclover8888%2Finaba20210910-0845-z.html" rel="nofollow sponsored" target="_blank" data-code="MJX-217D" data-src="yahoo">100,054円</a><small>本体・21件</small><a class="pc-link" href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&amp;pid=892768758&amp;vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fex-tama%2F10000409.html" rel="nofollow sponsored" target="_blank" data-code="MJX-217D" data-src="yahoo">141,600円</a><small>組立込・2件・地域限定なら129,008円〜</small></td><td class="l"><a href="../code/LMD-2208.html">LMD-2208</a><br><small>ヨドコウ エルモ・内寸2,119×636</small></td></tr><tr><td class="l">自転車1台</td><td>226</td><td class="l"><a href="../code/ND-1322.html">ND-1322</a><br><small>タクボ Mr.ストックマン ダンディ・内寸1,260×2,120</small></td><td class="pc"><a class="pc-link" href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&amp;pid=892768758&amp;vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fiisakura39%2Ftakubo-2012-u-157.html" rel="nofollow sponsored" target="_blank" data-code="ND-1322" data-src="yahoo">156,020円</a><small>本体・10件・地域限定なら155,900円〜</small></td><td class="l"><a href="../code/LOD-2211H.html">LOD-2211H</a><br><small>ヨドコウ エルモシャッター・内寸2,119×972</small></td></tr><tr><td class="l">自転車2台</td><td>223</td><td class="l"><a href="../code/ND-1322.html">ND-1322</a><br><small>タクボ Mr.ストックマン ダンディ・内寸1,260×2,120</small></td><td class="pc"><a class="pc-link" href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&amp;pid=892768758&amp;vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fiisakura39%2Ftakubo-2012-u-157.html" rel="nofollow sponsored" target="_blank" data-code="ND-1322" data-src="yahoo">156,020円</a><small>本体・10件・地域限定なら155,900円〜</small></td><td class="l"><a href="../code/FF-2214HD.html">FF-2214HD</a><br><small>イナバ ドマール・内寸2,053×1,206</small></td></tr><tr><td class="l">自転車3台</td><td>178</td><td class="l"><a href="../code/ND-2022.html">ND-2022</a><br><small>タクボ Mr.ストックマン ダンディ・内寸1,960×2,120</small></td><td class="pc"><a class="pc-link" href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&amp;pid=892768758&amp;vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fkiro%2F64919601.html" rel="nofollow sponsored" target="_blank" data-code="ND-2022" data-src="yahoo">200,100円</a><small>本体・8件</small></td><td class="l"><a href="../code/ND-2022.html">ND-2022</a><br><small>タクボ Mr.ストックマン ダンディ・内寸1,960×2,120</small></td></tr><tr><td class="l">タイヤ4本＋自転車1台</td><td>222</td><td class="l"><a href="../code/ND-1322.html">ND-1322</a><br><small>タクボ Mr.ストックマン ダンディ・内寸1,260×2,120</small></td><td class="pc"><a class="pc-link" href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&amp;pid=892768758&amp;vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fiisakura39%2Ftakubo-2012-u-157.html" rel="nofollow sponsored" target="_blank" data-code="ND-1322" data-src="yahoo">156,020円</a><small>本体・10件・地域限定なら155,900円〜</small></td><td class="l"><a href="../code/ND-1322.html">ND-1322</a><br><small>タクボ Mr.ストックマン ダンディ・内寸1,260×2,120</small></td></tr><tr><td class="l">タイヤ8本＋自転車1台</td><td>222</td><td class="l"><a href="../code/ND-1322.html">ND-1322</a><br><small>タクボ Mr.ストックマン ダンディ・内寸1,260×2,120</small></td><td class="pc"><a class="pc-link" href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&amp;pid=892768758&amp;vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fiisakura39%2Ftakubo-2012-u-157.html" rel="nofollow sponsored" target="_blank" data-code="ND-1322" data-src="yahoo">156,020円</a><small>本体・10件・地域限定なら155,900円〜</small></td><td class="l"><a href="../code/ND-1322.html">ND-1322</a><br><small>タクボ Mr.ストックマン ダンディ・内寸1,260×2,120</small></td></tr><tr><td class="l">タイヤ8本＋自転車2台</td><td>188</td><td class="l"><a href="../code/ND-2022.html">ND-2022</a><br><small>タクボ Mr.ストックマン ダンディ・内寸1,960×2,120</small></td><td class="pc"><a class="pc-link" href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&amp;pid=892768758&amp;vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fkiro%2F64919601.html" rel="nofollow sponsored" target="_blank" data-code="ND-2022" data-src="yahoo">200,100円</a><small>本体・8件</small></td><td class="l"><a href="../code/ND-2022.html">ND-2022</a><br><small>タクボ Mr.ストックマン ダンディ・内寸1,960×2,120</small></td></tr><tr><td class="l">タイヤ8本＋自転車3台</td><td>157</td><td class="l"><a href="../code/WSB-2226H.html">WSB-2226H</a><br><small>タクボ Mr.シャッターマン・内寸2,144×2,452</small></td><td class="pc"><a class="pc-link" href="//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3777863&amp;pid=892768758&amp;vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fiisakura39%2Ftakubo260417-030-000049-i.html" rel="nofollow sponsored" target="_blank" data-code="WSB-2226H" data-src="yahoo">225,400円</a><small>本体・6件</small></td><td class="l"><a href="../code/LOD-2522H.html">LOD-2522H</a><br><small>ヨドコウ エルモシャッター・内寸2,470×2,024</small></td></tr></tbody></table>
+
+    <h2>計算のしかた</h2>
+    <ul>
+      <li><b>床</b>：物置の内寸（間口×奥行）に、入れる物を90度の回転だけで重ならずに並べられるかを調べています。自転車を斜めに入れて浅い物置に横向きで収める、ハンドルを互い違いに重ねる、棚の下に入れる、といった工夫は数えていません。工夫すると、もう少し小さい型番に入ることがあります。</li>
+      <li><b>入口</b>：扉を開けたときの幅と高さ（公式の開口）を、物が通るかを見ています。自転車は幅60cm、タイヤは立てて転がしたときの幅で見ます。入口の幅より長い物を横向きに置く並べ方は、中で向きを変えられる広さがあるとき（物の対角線が、内寸の間口と奥行の短いほうに収まるとき）だけ「入る」としています。</li>
+      <li><b>高さ</b>：物の高さが、公式の内寸の高さより低いかを見ています。ヨドコウは内寸の高さを公開していないので、開口の高さで見ています。自転車の高さは法令に決まりがないので見ていません。</li>
+      <li><b>タイヤ</b>：側面の表示から計算しています。195/65R15 なら、幅195mm、外径は 15インチ×25.4＋195×0.65×2＝約635mm です。実物の寸法は銘柄で少し違います。</li>
+      <li><b>自転車</b>：<a href="https://www.hrr.mlit.go.jp/kanazawa/douro/bicycle/img/pdf/pdf02.pdf" target="_blank" rel="noopener">道路交通法施行規則が定める普通自転車の大きさ</a>の上限、長さ190cm・幅60cmです。手元の自転車がこれより小さければ、「ほかに入れたい物」に測った寸法を入れると、より正確に出ます。</li>
+      <li><b>棚</b>：備え付けの棚は考えていません。棚のある面では、棚より背の高い物は棚の奥行の分だけ手前に置くことになります。</li>
+    </ul>
+    <p>対象は、公式に内寸が公開されている753型番です。フォルタ ウィズ、Mr.ストックマン プラスアルファ（どちらも開放スペース付き）、BELOS、フォルタ 屋根傾斜変更タイプ、ブラックエルモ・ブラックエスモ、バイク用、ガレージは入っていません。</p>
+    <p>タイヤ専用の収納庫は<a href="inaba-tire-stocker.html">イナバのタイヤストッカー</a>（公式の表記で最大12本）があります。公式が本数を書いているかどうかは<a href="../articles/monooki-tire-bicycle-capacity.html">タイヤは何本入る？</a>、外の奥行と中の奥行の差は<a href="../articles/monooki-okuyuki-naisun.html">物置の奥行は、中で使えるのは何mm？</a>にまとめています。</p>
+    <p class="fine">実売の最安は、Yahoo!ショッピングに出品されているもののうち、型番が一致するものの最安値です（同じ型番で多雪型・豪雪型が選べるものは一般型。2026-12-28 時点、税込）。全国に配送できる出品から出し、地域限定の出品のほうが安いときは添えています。送料は出品ごとに異なります。工事を一緒に頼むことが条件の値段は含みません。価格のリンクは提携リンク（<b>広告</b>）です。<img src="//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3777863&amp;pid=892768758" height="1" width="0" border="0" alt=""></p>
+<p class="note pc-credit"><!-- Begin Yahoo! JAPAN Web Services Attribution Snippet -->
+<span style="margin:15px 15px 15px 15px"><a href="https://developer.yahoo.co.jp/sitemap/">Webサービス by Yahoo! JAPAN</a></span>
+<!-- End Yahoo! JAPAN Web Services Attribution Snippet --></p>
+
+    <script>
+    (function(){
+      var D = {"S":[["タクボ","グランプレステージ ジャンプ","takubo-grand-prestage-jump.html"],["タクボ","Mr.ストックマン ダンディ","takubo-mr-stockman-dandy.html"],["タクボ","Mr.トールマン ダンディ","takubo-mr-tallman-dandy.html"],["タクボ","リジュー","takubo-leisure.html"],["イナバ","シンプリー","inaba-simply.html"],["イナバ","フォルタ","inaba-forta.html"],["イナバ","フォルタ大型","inaba-forta-large.html"],["イナバ","フォルタ縦長大型","inaba-forta-tall.html"],["タクボ","Mr.ストックマン シャッター扉","takubo-mr-stockman-shutter.html"],["タクボ","Mr.シャッターマン","takubo-mr-shutterman.html"],["イナバ","ドマール","inaba-domaru.html"],["イナバ","アイビーストッカー","inaba-ivy-stocker.html"],["イナバ","ナイソーシスター","inaba-nyso-sister.html"],["イナバ","フォルタプラス","inaba-forta-plus.html"],["イナバ","ナイソー SMX","inaba-nyso-smx.html"],["イナバ","como lite","inaba-como-lite.html"],["ヨドコウ","エスモ","yodoko-esmo.html"],["ヨドコウ","エルモ","yodoko-elmo.html"],["ヨドコウ","エルモシャッター","yodoko-elmo-shutter.html"],["タクボ","ペインタ","takubo-peinte.html"]],"R":[["GP-115D",0,1148,615,1100,1065.0,420.0,970.0,482.5,960.0,47905,"GP-115D"],["GP-135D",0,1332,615,1100,1249.0,420.0,970.0,574.5,960.0,51480,"GP-135D"],["GP-155D",0,1516,615,1100,1433.0,420.0,970.0,667.0,960.0,55055,"GP-155D"],["GP-175D",0,1723,615,1100,1640.0,420.0,970.0,770.0,960.0,60060,"GP-175D"],["GP-195D",0,1907,615,1100,1824.0,420.0,970.0,862.0,960.0,74360,"GP-195D"],["GP-115C",0,1148,615,1400,1065.0,420.0,1270.0,482.5,1260.0,51480,"GP-115C"],["GP-135C",0,1332,615,1400,1249.0,420.0,1270.0,574.5,1260.0,55055,"GP-135C"],["GP-155C",0,1516,615,1400,1433.0,420.0,1270.0,667.0,1260.0,61490,"GP-155C"],["GP-175C",0,1723,615,1400,1640.0,420.0,1270.0,770.0,1260.0,67210,"GP-175C"],["GP-195C",0,1907,615,1400,1824.0,420.0,1270.0,862.0,1260.0,80080,"GP-195C"],["GP-115B",0,1148,615,1600,1065.0,420.0,1470.0,482.5,1460.0,55055,"GP-115B"],["GP-135B",0,1332,615,1600,1249.0,420.0,1470.0,574.5,1460.0,62205,"GP-135B"],["GP-155B",0,1516,615,1600,1433.0,420.0,1470.0,667.0,1460.0,67210,"GP-155B"],["GP-175B",0,1723,615,1600,1640.0,420.0,1470.0,770.0,1460.0,75075,"GP-175B"],["GP-195B",0,1907,615,1600,1824.0,420.0,1470.0,862.0,1460.0,84370,"GP-195B"],["GP-115A",0,1148,615,1900,1065.0,420.0,1770.0,482.5,1760.0,52635,"GP-115A"],["GP-135A",0,1332,615,1900,1249.0,420.0,1770.0,574.5,1760.0,69355,"GP-135A"],["GP-155A",0,1516,615,1900,1433.0,420.0,1770.0,667.0,1760.0,75075,"GP-155A"],["GP-175A",0,1723,615,1900,1640.0,420.0,1770.0,770.0,1760.0,82225,"GP-175A"],["GP-195A",0,1907,615,1900,1824.0,420.0,1770.0,862.0,1760.0,94380,"GP-195A"],["GP-116C",0,1148,735,1400,1065.0,540.0,1270.0,482.5,1260.0,55055,"GP-116C"],["GP-136C",0,1332,735,1400,1249.0,540.0,1270.0,574.5,1260.0,60775,"GP-136C"],["GP-156C",0,1516,735,1400,1433.0,540.0,1270.0,667.0,1260.0,66495,"GP-156C"],["GP-176C",0,1723,735,1400,1640.0,540.0,1270.0,770.0,1260.0,72930,"GP-176C"],["GP-196C",0,1907,735,1400,1824.0,540.0,1270.0,862.0,1260.0,84370,"GP-196C"],["GP-116B",0,1148,735,1600,1065.0,540.0,1470.0,482.5,1460.0,60775,"GP-116B"],["GP-136B",0,1332,735,1600,1249.0,540.0,1470.0,574.5,1460.0,68640,"GP-136B"],["GP-156B",0,1516,735,1600,1433.0,540.0,1470.0,667.0,1460.0,72930,"GP-156B"],["GP-176B",0,1723,735,1600,1640.0,540.0,1470.0,770.0,1460.0,79365,"GP-176B"],["GP-196B",0,1907,735,1600,1824.0,540.0,1470.0,862.0,1460.0,90805,"GP-196B"],["GP-116A",0,1148,735,1900,1065.0,540.0,1770.0,482.5,1760.0,67210,"GP-116A"],["GP-136A",0,1332,735,1900,1249.0,540.0,1770.0,574.5,1760.0,75075,"GP-136A"],["GP-156A",0,1516,735,1900,1433.0,540.0,1770.0,667.0,1760.0,81510,"GP-156A"],["GP-176A",0,1723,735,1900,1640.0,540.0,1770.0,770.0,1760.0,87945,"GP-176A"],["GP-196A",0,1907,735,1900,1824.0,540.0,1770.0,862.0,1760.0,97240,"GP-196A"],["GP-117D",0,1148,835,1100,1065.0,640.0,970.0,482.5,960.0,55770,"GP-117D"],["GP-137D",0,1332,835,1100,1249.0,640.0,970.0,574.5,960.0,60060,"GP-137D"],["GP-157D",0,1516,835,1100,1433.0,640.0,970.0,667.0,960.0,66495,"GP-157D"],["GP-177D",0,1723,835,1100,1640.0,640.0,970.0,770.0,960.0,74360,"GP-177D"],["GP-197D",0,1907,835,1100,1824.0,640.0,970.0,862.0,960.0,85800,"GP-197D"],["GP-117C",0,1148,835,1400,1065.0,640.0,1270.0,482.5,1260.0,60060,"GP-117C"],["GP-137C",0,1332,835,1400,1249.0,640.0,1270.0,574.5,1260.0,65780,"GP-137C"],["GP-157C",0,1516,835,1400,1433.0,640.0,1270.0,667.0,1260.0,72930,"GP-157C"],["GP-177C",0,1723,835,1400,1640.0,640.0,1270.0,770.0,1260.0,76505,"GP-177C"],["GP-197C",0,1907,835,1400,1824.0,640.0,1270.0,862.0,1260.0,90805,"GP-197C"],["GP-117B",0,1148,835,1600,1065.0,640.0,1470.0,482.5,1460.0,64350,"GP-117B"],["GP-137B",0,1332,835,1600,1249.0,640.0,1470.0,574.5,1460.0,72930,"GP-137B"],["GP-157B",0,1516,835,1600,1433.0,640.0,1470.0,667.0,1460.0,79365,"GP-157B"],["GP-177B",0,1723,835,1600,1640.0,640.0,1470.0,770.0,1460.0,84370,"GP-177B"],["GP-197B",0,1907,835,1600,1824.0,640.0,1470.0,862.0,1460.0,93665,"GP-197B"],["GP-117A",0,1148,835,1900,1065.0,640.0,1770.0,482.5,1760.0,72930,"GP-117A"],["GP-137A",0,1332,835,1900,1249.0,640.0,1770.0,574.5,1760.0,77220,"GP-137A"],["GP-157A",0,1516,835,1900,1433.0,640.0,1770.0,667.0,1760.0,85085,"GP-157A"],["GP-177A",0,1723,835,1900,1640.0,640.0,1770.0,770.0,1760.0,90805,"GP-177A"],["GP-197A",0,1907,835,1900,1824.0,640.0,1770.0,862.0,1760.0,107675,"GP-197A"],["GP-227A",0,2275,835,1900,2192.0,640.0,1770.0,1017.0,1760.0,110825,"GP-227A"],["GP-157H",0,1516,835,2100,1433.0,640.0,1970.0,667.0,1960.0,94380,"GP-157H"],["GP-177H",0,1723,835,2100,1640.0,640.0,1970.0,770.0,1960.0,105105,"GP-177H"],["GP-197H",0,1907,835,2100,1824.0,640.0,1970.0,862.0,1960.0,117975,"GP-197H"],["GP-227H",0,2275,835,2100,2192.0,640.0,1970.0,1017.0,1960.0,129415,"GP-227H"],["GP-139C",0,1332,985,1400,1249.0,790.0,1270.0,574.5,1260.0,77935,"GP-139C"],["GP-159C",0,1516,985,1400,1433.0,790.0,1270.0,667.0,1260.0,86515,"GP-159C"],["GP-179C",0,1723,985,1400,1640.0,790.0,1270.0,770.0,1260.0,91520,"GP-179C"],["GP-199C",0,1907,985,1400,1824.0,790.0,1270.0,862.0,1260.0,100100,"GP-199C"],["GP-139B",0,1332,985,1600,1249.0,790.0,1470.0,574.5,1460.0,79365,"GP-139B"],["GP-159B",0,1516,985,1600,1433.0,790.0,1470.0,667.0,1460.0,87945,"GP-159B"],["GP-179B",0,1723,985,1600,1640.0,790.0,1470.0,770.0,1460.0,93665,"GP-179B"],["GP-199B",0,1907,985,1600,1824.0,790.0,1470.0,862.0,1460.0,100815,"GP-199B"],["GP-139A",0,1332,985,1900,1249.0,790.0,1770.0,574.5,1760.0,85800,"GP-139A"],["GP-159A",0,1516,985,1900,1433.0,790.0,1770.0,667.0,1760.0,93665,"GP-159A"],["GP-179A",0,1723,985,1900,1640.0,790.0,1770.0,770.0,1760.0,103675,"GP-179A"],["GP-199A",0,1907,985,1900,1824.0,790.0,1770.0,862.0,1760.0,112255,"GP-199A"],["GP-229A",0,2275,985,1900,2192.0,790.0,1770.0,1017.0,1760.0,122980,"GP-229A"],["GP-159H",0,1516,985,2100,1433.0,790.0,1970.0,667.0,1960.0,105105,"GP-159H"],["GP-179H",0,1723,985,2100,1640.0,790.0,1970.0,770.0,1960.0,117975,"GP-179H"],["GP-199H",0,1907,985,2100,1824.0,790.0,1970.0,862.0,1960.0,125125,"GP-199H"],["GP-229H",0,2275,985,2100,2192.0,790.0,1970.0,1017.0,1960.0,140855,"GP-229H"],["ND-1808",1,1912,1095,2110,1776.0,720.0,1905.0,992.0,1850.0,112100,"ND-1808"],["ND-2008",1,2096,1095,2110,1960.0,720.0,1905.0,1113.0,1850.0,128500,"ND-2008"],["ND-2208",1,2280,1095,2110,2144.0,720.0,1905.0,1238.0,1850.0,130200,"ND-2208"],["ND-2508",1,2612,1095,2110,2476.0,720.0,1905.0,1460.0,1850.0,143500,"ND-2508"],["ND-2908",1,2980,1095,2110,2844.0,720.0,1905.0,1542.0,1850.0,163600,"ND-2908"],["ND-1512",1,1580,1427,2110,1444.0,1052.0,1882.0,772.0,1850.0,128800,"ND-1512"],["ND-1812",1,1912,1427,2110,1776.0,1052.0,1882.0,992.0,1850.0,127800,"ND-1812"],["ND-2012",1,2096,1427,2110,1960.0,1052.0,1882.0,1113.0,1850.0,131200,"ND-2012"],["ND-2212",1,2280,1427,2110,2144.0,1052.0,1882.0,1238.0,1850.0,137000,"ND-2212"],["ND-2512",1,2612,1427,2110,2476.0,1052.0,1837.0,1460.0,1850.0,161900,"ND-2512"],["ND-2912",1,2980,1427,2110,2844.0,1052.0,1837.0,1542.0,1850.0,200600,"ND-2912"],["ND-1814",1,1912,1611,2110,1776.0,1236.0,1888.0,992.0,1850.0,129200,"ND-1814"],["ND-2014",1,2096,1611,2110,1960.0,1236.0,1888.0,1113.0,1850.0,138100,"ND-2014"],["ND-2214",1,2280,1611,2110,2144.0,1236.0,1888.0,1238.0,1850.0,139100,"ND-2214"],["ND-2514",1,2612,1611,2110,2476.0,1236.0,1843.0,1460.0,1850.0,164700,"ND-2514"],["ND-1315",1,1396,1795,2110,1260.0,1420.0,1882.0,648.0,1850.0,127100,"ND-1315"],["ND-1515",1,1580,1795,2110,1444.0,1420.0,1882.0,772.0,1850.0,135700,"ND-1515"],["ND-1815",1,1912,1795,2110,1776.0,1420.0,1882.0,992.0,1850.0,140100,"ND-1815"],["ND-2015",1,2096,1795,2110,1960.0,1420.0,1882.0,1113.0,1850.0,145600,"ND-2015"],["ND-2215",1,2280,1795,2110,2144.0,1420.0,1882.0,1238.0,1850.0,147300,"ND-2215"],["ND-2515",1,2612,1795,2110,2476.0,1420.0,1837.0,1460.0,1850.0,173500,"ND-2515"],["ND-2915",1,2980,1795,2110,2844.0,1420.0,1837.0,1542.0,1850.0,205200,"ND-2915"],["ND-3215",1,3312,1795,2110,3176.0,1420.0,1837.0,1772.0,1850.0,228800,"ND-3215"],["ND-1319",1,1396,2127,2110,1260.0,1752.0,1865.0,648.0,1850.0,145300,"ND-1319"],["ND-1519",1,1580,2127,2110,1444.0,1752.0,1865.0,772.0,1850.0,147300,"ND-1519"],["ND-1819",1,1912,2127,2110,1776.0,1752.0,1865.0,992.0,1850.0,162600,"ND-1819"],["ND-2019",1,2096,2127,2110,1960.0,1752.0,1865.0,1113.0,1850.0,165300,"ND-2019"],["ND-2219",1,2280,2127,2110,2144.0,1752.0,1865.0,1238.0,1850.0,167700,"ND-2219"],["ND-2519",1,2612,2127,2110,2476.0,1752.0,1820.0,1460.0,1850.0,198100,"ND-2519"],["ND-2919",1,2980,2127,2110,2844.0,1752.0,1820.0,1542.0,1850.0,225700,"ND-2919"],["ND-3219",1,3312,2127,2110,3176.0,1752.0,1820.0,1772.0,1850.0,244400,"ND-3219"],["ND-1322",1,1396,2495,2110,1260.0,2120.0,1868.0,648.0,1850.0,155900,"ND-1322"],["ND-1522",1,1580,2495,2110,1444.0,2120.0,1868.0,772.0,1850.0,161800,"ND-1522"],["ND-1822",1,1912,2495,2110,1776.0,2120.0,1868.0,992.0,1850.0,178300,"ND-1822"],["ND-2022",1,2096,2495,2110,1960.0,2120.0,1868.0,1113.0,1850.0,200100,"ND-2022"],["ND-2222",1,2280,2495,2110,2144.0,2120.0,1868.0,1238.0,1850.0,202500,"ND-2222"],["ND-2522",1,2612,2495,2110,2476.0,2120.0,1823.0,1460.0,1850.0,228100,"ND-2522"],["ND-2922",1,2980,2495,2110,2844.0,2120.0,1823.0,1542.0,1850.0,253000,"ND-2922"],["ND-3222",1,3312,2495,2110,3176.0,2120.0,1823.0,1772.0,1850.0,270400,"ND-3222"],["ND-2526",1,2612,2827,2110,2476.0,2452.0,1820.0,1460.0,1850.0,252300,"ND-2526"],["ND-2926",1,2980,2827,2110,2844.0,2452.0,1820.0,1542.0,1850.0,290700,"ND-2926"],["ND-3226",1,3312,2827,2110,3176.0,2452.0,1820.0,1772.0,1850.0,305100,"ND-3226"],["ND-2929",1,2980,3195,2110,2844.0,2820.0,1816.0,1542.0,1850.0,323800,"ND-2929"],["ND-3229",1,3312,3195,2110,3176.0,2820.0,1816.0,1772.0,1850.0,329700,"ND-3229"],["ND-4415",1,4495,1795,2110,4359.0,1420.0,1882.0,1238.0,1850.0,282300,"ND-4415"],["ND-4419",1,4495,2127,2110,4359.0,1752.0,1865.0,1238.0,1850.0,325300,"ND-4419"],["ND-5019",1,5159,2127,2110,5023.0,1752.0,1820.0,1460.0,1850.0,360400,"ND-5019"],["ND-4422",1,4495,2495,2110,4359.0,2120.0,1868.0,1238.0,1850.0,358700,"ND-4422"],["ND-5022",1,5159,2495,2110,5023.0,2120.0,1823.0,1460.0,1850.0,410900,"ND-5022"],["ND-5822",1,5895,2495,2110,5759.0,2120.0,1823.0,1542.0,1850.0,455900,"ND-5822"],["ND-5826",1,5895,2827,2110,5759.0,2452.0,1820.0,1542.0,1850.0,530900,"ND-5826"],["JN-2215",2,2280,1795,2570,2144.0,1420.0,2342.0,1238.0,1850.0,169800,"JN-2215"],["JN-2515",2,2612,1795,2570,2476.0,1420.0,2297.0,1460.0,1850.0,190900,"JN-2515"],["JN-2219",2,2280,2127,2570,2144.0,1752.0,2325.0,1238.0,1850.0,202200,"JN-2219"],["JN-2519",2,2612,2127,2570,2476.0,1752.0,2280.0,1460.0,1850.0,225400,"JN-2519"],["JN-2919",2,2980,2127,2570,2844.0,1752.0,2280.0,1542.0,1850.0,250200,"JN-2919"],["JN-3219",2,3312,2127,2570,3176.0,1752.0,2280.0,1772.0,1850.0,290800,"JN-3219"],["JN-2222",2,2280,2495,2570,2144.0,2120.0,2328.0,1238.0,1850.0,214100,"JN-2222"],["JN-2522",2,2612,2495,2570,2476.0,2120.0,2283.0,1460.0,1850.0,244800,"JN-2522"],["JN-2922",2,2980,2495,2570,2844.0,2120.0,2283.0,1542.0,1850.0,278200,"JN-2922"],["JN-3222",2,3312,2495,2570,3176.0,2120.0,2283.0,1772.0,1850.0,306900,"JN-3222"],["JN-2926",2,2980,2827,2570,2844.0,2452.0,2280.0,1542.0,1850.0,297600,"JN-2926"],["JN-3226",2,3312,2827,2570,3176.0,2452.0,2280.0,1772.0,1850.0,346700,"JN-3226"],["JN-2929",2,2980,3195,2570,2844.0,2820.0,2276.0,1542.0,1850.0,338200,"JN-2929"],["JN-3229",2,3312,3195,2570,3176.0,2820.0,2276.0,1772.0,1850.0,402700,"JN-3229"],["JN-4419",2,4495,2127,2570,4359.0,1752.0,2325.0,1238.0,1850.0,371600,"JN-4419"],["JN-5019",2,5159,2127,2570,5023.0,1752.0,2280.0,1460.0,1850.0,418700,"JN-5019"],["JN-4422",2,4495,2495,2570,4359.0,2120.0,2328.0,1238.0,1850.0,388700,"JN-4422"],["JN-5022",2,5159,2495,2570,5023.0,2120.0,2283.0,1460.0,1850.0,448000,"JN-5022"],["JN-5822",2,5895,2495,2570,5759.0,2120.0,2283.0,1542.0,1850.0,503900,"JN-5822"],["JN-4426",2,4495,2827,2570,4359.0,2452.0,2325.0,1238.0,1850.0,439800,"JN-4426"],["JN-5026",2,5159,2827,2570,5023.0,2452.0,2280.0,1460.0,1850.0,501100,"JN-5026"],["JN-5826",2,5895,2827,2570,5759.0,2452.0,2280.0,1542.0,1850.0,564600,"JN-5826"],["JN-5029",2,5159,3195,2570,5023.0,2820.0,2276.0,1460.0,1850.0,529800,"JN-5029"],["JN-5829",2,5895,3195,2570,5759.0,2820.0,2276.0,1542.0,1850.0,613000,"JN-5829"],["JNA-2215",2,2280,1795,2570,2144.0,1420.0,2342.0,1238.0,1850.0,181700,"JNA-2215"],["JNA-2515",2,2612,1795,2570,2476.0,1420.0,2297.0,1460.0,1850.0,203000,"JNA-2515"],["JNA-2219",2,2280,2127,2570,2144.0,1752.0,2325.0,1238.0,1850.0,214300,"JNA-2219"],["JNA-2519",2,2612,2127,2570,2476.0,1752.0,2280.0,1460.0,1850.0,238300,"JNA-2519"],["JNA-2919",2,2980,2127,2570,2844.0,1752.0,2280.0,1542.0,1850.0,263600,"JNA-2919"],["JNA-2222",2,2280,2495,2570,2144.0,2120.0,2328.0,1238.0,1850.0,227700,"JNA-2222"],["JNA-2522",2,2612,2495,2570,2476.0,2120.0,2283.0,1460.0,1850.0,258900,"JNA-2522"],["JNA-2922",2,2980,2495,2570,2844.0,2120.0,2276.0,1542.0,1850.0,291600,"JNA-2922"],["JNA-2926",2,2980,2827,2570,2844.0,2452.0,2276.0,1542.0,1850.0,313500,"JNA-2926"],["JNA-2929",2,2980,3195,2570,2844.0,2820.0,2276.0,1542.0,1850.0,354100,"JNA-2929"],["JNA-4419",2,4495,2127,2570,4359.0,1752.0,2325.0,1238.0,1850.0,413790,"JNA-4419"],["JNA-5019",2,5159,2127,2570,5023.0,1752.0,2280.0,1460.0,1850.0,463390,"JNA-5019"],["JNA-4422",2,4495,2495,2570,4359.0,2120.0,2328.0,1238.0,1850.0,430490,"JNA-4422"],["JNA-5022",2,5159,2495,2570,5023.0,2120.0,2283.0,1460.0,1850.0,492190,"JNA-5022"],["JNA-5822",2,5895,2495,2570,5759.0,2120.0,2283.0,1542.0,1850.0,553890,"JNA-5822"],["JNA-4426",2,4495,2827,2570,4359.0,2452.0,2325.0,1238.0,1850.0,480790,"JNA-4426"],["JNA-5026",2,5159,2827,2570,5023.0,2452.0,2280.0,1460.0,1850.0,544490,"JNA-5026"],["JNA-5826",2,5895,2827,2570,5759.0,2452.0,2280.0,1542.0,1850.0,613600,"JNA-5826"],["JNA-5029",2,5159,3195,2570,5023.0,2820.0,2276.0,1460.0,1850.0,572700,"JNA-5029"],["JNA-5829",2,5895,3195,2570,5759.0,2820.0,2276.0,1542.0,1850.0,661190,"JNA-5829"],["LSN-1808",3,2078,900,2212,1778.0,746.0,2067.0,766.0,1770.0,108500,"LSN-1808"],["LSN-1815",3,2078,1600,2212,1778.0,1446.0,2067.0,766.0,1770.0,139300,"LSN-1815"],["LSN-2215",3,2446,1600,2251,2146.0,1446.0,2106.0,950.0,1770.0,152500,"LSN-2215"],["MJX-094A",4,920,448,903,895.0,315.0,777.0,372.0,754.0,41000,"MJX-094A"],["MJX-094B",4,920,448,1103,895.0,315.0,977.0,372.0,954.0,43100,"MJX-094B"],["MJX-094D",4,920,448,1603,895.0,315.0,1477.0,372.0,1454.0,46600,"MJX-094D"],["MJX-095A",4,920,548,903,895.0,415.0,777.0,372.0,754.0,43200,"MJX-095A"],["MJX-095B",4,920,548,1103,895.0,415.0,977.0,372.0,954.0,43859,"MJX-095B"],["MJX-095C",4,920,548,1303,895.0,415.0,1177.0,372.0,1154.0,46600,"MJX-095C"],["MJX-096C",4,920,648,1303,840.0,515.0,1177.0,372.0,1154.0,47971,"MJX-096C"],["MJX-096D",4,920,648,1603,840.0,515.0,1477.0,372.0,1454.0,53453,"MJX-096D"],["MJX-097C",4,920,788,1303,840.0,655.0,1177.0,372.0,1154.0,53453,"MJX-097C"],["MJX-097D",4,920,788,1603,840.0,655.0,1477.0,372.0,1454.0,58936,"MJX-097D"],["MJX-097E",4,920,788,1903,840.0,655.0,1777.0,372.0,1754.0,64418,"MJX-097E"],["MJX-114A",4,1120,448,903,1095.0,315.0,777.0,472.0,754.0,44545,"MJX-114A"],["MJX-114B",4,1120,448,1103,1095.0,315.0,977.0,472.0,954.0,45230,"MJX-114B"],["MJX-114D",4,1120,448,1603,1095.0,315.0,1477.0,472.0,1454.0,52083,"MJX-114D"],["MJX-115A",4,1120,548,903,1095.0,415.0,777.0,472.0,754.0,45230,"MJX-115A"],["MJX-115B",4,1120,548,1103,1095.0,415.0,977.0,472.0,954.0,45915,"MJX-115B"],["MJX-115C",4,1120,548,1303,1095.0,415.0,1177.0,472.0,1154.0,49342,"MJX-115C"],["MJX-115D",4,1120,548,1603,1095.0,415.0,1477.0,472.0,1454.0,52768,"MJX-115D"],["MJX-115E",4,1120,548,1903,1095.0,415.0,1777.0,472.0,1754.0,59621,"MJX-115E"],["MJX-116C",4,1120,648,1303,1040.0,515.0,1177.0,472.0,1154.0,52768,"MJX-116C"],["MJX-116D",4,1120,648,1603,1040.0,515.0,1477.0,472.0,1454.0,58251,"MJX-116D"],["MJX-116E",4,1120,648,1903,1040.0,515.0,1777.0,472.0,1754.0,64418,"MJX-116E"],["MJX-117B",4,1120,788,1103,1040.0,655.0,977.0,472.0,954.0,54139,"MJX-117B"],["MJX-117C",4,1120,788,1303,1040.0,655.0,1177.0,472.0,1154.0,57565,"MJX-117C"],["MJX-117D",4,1120,788,1603,1040.0,655.0,1477.0,472.0,1454.0,61677,"MJX-117D"],["MJX-117E",4,1120,788,1903,1040.0,655.0,1777.0,472.0,1754.0,69901,"MJX-117E"],["MJX-119D",4,1120,938,1603,1040.0,805.0,1477.0,472.0,1454.0,70586,"MJX-119D"],["MJX-119E",4,1120,938,1903,1040.0,805.0,1777.0,472.0,1754.0,78810,"MJX-119E"],["MJX-134A",4,1340,448,903,1315.0,315.0,777.0,582.0,754.0,48000,"MJX-134A"],["MJX-134B",4,1340,448,1103,1315.0,315.0,977.0,582.0,954.0,48656,"MJX-134B"],["MJX-134D",4,1340,448,1603,1315.0,315.0,1477.0,582.0,1454.0,57565,"MJX-134D"],["MJX-135A",4,1340,548,903,1315.0,415.0,777.0,582.0,754.0,48656,"MJX-135A"],["MJX-135B",4,1340,548,1103,1315.0,415.0,977.0,582.0,954.0,49342,"MJX-135B"],["MJX-135C",4,1340,548,1303,1315.0,415.0,1177.0,582.0,1154.0,52768,"MJX-135C"],["MJX-135D",4,1340,548,1603,1315.0,415.0,1477.0,582.0,1454.0,59621,"MJX-135D"],["MJX-135E",4,1340,548,1903,1315.0,415.0,1777.0,582.0,1754.0,66474,"MJX-135E"],["MJX-136C",4,1340,648,1303,1260.0,515.0,1177.0,582.0,1154.0,58251,"MJX-136C"],["MJX-136D",4,1340,648,1603,1260.0,515.0,1477.0,582.0,1454.0,65789,"MJX-136D"],["MJX-136E",4,1340,648,1903,1260.0,515.0,1777.0,582.0,1754.0,71957,"MJX-136E"],["MJX-137B",4,1340,788,1103,1260.0,655.0,977.0,582.0,954.0,59621,"MJX-137B"],["MJX-137C",4,1340,788,1303,1260.0,655.0,1177.0,582.0,1154.0,63048,"MJX-137C"],["MJX-137D",4,1340,788,1603,1260.0,655.0,1477.0,582.0,1454.0,69901,"MJX-137D"],["MJX-137E",4,1340,788,1903,1260.0,655.0,1777.0,582.0,1754.0,74012,"MJX-137E"],["MJX-139D",4,1340,938,1603,1260.0,805.0,1477.0,582.0,1454.0,76100,"MJX-139D"],["MJX-139E",4,1340,938,1903,1260.0,805.0,1777.0,582.0,1754.0,82236,"MJX-139E"],["MJX-155A",4,1540,548,903,1515.0,415.0,777.0,682.0,754.0,54139,"MJX-155A"],["MJX-155B",4,1540,548,1103,1515.0,415.0,977.0,682.0,954.0,54824,"MJX-155B"],["MJX-155C",4,1540,548,1303,1515.0,415.0,1177.0,682.0,1154.0,58936,"MJX-155C"],["MJX-155D",4,1540,548,1603,1515.0,415.0,1477.0,682.0,1454.0,64418,"MJX-155D"],["MJX-155E",4,1540,548,1903,1515.0,415.0,1777.0,682.0,1754.0,71957,"MJX-155E"],["MJX-156C",4,1540,648,1303,1460.0,515.0,1177.0,682.0,1154.0,63733,"MJX-156C"],["MJX-156D",4,1540,648,1603,1460.0,515.0,1477.0,682.0,1454.0,69901,"MJX-156D"],["MJX-156E",4,1540,648,1903,1460.0,515.0,1777.0,682.0,1754.0,78124,"MJX-156E"],["MJX-157B",4,1540,788,1103,1460.0,655.0,977.0,682.0,954.0,65104,"MJX-157B"],["MJX-157C",4,1540,788,1303,1460.0,655.0,1177.0,682.0,1154.0,69901,"MJX-157C"],["MJX-157D",4,1540,788,1603,1460.0,655.0,1477.0,682.0,1454.0,76068,"MJX-157D"],["MJX-157E",4,1540,788,1903,1460.0,655.0,1777.0,682.0,1754.0,81551,"MJX-157E"],["MJX-159D",4,1540,938,1603,1460.0,805.0,1477.0,682.0,1454.0,82280,"MJX-159D"],["MJX-159E",4,1540,938,1903,1460.0,805.0,1777.0,682.0,1754.0,87450,"MJX-159E"],["MJX-175B",4,1760,548,1103,1735.0,415.0,977.0,792.0,954.0,59621,"MJX-175B"],["MJX-175C",4,1760,548,1303,1735.0,415.0,1177.0,792.0,1154.0,64418,"MJX-175C"],["MJX-175D",4,1760,548,1603,1735.0,415.0,1477.0,792.0,1454.0,71957,"MJX-175D"],["MJX-175E",4,1760,548,1903,1735.0,415.0,1777.0,792.0,1754.0,78810,"MJX-175E"],["MJX-176C",4,1760,648,1303,1680.0,515.0,1177.0,792.0,1154.0,69901,"MJX-176C"],["MJX-176D",4,1760,648,1603,1680.0,515.0,1477.0,792.0,1454.0,76068,"MJX-176D"],["MJX-176E",4,1760,648,1903,1680.0,515.0,1777.0,792.0,1754.0,84292,"MJX-176E"],["MJX-177C",4,1760,788,1303,1680.0,655.0,1177.0,792.0,1154.0,73327,"MJX-177C"],["MJX-177D",4,1760,788,1603,1680.0,655.0,1477.0,792.0,1454.0,80865,"MJX-177D"],["MJX-177E",4,1760,788,1903,1680.0,655.0,1777.0,792.0,1754.0,87033,"MJX-177E"],["MJX-179D",4,1760,938,1603,1680.0,805.0,1477.0,792.0,1454.0,89774,"MJX-179D"],["MJX-179E",4,1760,938,1903,1680.0,805.0,1777.0,792.0,1754.0,96580,"MJX-179E"],["MJX-195C",4,1960,548,1303,1935.0,415.0,1177.0,852.0,1154.0,76754,"MJX-195C"],["MJX-195D",4,1960,548,1603,1935.0,415.0,1477.0,852.0,1454.0,80865,"MJX-195D"],["MJX-195E",4,1960,548,1903,1935.0,415.0,1777.0,852.0,1754.0,90460,"MJX-195E"],["MJX-196C",4,1960,648,1303,1880.0,515.0,1177.0,852.0,1154.0,80865,"MJX-196C"],["MJX-196D",4,1960,648,1603,1880.0,515.0,1477.0,852.0,1454.0,87033,"MJX-196D"],["MJX-196E",4,1960,648,1903,1880.0,515.0,1777.0,852.0,1754.0,93201,"MJX-196E"],["MJX-197C",4,1960,788,1303,1880.0,655.0,1177.0,852.0,1154.0,87033,"MJX-197C"],["MJX-197D",4,1960,788,1603,1880.0,655.0,1477.0,852.0,1454.0,89774,"MJX-197D"],["MJX-197E",4,1960,788,1903,1880.0,655.0,1777.0,852.0,1754.0,99369,"MJX-197E"],["MJX-199D",4,1960,938,1603,1880.0,805.0,1477.0,852.0,1454.0,94050,"MJX-199D"],["MJX-199E",4,1960,938,1903,1880.0,805.0,1777.0,852.0,1754.0,104500,"MJX-199E"],["MJX-216D",4,2180,648,1603,2100.0,515.0,1477.0,962.0,1454.0,97313,"MJX-216D"],["MJX-216E",4,2180,648,1903,2100.0,515.0,1777.0,962.0,1754.0,100054,"MJX-216E"],["MJX-217D",4,2180,788,1603,2100.0,655.0,1477.0,962.0,1454.0,100054,"MJX-217D"],["MJX-217E",4,2180,788,1903,2100.0,655.0,1777.0,962.0,1754.0,105536,"MJX-217E"],["MJX-219D",4,2180,938,1603,2100.0,805.0,1477.0,962.0,1454.0,105600,"MJX-219D"],["MJX-219E",4,2180,938,1903,2100.0,805.0,1777.0,962.0,1754.0,114400,"MJX-219E"],["FS-1409S",5,1480,1130,2085,1313.0,807.0,1872.0,675.0,1770.0,115800,"FS-1409S"],["FS-1414S",5,1480,1550,2085,1313.0,1227.0,1844.0,675.0,1770.0,130550,"FS-1414S"],["FS-1415S",5,1480,1710,2085,1313.0,1387.0,1844.0,675.0,1770.0,136950,"FS-1415S"],["FS-1418S",5,1480,1970,2085,1313.0,1647.0,1828.0,675.0,1770.0,150450,"FS-1418S"],["FS-1422S",5,1480,2390,2085,1313.0,2067.0,1828.0,675.0,1770.0,167450,"FS-1422S"],["FS-1426S",5,1480,2810,2085,1313.0,2487.0,1819.0,675.0,1770.0,188750,"FS-1426S"],["FS-1509S",5,1640,1130,2085,1473.0,807.0,1872.0,795.0,1770.0,115130,"FS-1509S"],["FS-1514S",5,1640,1550,2085,1473.0,1227.0,1844.0,795.0,1770.0,138501,"FS-1514S"],["FS-1515S",5,1640,1710,2085,1473.0,1387.0,1844.0,795.0,1770.0,146150,"FS-1515S"],["FS-1518S",5,1640,1970,2085,1473.0,1647.0,1828.0,795.0,1770.0,156850,"FS-1518S"],["FS-1522S",5,1640,2390,2085,1473.0,2067.0,1828.0,795.0,1770.0,173850,"FS-1522S"],["FS-1526S",5,1640,2810,2085,1473.0,2487.0,1819.0,795.0,1770.0,200850,"FS-1526S"],["FS-1809S",5,1900,1130,2085,1733.0,807.0,1872.0,954.0,1770.0,125070,"FS-1809S"],["FS-1814S",5,1900,1550,2085,1733.0,1227.0,1844.0,954.0,1770.0,141801,"FS-1814S"],["FS-1814H",5,1900,1550,2385,1733.0,1227.0,2144.0,954.0,2070.0,167883,"FS-1814H"],["FS-1815S",5,1900,1710,2085,1733.0,1387.0,1844.0,954.0,1770.0,153250,"FS-1815S"],["FS-1815H",5,1900,1710,2385,1733.0,1387.0,2144.0,954.0,2070.0,177442,"FS-1815H"],["FS-1818S",5,1900,1970,2085,1733.0,1647.0,1828.0,954.0,1770.0,168566,"FS-1818S"],["FS-1818H",5,1900,1970,2385,1733.0,1647.0,2128.0,954.0,2070.0,202704,"FS-1818H"],["FS-1822S",5,1900,2390,2085,1733.0,2067.0,1828.0,954.0,1770.0,191780,"FS-1822S"],["FS-1822H",5,1900,2390,2385,1733.0,2067.0,2128.0,954.0,2070.0,220456,"FS-1822H"],["FS-1826S",5,1900,2810,2085,1733.0,2487.0,1819.0,954.0,1770.0,223187,"FS-1826S"],["FS-1826H",5,1900,2810,2385,1733.0,2487.0,2119.0,954.0,2070.0,247766,"FS-1826H"],["FS-2209S",5,2320,1130,2085,2153.0,807.0,1872.0,1248.0,1770.0,143200,"FS-2209S"],["FS-2214S",5,2320,1550,2085,2153.0,1227.0,1844.0,1248.0,1770.0,152499,"FS-2214S"],["FS-2214H",5,2320,1550,2385,2153.0,1227.0,2144.0,1248.0,2070.0,184269,"FS-2214H"],["FS-2215S",5,2320,1710,2085,2153.0,1387.0,1844.0,1248.0,1770.0,161040,"FS-2215S"],["FS-2215H",5,2320,1710,2385,2153.0,1387.0,2144.0,1248.0,2070.0,192463,"FS-2215H"],["FS-2218S",5,2320,1970,2085,2153.0,1647.0,1828.0,1248.0,1770.0,180172,"FS-2218S"],["FS-2218H",5,2320,1970,2385,2153.0,1647.0,2128.0,1248.0,2070.0,206118,"FS-2218H"],["FS-2222S",5,2320,2390,2085,2153.0,2067.0,1828.0,1248.0,1770.0,218550,"FS-2222S"],["FS-2222H",5,2320,2390,2385,2153.0,2067.0,2128.0,1248.0,2070.0,239573,"FS-2222H"],["FS-2226S",5,2320,2810,2085,2153.0,2487.0,1819.0,1248.0,1770.0,247650,"FS-2226S"],["FS-2226H",5,2320,2810,2385,2153.0,2487.0,2119.0,1248.0,2070.0,262104,"FS-2226H"],["FS-2230S",5,2320,3230,2085,2153.0,2907.0,1819.0,1248.0,1770.0,268950,"FS-2230S"],["FS-2230H",5,2320,3230,2385,2153.0,2907.0,2119.0,1248.0,2070.0,284635,"FS-2230H"],["FS-2609S",5,2740,1130,2085,2573.0,842.0,1872.0,1143.0,1770.0,158100,"FS-2609S"],["FS-2614S",5,2740,1550,2085,2573.0,1262.0,1844.0,1143.0,1770.0,179488,"FS-2614S"],["FS-2614H",5,2740,1550,2385,2573.0,1262.0,2144.0,1143.0,2070.0,207483,"FS-2614H"],["FS-2615S",5,2740,1710,2085,2573.0,1422.0,1844.0,1143.0,1770.0,189450,"FS-2615S"],["FS-2615H",5,2740,1710,2385,2573.0,1422.0,2144.0,1143.0,2070.0,216450,"FS-2615H"],["FS-2618S",5,2740,1970,2085,2573.0,1682.0,1828.0,1143.0,1770.0,210729,"FS-2618S"],["FS-2618H",5,2740,1970,2385,2573.0,1682.0,2128.0,1143.0,2070.0,236159,"FS-2618H"],["FS-2622S",5,2740,2390,2085,2573.0,2102.0,1828.0,1143.0,1770.0,246250,"FS-2622S"],["FS-2622H",5,2740,2390,2385,2573.0,2102.0,2128.0,1143.0,2070.0,276050,"FS-2622H"],["FS-2626S",5,2740,2810,2085,2573.0,2522.0,1819.0,1143.0,1770.0,271850,"FS-2626S"],["FS-2626H",5,2740,2810,2385,2573.0,2522.0,2119.0,1143.0,2070.0,300250,"FS-2626H"],["FS-2630S",5,2740,3230,2085,2573.0,2942.0,1819.0,1143.0,1770.0,298050,"FS-2630S"],["FS-2630H",5,2740,3230,2385,2573.0,2942.0,2119.0,1143.0,2070.0,324350,"FS-2630H"],["FS-3009S",5,3160,1130,2085,2993.0,842.0,1872.0,1353.0,1770.0,179700,"FS-3009S"],["FS-3014S",5,3160,1550,2085,2993.0,1262.0,1814.0,1353.0,1770.0,214350,"FS-3014S"],["FS-3015S",5,3160,1710,2085,2993.0,1422.0,1814.0,1353.0,1770.0,222850,"FS-3015S"],["FS-3018S",5,3160,1970,2085,2993.0,1682.0,1798.0,1353.0,1770.0,239573,"FS-3018S"],["FS-3018H",5,3160,1970,2385,2993.0,1682.0,2098.0,1353.0,2070.0,276750,"FS-3018H"],["FS-3022S",5,3160,2390,2085,2993.0,2102.0,1798.0,1353.0,1770.0,273950,"FS-3022S"],["FS-3022H",5,3160,2390,2385,2993.0,2102.0,2098.0,1353.0,2070.0,305118,"FS-3022H"],["FS-3026S",5,3160,2810,2085,2993.0,2522.0,1789.0,1353.0,1770.0,312250,"FS-3026S"],["FS-3026H",5,3160,2810,2385,2993.0,2522.0,2089.0,1353.0,2070.0,334350,"FS-3026H"],["FS-3030S",5,3160,3230,2085,2993.0,2942.0,1789.0,1353.0,1770.0,347750,"FS-3030S"],["FS-3030H",5,3160,3230,2385,2993.0,2942.0,2089.0,1353.0,2070.0,377650,"FS-3030H"],["FS-3518S",5,3580,1970,2085,3413.0,1724.0,1798.0,1236.0,1723.0,276750,"FS-3518S"],["FS-3518H",5,3580,1970,2385,3413.0,1724.0,2098.0,1236.0,2023.0,308050,"FS-3518H"],["FS-3522S",5,3580,2390,2085,3413.0,2144.0,1798.0,1236.0,1723.0,305950,"FS-3522S"],["FS-3522H",5,3580,2390,2385,3413.0,2144.0,2098.0,1236.0,2023.0,344950,"FS-3522H"],["FS-3526S",5,3580,2810,2085,3413.0,2564.0,1789.0,1236.0,1723.0,352750,"FS-3526S"],["FS-3526H",5,3580,2810,2385,3413.0,2564.0,2089.0,1236.0,2023.0,388950,"FS-3526H"],["FS-3618H",5,3690,1970,2385,3523.0,1717.0,2128.0,954.0,2023.0,344950,"FS-3618H"],["FS-3622H",5,3690,2390,2385,3523.0,2137.0,2128.0,954.0,2023.0,376150,"FS-3622H"],["FS-3626H",5,3690,2810,2385,3523.0,2557.0,2119.0,954.0,2023.0,406697,"FS-3626H"],["FS-4418H",5,4530,1970,2385,4363.0,1717.0,2128.0,1236.0,2023.0,392550,"FS-4418H"],["FS-4422H",5,4530,2390,2385,4363.0,2137.0,2128.0,1236.0,2023.0,419669,"FS-4422H"],["FS-5218H",5,5370,1970,2385,5203.0,1717.0,2128.0,1236.0,2023.0,436738,"FS-5218H"],["FB-3630H",6,3690,3230,2385,3523.0,2977.0,2119.0,954.0,2023.0,432050,"FB-3630H"],["FB-4426H",6,4530,2810,2385,4363.0,2557.0,2119.0,1236.0,2023.0,455650,"FB-4426H"],["FB-4430H",6,4530,3230,2385,4363.0,2977.0,2119.0,1236.0,2023.0,492800,"FB-4430H"],["FB-4435H",6,4530,3650,2385,4363.0,3397.0,2114.0,1236.0,2023.0,540650,"FB-4435H"],["FB-5222H",6,5370,2390,2385,5203.0,2137.0,2128.0,1236.0,2023.0,464950,"FB-5222H"],["FB-5226H",6,5370,2810,2385,5203.0,2557.0,2119.0,1236.0,2023.0,513550,"FB-5226H"],["FB-5230H",6,5370,3230,2385,5203.0,2977.0,2119.0,1236.0,2023.0,557800,"FB-5230H"],["FB-5235H",6,5370,3650,2385,5203.0,3397.0,2114.0,1236.0,2023.0,609950,"FB-5235H"],["FB-6122H",6,6210,2390,2385,6043.0,2137.0,2098.0,1236.0,2023.0,534250,"FB-6122H"],["FB-6126H",6,6210,2810,2385,6043.0,2557.0,2089.0,1236.0,2023.0,597850,"FB-6126H"],["FB-6130H",6,6210,3230,2385,6043.0,2977.0,2089.0,1236.0,2023.0,655650,"FB-6130H"],["FB-6135H",6,6210,3650,2385,6043.0,3397.0,2084.0,1236.0,2023.0,719950,"FB-6135H"],["FB-6926H",6,7050,2810,2385,6883.0,2557.0,2089.0,1236.0,2023.0,659250,"FB-6926H"],["FB-6930H",6,7050,3230,2385,6883.0,2977.0,2089.0,1236.0,2023.0,719250,"FB-6930H"],["FB-6935H",6,7050,3650,2385,6883.0,3397.0,2084.0,1236.0,2023.0,791292,"FB-6935H"],["FT-2636H",7,2810,3690,2385,2557.0,3523.0,2119.0,954.0,2023.0,399450,"FT-2636H"],["FT-2644H",7,2810,4530,2385,2557.0,4363.0,2119.0,954.0,2023.0,474700,"FT-2644H"],["FT-3036H",7,3230,3690,2385,2977.0,3523.0,2119.0,954.0,2023.0,450850,"FT-3036H"],["FT-3044H",7,3230,4530,2385,2977.0,4363.0,2119.0,954.0,2023.0,513500,"FT-3044H"],["FT-3052H",7,3230,5370,2385,2977.0,5203.0,2119.0,954.0,2023.0,581300,"FT-3052H"],["FT-3061H",7,3230,6210,2385,2977.0,6043.0,2089.0,954.0,2023.0,683400,"FT-3061H"],["NDE-1815H",8,1912,1795,2110,1776.0,1420.0,1882.0,1618.0,1590.0,210000,"NDE-1815H"],["NDE-2215H",8,2280,1795,2110,2144.0,1420.0,1882.0,1986.0,1590.0,222700,"NDE-2215H"],["NDE-1819H",8,1912,2127,2110,1776.0,1752.0,1865.0,1618.0,1590.0,232800,"NDE-1819H"],["NDE-2219H",8,2280,2127,2110,2144.0,1752.0,1865.0,1986.0,1590.0,250900,"NDE-2219H"],["NDE-2519H",8,2612,2127,2110,2476.0,1752.0,1820.0,2318.0,1590.0,271700,"NDE-2519H"],["NDE-1822H",8,1912,2495,2110,1776.0,2120.0,1868.0,1618.0,1590.0,245500,"NDE-1822H"],["NDE-2222H",8,2280,2495,2110,2144.0,2120.0,1868.0,1986.0,1590.0,273700,"NDE-2222H"],["NDE-2522H",8,2612,2495,2110,2476.0,2120.0,1823.0,2318.0,1590.0,301200,"NDE-2522H"],["NDE-2922H",8,2980,2495,2110,2844.0,2120.0,1823.0,2686.0,1590.0,318700,"NDE-2922H"],["NDE-2526H",8,2612,2827,2110,2476.0,2452.0,1820.0,2318.0,1590.0,322000,"NDE-2526H"],["NDE-2926H",8,2980,2827,2110,2844.0,2452.0,1820.0,2686.0,1590.0,348200,"NDE-2926H"],["NDE-2929H",8,2980,3195,2110,2844.0,2820.0,1816.0,2686.0,1590.0,379100,"NDE-2929H"],["WS-1819H",9,1912,2127,2570,1776.0,1752.0,2372.0,1618.0,2105.0,210600,"WS-1819H"],["WS-2219H",9,2280,2127,2570,2144.0,1752.0,2372.0,1986.0,2105.0,222100,"WS-2219H"],["WS-2519H",9,2612,2127,2570,2476.0,1752.0,2327.0,2318.0,2105.0,244900,"WS-2519H"],["WS-2919H",9,2980,2127,2570,2844.0,1752.0,2327.0,2686.0,2105.0,267000,"WS-2919H"],["WS-1822H",9,1912,2495,2570,1776.0,2120.0,2375.0,1618.0,2105.0,226100,"WS-1822H"],["WS-2222H",9,2280,2495,2570,2144.0,2120.0,2375.0,1986.0,2105.0,234100,"WS-2222H"],["WS-2522H",9,2612,2495,2570,2476.0,2120.0,2330.0,2318.0,2105.0,256300,"WS-2522H"],["WS-2922H",9,2980,2495,2570,2844.0,2120.0,2330.0,2686.0,2105.0,292500,"WS-2922H"],["WS-1826H",9,1912,2827,2570,1776.0,2452.0,2372.0,1618.0,2105.0,244900,"WS-1826H"],["WS-2226H",9,2280,2827,2570,2144.0,2452.0,2372.0,1986.0,2105.0,253600,"WS-2226H"],["WS-2526H",9,2612,2827,2570,2476.0,2452.0,2327.0,2318.0,2105.0,287800,"WS-2526H"],["WS-2926H",9,2980,2827,2570,2844.0,2452.0,2327.0,2686.0,2105.0,294500,"WS-2926H"],["WS-1829H",9,1912,3195,2570,1776.0,2820.0,2368.0,1618.0,2105.0,254300,"WS-1829H"],["WS-2229H",9,2280,3195,2570,2144.0,2820.0,2368.0,1986.0,2105.0,267000,"WS-2229H"],["WS-2529H",9,2612,3195,2570,2476.0,2820.0,2323.0,2318.0,2105.0,299200,"WS-2529H"],["WS-2929H",9,2980,3195,2570,2844.0,2820.0,2323.0,2686.0,2105.0,311300,"WS-2929H"],["WSB-2226H",9,2280,2827,2110,2144.0,2452.0,1912.0,1986.0,1645.0,225400,"WSB-2226H"],["WSB-2526H",9,2612,2827,2110,2476.0,2452.0,1867.0,2318.0,1645.0,242900,"WSB-2526H"],["WSB-2926H",9,2980,2827,2110,2844.0,2452.0,1867.0,2686.0,1645.0,254300,"WSB-2926H"],["WSB-2229H",9,2280,3195,2110,2144.0,2820.0,1908.0,1986.0,1645.0,235500,"WSB-2229H"],["WSB-2529H",9,2612,3195,2110,2476.0,2820.0,1863.0,2318.0,1645.0,259600,"WSB-2529H"],["WSB-2929H",9,2980,3195,2110,2844.0,2820.0,1863.0,2686.0,1645.0,277700,"WSB-2929H"],["FF-2214HD",10,2320,1550,2385,2053.0,1206.0,2206.0,1964.0,1948.0,204000,"FF-2214HD"],["FF-2214HY",10,2320,1550,2385,2153.0,1248.0,2144.0,1964.0,1886.0,244700,"FF-2214HY"],["FF-2218HD",10,2320,1970,2385,2053.0,1626.0,2190.0,1964.0,1948.0,219700,"FF-2218HD"],["FF-2218HY",10,2320,1970,2385,2153.0,1668.0,2128.0,1964.0,1886.0,268301,"FF-2218HY"],["FF-2618HD",10,2740,1970,2385,2473.0,1626.0,2190.0,2384.0,1948.0,242600,"FF-2618HD"],["FF-2618HY",10,2740,1970,2385,2573.0,1668.0,2128.0,2384.0,1886.0,299600,"FF-2618HY"],["FF-2622HD",10,2740,2390,2385,2473.0,2046.0,2190.0,2384.0,1948.0,262500,"FF-2622HD"],["FF-2622HY",10,2740,2390,2385,2573.0,2088.0,2128.0,2384.0,1886.0,326100,"FF-2622HY"],["FF-2626HD",10,2740,2810,2385,2473.0,2466.0,2181.0,2384.0,1948.0,280401,"FF-2626HD"],["FF-2626HY",10,2740,2810,2385,2573.0,2508.0,2119.0,2384.0,1886.0,352500,"FF-2626HY"],["FF-2630HD",10,2740,3230,2385,2473.0,2886.0,2181.0,2384.0,1948.0,296800,"FF-2630HD"],["FF-2630HY",10,2740,3230,2385,2573.0,2928.0,2119.0,2384.0,1886.0,379600,"FF-2630HY"],["FF-3026HD",10,3160,2810,2385,2893.0,2466.0,2151.0,2804.0,1948.0,300400,"FF-3026HD"],["FF-3026HY",10,3160,2810,2385,2993.0,2508.0,2089.0,2804.0,1886.0,387400,"FF-3026HY"],["FF-3030HD",10,3160,3230,2385,2893.0,2886.0,2151.0,2804.0,1948.0,319600,"FF-3030HD"],["FF-3030HY",10,3160,3230,2385,2993.0,2928.0,2089.0,2804.0,1886.0,419500,"FF-3030HY"],["FF-3035HD",10,3160,3650,2385,2893.0,3306.0,2146.0,2804.0,1948.0,341800,"FF-3035HD"],["FF-3035HY",10,3160,3650,2385,2993.0,3348.0,2084.0,2804.0,1886.0,449500,"FF-3035HY"],["BJX-065A",11,620,548,903,595.0,456.0,777.0,480.0,735.0,37422,"BJX-065A"],["BJX-095A",11,920,548,903,895.0,456.0,777.0,780.0,735.0,45600,"BJX-095A"],["BJX-115A",11,1120,548,903,1095.0,456.0,777.0,980.0,735.0,49100,"BJX-115A"],["BJX-065C",11,620,548,1303,595.0,456.0,1177.0,480.0,1135.0,38115,"BJX-065C"],["BJX-095C",11,920,548,1303,895.0,456.0,1177.0,780.0,1135.0,46300,"BJX-095C"],["BJX-115C",11,1120,548,1303,1095.0,456.0,1177.0,980.0,1135.0,49800,"BJX-115C"],["BJX-135C",11,1340,548,1303,1315.0,456.0,1177.0,1200.0,1135.0,52600,"BJX-135C"],["BJX-065D",11,620,548,1603,595.0,456.0,1477.0,480.0,1435.0,43500,"BJX-065D"],["BJX-095D",11,920,548,1603,895.0,456.0,1477.0,780.0,1435.0,49800,"BJX-095D"],["BJX-115D",11,1120,548,1603,1095.0,456.0,1477.0,980.0,1435.0,54000,"BJX-115D"],["BJX-135D",11,1340,548,1603,1315.0,456.0,1477.0,1200.0,1435.0,58900,"BJX-135D"],["BJX-067D",11,620,788,1603,540.0,696.0,1477.0,480.0,1435.0,49800,"BJX-067D"],["BJX-097D",11,920,788,1603,840.0,696.0,1477.0,780.0,1435.0,56100,"BJX-097D"],["BJX-117D",11,1120,788,1603,1040.0,696.0,1477.0,980.0,1435.0,61800,"BJX-117D"],["BJX-137D",11,1340,788,1603,1260.0,696.0,1477.0,1200.0,1435.0,67400,"BJX-137D"],["BJX-099D",11,920,938,1603,840.0,846.0,1477.0,780.0,1435.0,59600,"BJX-099D"],["BJX-119D",11,1120,938,1603,1040.0,846.0,1477.0,980.0,1435.0,68101,"BJX-119D"],["BJX-139D",11,1340,938,1603,1260.0,846.0,1477.0,1200.0,1435.0,73000,"BJX-139D"],["BJX-065E",11,620,548,1903,595.0,456.0,1777.0,480.0,1735.0,47700,"BJX-065E"],["BJX-095E",11,920,548,1903,895.0,456.0,1777.0,780.0,1735.0,55400,"BJX-095E"],["BJX-115E",11,1120,548,1903,1095.0,456.0,1777.0,980.0,1735.0,60401,"BJX-115E"],["BJX-135E",11,1340,548,1903,1315.0,456.0,1777.0,1200.0,1735.0,63200,"BJX-135E"],["BJX-067E",11,620,788,1903,540.0,696.0,1777.0,480.0,1735.0,54000,"BJX-067E"],["BJX-097E",11,920,788,1903,840.0,696.0,1777.0,780.0,1735.0,61800,"BJX-097E"],["BJX-117E",11,1120,788,1903,1040.0,696.0,1777.0,980.0,1735.0,67400,"BJX-117E"],["BJX-137E",11,1340,788,1903,1260.0,696.0,1777.0,1200.0,1735.0,73000,"BJX-137E"],["BJX-099E",11,920,938,1903,840.0,846.0,1777.0,780.0,1735.0,66700,"BJX-099E"],["BJX-119E",11,1120,938,1903,1040.0,846.0,1777.0,980.0,1735.0,74400,"BJX-119E"],["BJX-139E",11,1340,938,1903,1260.0,846.0,1777.0,1200.0,1735.0,80700,"BJX-139E"],["KMW-095B",12,920,535,1103,837.0,359.0,970.0,365.0,952.0,72501,"KMW-095B"],["KMW-095C",12,920,535,1303,837.0,359.0,1170.0,365.0,1152.0,75900,"KMW-095C"],["KMW-095D",12,920,535,1603,837.0,359.0,1470.0,365.0,1452.0,81400,"KMW-095D"],["KMW-096B",12,920,635,1103,837.0,459.0,970.0,365.0,952.0,76600,"KMW-096B"],["KMW-096C",12,920,635,1303,837.0,459.0,1170.0,365.0,1152.0,80000,"KMW-096C"],["KMW-096D",12,920,635,1603,837.0,459.0,1470.0,365.0,1452.0,86200,"KMW-096D"],["KMW-096E",12,920,635,1903,837.0,459.0,1770.0,365.0,1752.0,90300,"KMW-096E"],["KMW-097C",12,920,775,1303,761.0,599.0,1170.0,365.0,1152.0,86801,"KMW-097C"],["KMW-097D",12,920,775,1603,761.0,599.0,1470.0,365.0,1452.0,93000,"KMW-097D"],["KMW-097E",12,920,775,1903,761.0,599.0,1770.0,365.0,1752.0,99200,"KMW-097E"],["KMW-115B",12,1120,535,1103,1037.0,359.0,970.0,465.0,952.0,77300,"KMW-115B"],["KMW-115C",12,1120,535,1303,1037.0,359.0,1170.0,465.0,1152.0,80700,"KMW-115C"],["KMW-115D",12,1120,535,1603,1037.0,359.0,1470.0,465.0,1452.0,87500,"KMW-115D"],["KMW-116B",12,1120,635,1103,1037.0,459.0,970.0,465.0,952.0,81400,"KMW-116B"],["KMW-116C",12,1120,635,1303,1037.0,459.0,1170.0,465.0,1152.0,86200,"KMW-116C"],["KMW-116D",12,1120,635,1603,1037.0,459.0,1470.0,465.0,1452.0,92301,"KMW-116D"],["KMW-116E",12,1120,635,1903,1037.0,459.0,1770.0,465.0,1752.0,97801,"KMW-116E"],["KMW-117C",12,1120,775,1303,961.0,599.0,1170.0,465.0,1152.0,94400,"KMW-117C"],["KMW-117D",12,1120,775,1603,961.0,599.0,1470.0,465.0,1452.0,101900,"KMW-117D"],["KMW-117E",12,1120,775,1903,961.0,599.0,1770.0,465.0,1752.0,108700,"KMW-117E"],["KMW-119D",12,1120,975,1603,961.0,799.0,1470.0,465.0,1452.0,108100,"KMW-119D"],["KMW-119E",12,1120,975,1903,961.0,799.0,1770.0,465.0,1752.0,117480,"KMW-119E"],["KMW-135B",12,1340,535,1103,1257.0,359.0,970.0,575.0,952.0,82700,"KMW-135B"],["KMW-135C",12,1340,535,1303,1257.0,359.0,1170.0,575.0,1152.0,86200,"KMW-135C"],["KMW-135D",12,1340,535,1603,1257.0,359.0,1470.0,575.0,1452.0,93000,"KMW-135D"],["KMW-136B",12,1340,635,1103,1257.0,459.0,970.0,575.0,952.0,89600,"KMW-136B"],["KMW-136C",12,1340,635,1303,1257.0,459.0,1170.0,575.0,1152.0,93700,"KMW-136C"],["KMW-136D",12,1340,635,1603,1257.0,459.0,1470.0,575.0,1452.0,101900,"KMW-136D"],["KMW-136E",12,1340,635,1903,1257.0,459.0,1770.0,575.0,1752.0,108700,"KMW-136E"],["KMW-137C",12,1340,775,1303,1181.0,599.0,1170.0,575.0,1152.0,97801,"KMW-137C"],["KMW-137D",12,1340,775,1603,1181.0,599.0,1470.0,575.0,1452.0,108100,"KMW-137D"],["KMW-137E",12,1340,775,1903,1181.0,599.0,1770.0,575.0,1752.0,117480,"KMW-137E"],["KMW-139D",12,1340,975,1603,1181.0,799.0,1470.0,575.0,1452.0,114840,"KMW-139D"],["KMW-139E",12,1340,975,1903,1181.0,799.0,1770.0,575.0,1752.0,129580,"KMW-139E"],["KMW-156B",12,1540,635,1103,1457.0,459.0,970.0,675.0,952.0,96400,"KMW-156B"],["KMW-156C",12,1540,635,1303,1457.0,459.0,1170.0,675.0,1152.0,101900,"KMW-156C"],["KMW-156D",12,1540,635,1603,1457.0,459.0,1470.0,675.0,1452.0,110770,"KMW-156D"],["KMW-156E",12,1540,635,1903,1457.0,459.0,1770.0,675.0,1752.0,115500,"KMW-156E"],["KMW-157C",12,1540,775,1303,1381.0,599.0,1170.0,675.0,1152.0,110770,"KMW-157C"],["KMW-157D",12,1540,775,1603,1381.0,599.0,1470.0,675.0,1452.0,119460,"KMW-157D"],["KMW-157E",12,1540,775,1903,1381.0,599.0,1770.0,675.0,1752.0,127600,"KMW-157E"],["KMW-159D",12,1540,975,1603,1381.0,799.0,1470.0,675.0,1452.0,127600,"KMW-159D"],["KMW-159E",12,1540,975,1903,1381.0,799.0,1770.0,675.0,1752.0,140250,"KMW-159E"],["KMW-176C",12,1760,635,1303,1677.0,459.0,1170.0,785.0,1152.0,111430,"KMW-176C"],["KMW-176D",12,1760,635,1603,1677.0,459.0,1470.0,785.0,1452.0,117480,"KMW-176D"],["KMW-176E",12,1760,635,1903,1677.0,459.0,1770.0,785.0,1752.0,127600,"KMW-176E"],["KMW-177C",12,1760,775,1303,1601.0,599.0,1170.0,785.0,1152.0,115500,"KMW-177C"],["KMW-177D",12,1760,775,1603,1601.0,599.0,1470.0,785.0,1452.0,128260,"KMW-177D"],["KMW-177E",12,1760,775,1903,1601.0,599.0,1770.0,785.0,1752.0,140250,"KMW-177E"],["KMW-179D",12,1760,975,1603,1601.0,799.0,1470.0,785.0,1452.0,138270,"KMW-179D"],["KMW-179E",12,1760,975,1903,1601.0,799.0,1770.0,785.0,1752.0,154330,"KMW-179E"],["KMW-196C",12,1960,635,1303,1877.0,459.0,1170.0,842.0,1152.0,125510,"KMW-196C"],["KMW-196D",12,1960,635,1603,1877.0,459.0,1470.0,842.0,1452.0,138270,"KMW-196D"],["KMW-196E",12,1960,635,1903,1877.0,459.0,1770.0,842.0,1752.0,144980,"KMW-196E"],["KMW-197C",12,1960,775,1303,1801.0,599.0,1170.0,842.0,1152.0,133540,"KMW-197C"],["KMW-197D",12,1960,775,1603,1801.0,599.0,1470.0,842.0,1452.0,145640,"KMW-197D"],["KMW-197E",12,1960,775,1903,1801.0,599.0,1770.0,842.0,1752.0,158400,"KMW-197E"],["KMW-199D",12,1960,975,1603,1801.0,799.0,1470.0,842.0,1452.0,154990,"KMW-199D"],["KMW-199E",12,1960,975,1903,1801.0,799.0,1770.0,842.0,1752.0,169070,"KMW-199E"],["KMW-216E",12,2180,635,1903,2097.0,459.0,1770.0,952.0,1752.0,148280,"KMW-216E"],["KMW-217E",12,2180,775,1903,2021.0,599.0,1770.0,952.0,1752.0,163020,"KMW-217E"],["KMW-219D",12,2180,975,1603,2021.0,799.0,1470.0,952.0,1452.0,158400,"KMW-219D"],["KMW-219E",12,2180,975,1903,2021.0,799.0,1770.0,952.0,1752.0,177100,"KMW-219E"],["FP-1814HD",13,1900,1550,2385,1733.0,1313.0,2083.0,739.0,2040.0,270930,"FP-1814HD"],["FP-1814SD",13,1900,1550,2085,1733.0,1313.0,1783.0,739.0,1740.0,247280,"FP-1814SD"],["FP-1818HD",13,1900,1970,2385,1733.0,1733.0,2083.0,739.0,2040.0,311520,"FP-1818HD"],["FP-1818SD",13,1900,1970,2085,1733.0,1733.0,1783.0,739.0,1740.0,276320,"FP-1818SD"],["FP-2214HD",13,2320,1550,2385,2153.0,1313.0,2083.0,739.0,2040.0,293920,"FP-2214HD"],["FP-2214SD",13,2320,1550,2085,2153.0,1313.0,1783.0,739.0,1740.0,260150,"FP-2214SD"],["FP-2218HD",13,2320,1970,2385,2153.0,1733.0,2083.0,739.0,2040.0,325820,"FP-2218HD"],["FP-2218SD",13,2320,1970,2085,2153.0,1733.0,1783.0,739.0,1740.0,289190,"FP-2218SD"],["FP-2222HD",13,2320,2390,2385,2153.0,2153.0,2083.0,739.0,2040.0,355520,"FP-2222HD"],["FP-2222SD",13,2320,2390,2085,2153.0,2153.0,1783.0,739.0,1740.0,327800,"FP-2222SD"],["FP-2614HD",13,2740,1550,2385,2573.0,1313.0,2083.0,739.0,2040.0,325820,"FP-2614HD"],["FP-2614SD",13,2740,1550,2085,2573.0,1313.0,1783.0,739.0,1740.0,289960,"FP-2614SD"],["FP-2618HD",13,2740,1970,2385,2573.0,1733.0,2083.0,739.0,2040.0,357610,"FP-2618HD"],["FP-2618SD",13,2740,1970,2085,2573.0,1733.0,1783.0,739.0,1740.0,332530,"FP-2618SD"],["FP-2622HD",13,2740,2390,2385,2573.0,2153.0,2083.0,739.0,2040.0,397540,"FP-2622HD"],["FP-2622SD",13,2740,2390,2085,2573.0,2153.0,1783.0,739.0,1740.0,363000,"FP-2622SD"],["FP-3618HD",13,3690,1970,2385,3523.0,1733.0,2083.0,739.0,2040.0,435490,"FP-3618HD"],["FP-3622HD",13,3690,2390,2385,3523.0,2153.0,2083.0,739.0,2040.0,475420,"FP-3622HD"],["FP-3626HD",13,3690,2810,2385,3523.0,2573.0,2083.0,739.0,2040.0,526130,"FP-3626HD"],["FP-4418HD",13,4530,1970,2385,4363.0,1733.0,2083.0,739.0,2040.0,491590,"FP-4418HD"],["FP-4422HD",13,4530,2390,2385,4363.0,2153.0,2083.0,739.0,2040.0,533610,"FP-4422HD"],["FP-4426HD",13,4530,2810,2385,4363.0,2573.0,2083.0,739.0,2040.0,633160,"FP-4426HD"],["FP-5218HD",13,5370,1970,2385,5203.0,1733.0,2083.0,739.0,2040.0,553960,"FP-5218HD"],["FP-5222HD",13,5370,2390,2385,5203.0,2153.0,2083.0,739.0,2040.0,641190,"FP-5222HD"],["FP-5226HD",13,5370,2810,2385,5203.0,2573.0,2083.0,739.0,2040.0,708290,"FP-5226HD"],["SMX-1913H",14,2060,1563,2416,1777.0,1197.0,2100.0,979.0,1997.0,314930,"SMX-1913H"],["SMX-1919H",14,2060,2143,2416,1777.0,1777.0,2100.0,979.0,1997.0,381920,"SMX-1919H"],["SMX-2513H",14,2640,1563,2416,2357.0,1197.0,2100.0,979.0,1997.0,377300,"SMX-2513H"],["SMX-2519H",14,2640,2143,2416,2357.0,1777.0,2100.0,979.0,1997.0,472010,"SMX-2519H"],["SMX-2525H",14,2640,2723,2416,2357.0,2357.0,2100.0,979.0,1997.0,541310,"SMX-2525H"],["SMX-3119H",14,3220,2143,2416,2937.0,1777.0,2100.0,979.0,1997.0,538230,"SMX-3119H"],["SMX-3125H",14,3220,2723,2416,2937.0,2357.0,2100.0,979.0,1997.0,612150,"SMX-3125H"],["SMX-3619H",14,3800,2143,2416,3517.0,1777.0,2100.0,979.0,1997.0,597520,"SMX-3619H"],["SMX-3625H",14,3800,2723,2416,3517.0,2357.0,2100.0,979.0,1997.0,702240,"SMX-3625H"],["SML-1313HGM",15,1480,1563,2416,1197.0,1197.0,2100.0,677.0,1884.0,446320,"SML-1313HGM"],["SML-1913HGM",15,2060,1563,2416,1777.0,1197.0,2100.0,677.0,1884.0,502420,"SML-1913HGM"],["SML-1919HGM",15,2060,2143,2416,1777.0,1777.0,2100.0,677.0,1884.0,575020,"SML-1919HGM"],["SML-2513HGM",15,2640,1563,2416,2357.0,1197.0,2100.0,677.0,1884.0,582450,"SML-2513HGM"],["SML-2519HGM",15,2640,2143,2416,2357.0,1777.0,2100.0,677.0,1884.0,684750,"SML-2519HGM"],["SML-2525HGM",15,2640,2723,2416,2357.0,2357.0,2100.0,677.0,1884.0,759000,"SML-2525HGM"],["SML-1913HK",15,2060,1563,2416,1777.0,1197.0,2100.0,0,1779.0,481800,"SML-1913HK"],["SML-1919HK",15,2060,2143,2416,1777.0,1777.0,2100.0,0,1779.0,562650,"SML-1919HK"],["SML-2513HK",15,2640,1563,2416,2357.0,1197.0,2100.0,0,1779.0,557700,"SML-2513HK"],["SML-2519HK",15,2640,2143,2416,2357.0,1777.0,2100.0,0,1779.0,660000,"SML-2519HK"],["SML-2525HK",15,2640,2723,2416,2357.0,2357.0,2100.0,0,1779.0,742500,"SML-2525HK"],["SML-3119HK",15,3220,2143,2416,2937.0,1777.0,2100.0,0,1779.0,739200,"SML-3119HK"],["SML-3125HK",15,3220,2723,2416,2937.0,2357.0,2100.0,0,1779.0,819220,"SML-3125HK"],["SML-3625HK",15,3800,2723,2416,3517.0,2357.0,2100.0,0,1779.0,916570,"SML-3625HK"],["SML-1313HA",15,1480,1563,2416,1197.0,1197.0,2100.0,677.0,1884.0,445500,"SML-1313HA"],["SML-1913HA",15,2060,1563,2416,1777.0,1197.0,2100.0,677.0,1884.0,498300,"SML-1913HA"],["SML-1919HA",15,2060,2143,2416,1777.0,1777.0,2100.0,677.0,1884.0,570900,"SML-1919HA"],["SML-2513HA",15,2640,1563,2416,2357.0,1197.0,2100.0,677.0,1884.0,565950,"SML-2513HA"],["SML-2519HA",15,2640,2143,2416,2357.0,1777.0,2100.0,677.0,1884.0,668250,"SML-2519HA"],["SML-2525HA",15,2640,2723,2416,2357.0,2357.0,2100.0,677.0,1884.0,742500,"SML-2525HA"],["SML-3119HA",15,3220,2143,2416,2937.0,1777.0,2100.0,677.0,1884.0,739200,"SML-3119HA"],["SML-3125HA",15,3220,2723,2416,2937.0,2357.0,2100.0,677.0,1884.0,819220,"SML-3125HA"],["SML-3619HA",15,3800,2143,2416,3517.0,1777.0,2100.0,677.0,1884.0,803550,"SML-3619HA"],["SML-3625HA",15,3800,2723,2416,3517.0,2357.0,2100.0,677.0,1884.0,919870,"SML-3625HA"],["SML-1913HB",15,2060,1563,2416,1777.0,1197.0,2100.0,0,1779.0,412500,"SML-1913HB"],["SML-1919HB",15,2060,2143,2416,1777.0,1777.0,2100.0,0,1779.0,485100,"SML-1919HB"],["SML-2513HB",15,2640,1563,2416,2357.0,1197.0,2100.0,0,1779.0,480150,"SML-2513HB"],["SML-2519HB",15,2640,2143,2416,2357.0,1777.0,2100.0,0,1779.0,582450,"SML-2519HB"],["SML-2525HB",15,2640,2723,2416,2357.0,2357.0,2100.0,0,1779.0,656700,"SML-2525HB"],["SML-3119HB",15,3220,2143,2416,2937.0,1777.0,2100.0,0,1779.0,653400,"SML-3119HB"],["SML-3125HB",15,3220,2723,2416,2937.0,2357.0,2100.0,0,1779.0,733420,"SML-3125HB"],["SML-3619HB",15,3800,2143,2416,3517.0,1777.0,2100.0,0,1779.0,717750,"SML-3619HB"],["SML-3625HB",15,3800,2723,2416,3517.0,2357.0,2100.0,0,1779.0,830770,"SML-3625HB"],["ESF-0805Y",16,815,537,1114,795.0,406.5,0,578.0,954.5,38690,"ESF-0805Y"],["ESF-0805D",16,815,537,1614,795.0,406.5,0,578.0,1454.5,46400,"ESF-0805D"],["ESF-0805A",16,815,537,1914,795.0,406.5,0,578.0,1754.5,50190,"ESF-0805A"],["ESF-0807Y",16,815,774,1113,795.0,643.5,0,578.0,954.5,46400,"ESF-0807Y"],["ESF-0807D",16,815,774,1613,795.0,643.5,0,578.0,1454.5,51200,"ESF-0807D"],["ESF-0807A",16,815,774,1913,795.0,643.5,0,578.0,1754.5,56001,"ESF-0807A"],["ESF-1005Y",16,1065,537,1114,1045.0,370.0,0,469.0,969.0,54490,"ESF-1005Y"],["ESF-1005G",16,1065,537,1314,1045.0,370.0,0,469.0,1169.0,60300,"ESF-1005G"],["ESF-1005D",16,1065,537,1614,1045.0,370.0,0,469.0,1469.0,65300,"ESF-1005D"],["ESF-1005A",16,1065,537,1914,1045.0,370.0,0,469.0,1769.0,71090,"ESF-1005A"],["ESF-1006Y",16,1065,674,1113,989.0,507.0,0,469.0,969.0,59600,"ESF-1006Y"],["ESF-1006G",16,1065,674,1313,989.0,507.0,0,469.0,1169.0,66000,"ESF-1006G"],["ESF-1006D",16,1065,674,1613,989.0,507.0,0,469.0,1469.0,71090,"ESF-1006D"],["ESF-1006A",16,1065,674,1913,989.0,507.0,0,469.0,1769.0,76800,"ESF-1006A"],["ESF-1007Y",16,1065,774,1113,989.0,607.0,0,469.0,969.0,61000,"ESF-1007Y"],["ESF-1007G",16,1065,774,1313,989.0,607.0,0,469.0,1169.0,67500,"ESF-1007G"],["ESF-1007D",16,1065,774,1613,989.0,607.0,0,469.0,1469.0,73200,"ESF-1007D"],["ESF-1007A",16,1065,774,1913,989.0,607.0,0,469.0,1769.0,79000,"ESF-1007A"],["ESF-1205Y",16,1215,537,1114,1195.0,370.0,0,569.0,969.0,57400,"ESF-1205Y"],["ESF-1205G",16,1215,537,1314,1195.0,370.0,0,569.0,1169.0,63890,"ESF-1205G"],["ESF-1205D",16,1215,537,1614,1195.0,370.0,0,569.0,1469.0,68900,"ESF-1205D"],["ESF-1205A",16,1215,537,1914,1195.0,370.0,0,569.0,1769.0,74691,"ESF-1205A"],["ESF-1206Y",16,1215,674,1113,1139.0,507.0,0,569.0,969.0,62390,"ESF-1206Y"],["ESF-1206G",16,1215,674,1313,1139.0,507.0,0,569.0,1169.0,68890,"ESF-1206G"],["ESF-1206D",16,1215,674,1613,1139.0,507.0,0,569.0,1469.0,74691,"ESF-1206D"],["ESF-1206A",16,1215,674,1913,1139.0,507.0,0,569.0,1769.0,81090,"ESF-1206A"],["ESF-1207Y",16,1215,774,1113,1139.0,607.0,0,569.0,969.0,63890,"ESF-1207Y"],["ESF-1207G",16,1215,774,1313,1139.0,607.0,0,569.0,1169.0,71100,"ESF-1207G"],["ESF-1207D",16,1215,774,1613,1139.0,607.0,0,569.0,1469.0,76789,"ESF-1207D"],["ESF-1207A",16,1215,774,1913,1139.0,607.0,0,569.0,1769.0,83200,"ESF-1207A"],["ESF-1305Y",16,1365,537,1114,1345.0,370.0,0,669.0,969.0,62400,"ESF-1305Y"],["ESF-1305G",16,1365,537,1314,1345.0,370.0,0,669.0,1169.0,69600,"ESF-1305G"],["ESF-1305D",16,1365,537,1614,1345.0,370.0,0,669.0,1469.0,76100,"ESF-1305D"],["ESF-1305A",16,1365,537,1914,1345.0,370.0,0,669.0,1769.0,82500,"ESF-1305A"],["ESF-1306Y",16,1365,674,1113,1289.0,507.0,0,669.0,969.0,70291,"ESF-1306Y"],["ESF-1306G",16,1365,674,1313,1289.0,507.0,0,669.0,1169.0,77500,"ESF-1306G"],["ESF-1306D",16,1365,674,1613,1289.0,507.0,0,669.0,1469.0,83200,"ESF-1306D"],["ESF-1306A",16,1365,674,1913,1289.0,507.0,0,669.0,1769.0,89600,"ESF-1306A"],["ESF-1307Y",16,1365,774,1113,1289.0,607.0,0,669.0,969.0,71090,"ESF-1307Y"],["ESF-1307G",16,1365,774,1313,1289.0,607.0,0,669.0,1169.0,78900,"ESF-1307G"],["ESF-1307D",16,1365,774,1613,1289.0,607.0,0,669.0,1469.0,85300,"ESF-1307D"],["ESF-1307A",16,1365,774,1913,1289.0,607.0,0,669.0,1769.0,92500,"ESF-1307A"],["ESF-1309A",16,1365,924,1913,1289.0,757.0,0,669.0,1769.0,100400,"ESF-1309A"],["ESF-1505Y",16,1515,537,1114,1495.0,370.0,0,769.0,969.0,66000,"ESF-1505Y"],["ESF-1505G",16,1515,537,1314,1495.0,370.0,0,769.0,1169.0,73900,"ESF-1505G"],["ESF-1505D",16,1515,537,1614,1495.0,370.0,0,769.0,1469.0,79600,"ESF-1505D"],["ESF-1505A",16,1515,537,1914,1495.0,370.0,0,769.0,1769.0,87500,"ESF-1505A"],["ESF-1506Y",16,1515,674,1113,1439.0,507.0,0,769.0,969.0,73200,"ESF-1506Y"],["ESF-1506G",16,1515,674,1313,1439.0,507.0,0,769.0,1169.0,81000,"ESF-1506G"],["ESF-1506D",16,1515,674,1613,1439.0,507.0,0,769.0,1469.0,86800,"ESF-1506D"],["ESF-1506A",16,1515,674,1913,1439.0,507.0,0,769.0,1769.0,94700,"ESF-1506A"],["ESF-1507Y",16,1515,774,1113,1439.0,607.0,0,769.0,969.0,75400,"ESF-1507Y"],["ESF-1507G",16,1515,774,1313,1439.0,607.0,0,769.0,1169.0,83900,"ESF-1507G"],["ESF-1507D",16,1515,774,1613,1439.0,607.0,0,769.0,1469.0,90400,"ESF-1507D"],["ESF-1507A",16,1515,774,1913,1439.0,607.0,0,769.0,1769.0,98300,"ESF-1507A"],["ESF-1509D",16,1515,924,1613,1439.0,757.0,0,769.0,1469.0,98300,"ESF-1509D"],["ESF-1509A",16,1515,924,1913,1439.0,757.0,0,769.0,1769.0,106200,"ESF-1509A"],["ESF-1605Y",16,1665,537,1114,1645.0,370.0,0,869.0,969.0,71790,"ESF-1605Y"],["ESF-1605G",16,1665,537,1314,1645.0,370.0,0,869.0,1169.0,79600,"ESF-1605G"],["ESF-1605D",16,1665,537,1614,1645.0,370.0,0,869.0,1469.0,86800,"ESF-1605D"],["ESF-1605A",16,1665,537,1914,1645.0,370.0,0,869.0,1769.0,94700,"ESF-1605A"],["ESF-1606Y",16,1665,674,1113,1589.0,507.0,0,869.0,969.0,78900,"ESF-1606Y"],["ESF-1606G",16,1665,674,1313,1589.0,507.0,0,869.0,1169.0,86000,"ESF-1606G"],["ESF-1606D",16,1665,674,1613,1589.0,507.0,0,869.0,1469.0,93900,"ESF-1606D"],["ESF-1606A",16,1665,674,1913,1589.0,507.0,0,869.0,1769.0,101800,"ESF-1606A"],["ESF-1607Y",16,1665,774,1113,1589.0,607.0,0,869.0,969.0,81000,"ESF-1607Y"],["ESF-1607G",16,1665,774,1313,1589.0,607.0,0,869.0,1169.0,88900,"ESF-1607G"],["ESF-1607D",16,1665,774,1613,1589.0,607.0,0,869.0,1469.0,96800,"ESF-1607D"],["ESF-1607A",16,1665,774,1913,1589.0,607.0,0,869.0,1769.0,105400,"ESF-1607A"],["ESF-1609D",16,1665,924,1613,1589.0,757.0,0,869.0,1469.0,104700,"ESF-1609D"],["ESF-1609A",16,1665,924,1913,1589.0,757.0,0,869.0,1769.0,114000,"ESF-1609A"],["ESF-1805Y",16,1815,537,1114,1795.0,370.0,0,969.0,969.0,73900,"ESF-1805Y"],["ESF-1805G",16,1815,537,1314,1795.0,370.0,0,969.0,1169.0,83900,"ESF-1805G"],["ESF-1805D",16,1815,537,1614,1795.0,370.0,0,969.0,1469.0,91100,"ESF-1805D"],["ESF-1805A",16,1815,537,1914,1795.0,370.0,0,969.0,1769.0,99000,"ESF-1805A"],["ESF-1806Y",16,1815,674,1113,1739.0,507.0,0,969.0,969.0,81000,"ESF-1806Y"],["ESF-1806G",16,1815,674,1313,1739.0,507.0,0,969.0,1169.0,90400,"ESF-1806G"],["ESF-1806D",16,1815,674,1613,1739.0,507.0,0,969.0,1469.0,99000,"ESF-1806D"],["ESF-1806A",16,1815,674,1913,1739.0,507.0,0,969.0,1769.0,106800,"ESF-1806A"],["ESF-1807Y",16,1815,774,1113,1739.0,607.0,0,969.0,969.0,83900,"ESF-1807Y"],["ESF-1807G",16,1815,774,1313,1739.0,607.0,0,969.0,1169.0,93200,"ESF-1807G"],["ESF-1807D",16,1815,774,1613,1739.0,607.0,0,969.0,1469.0,102600,"ESF-1807D"],["ESF-1807A",16,1815,774,1913,1739.0,607.0,0,969.0,1769.0,110600,"ESF-1807A"],["ESF-1809A",16,1815,924,1913,1739.0,757.0,0,969.0,1769.0,119890,"ESF-1809A"],["ESF-1906A",16,1965,674,1913,1889.0,507.0,0,1069.0,1769.0,111290,"ESF-1906A"],["ESF-1907A",16,1965,774,1913,1889.0,607.0,0,1069.0,1769.0,114900,"ESF-1907A"],["ESF-1909A",16,1965,924,1913,1889.0,757.0,0,1069.0,1769.0,124191,"ESF-1909A"],["ESF-2106A",16,2115,674,1913,2039.0,507.0,0,1169.0,1769.0,116300,"ESF-2106A"],["ESF-2107A",16,2115,774,1913,2039.0,607.0,0,1169.0,1769.0,121300,"ESF-2107A"],["ESF-2109A",16,2115,924,1913,2039.0,757.0,0,1169.0,1769.0,130526,"ESF-2109A"],["LMD-1508",17,1577,1007,2125,1418.0,635.5,0,821.0,1914.0,122800,"LMD-1508"],["LMD-1511",17,1577,1357,2121,1418.0,986.0,0,821.0,1914.0,142891,"LMD-1511"],["LMD-1518",17,1577,2057,2119,1418.0,1687.0,0,821.0,1914.0,166562,"LMD-1518"],["LMD-1522",17,1577,2408,2118,1418.0,2037.5,0,821.0,1914.0,178343,"LMD-1522"],["LMD-1525",17,1577,2758,2116,1418.0,2388.0,0,821.0,1914.0,208835,"LMD-1525"],["LMD-1811",17,1928,1357,2121,1768.5,986.0,0,1054.5,1914.0,150623,"LMD-1811"],["LMD-1811H",17,1928,1357,2361,1768.5,986.0,0,1054.5,2154.0,173492,"LMD-1811H"],["LMD-1818",17,1928,2056,2119,1768.5,1687.0,0,1054.5,1914.0,179729,"LMD-1818"],["LMD-1818H",17,1928,2056,2359,1768.5,1687.0,0,1054.5,2154.0,224774,"LMD-1818H"],["LMD-1822",17,1928,2408,2118,1768.5,2037.5,0,1054.5,1914.0,208835,"LMD-1822"],["LMD-1822H",17,1928,2408,2358,1768.5,2037.5,0,1054.5,2154.0,238634,"LMD-1822H"],["LMD-1825",17,1928,2758,2116,1768.5,2388.0,0,1054.5,1914.0,240020,"LMD-1825"],["LMD-1825H",17,1928,2758,2356,1768.5,2388.0,0,1054.5,2154.0,273977,"LMD-1825H"],["LMD-1829",17,1928,3109,2116,1768.5,2738.5,0,1054.5,1914.0,273284,"LMD-1829"],["LMD-1829H",17,1928,3109,2356,1768.5,2738.5,0,1054.5,2154.0,311399,"LMD-1829H"],["LMD-2208",17,2278,1007,2125,2119.0,635.5,0,1288.0,1914.0,151316,"LMD-2208"],["LMD-2211",17,2278,1357,2121,2119.0,986.0,0,1288.0,1914.0,163097,"LMD-2211"],["LMD-2211H",17,2278,1357,2361,2119.0,986.0,0,1288.0,2154.0,185966,"LMD-2211H"],["LMD-2218",17,2278,2056,2119,2119.0,1687.0,0,1288.0,1914.0,192896,"LMD-2218"],["LMD-2218H",17,2278,2056,2359,2119.0,1687.0,0,1288.0,2154.0,225467,"LMD-2218H"],["LMD-2222",17,2278,2408,2118,2119.0,2037.5,0,1288.0,1914.0,232397,"LMD-2222"],["LMD-2222H",17,2278,2408,2358,2119.0,2037.5,0,1288.0,2154.0,268433,"LMD-2222H"],["LMD-2225",17,2278,2758,2116,2119.0,2388.0,0,1288.0,1914.0,262196,"LMD-2225"],["LMD-2225H",17,2278,2758,2356,2119.0,2388.0,0,1288.0,2154.0,301697,"LMD-2225H"],["LMD-2229",17,2278,3109,2116,2119.0,2738.5,0,1288.0,1914.0,284372,"LMD-2229"],["LMD-2229H",17,2278,3109,2356,2119.0,2738.5,0,1288.0,2154.0,325952,"LMD-2229H"],["LMD-2508",17,2629,1007,2125,2469.5,635.5,0,1110.0,1914.0,161018,"LMD-2508"],["LMD-2511",17,2629,1357,2121,2469.5,986.0,0,1110.0,1914.0,172799,"LMD-2511"],["LMD-2511H",17,2629,1357,2361,2469.5,986.0,0,1110.0,2154.0,206756,"LMD-2511H"],["LMD-2518",17,2629,2056,2119,2469.5,1687.0,0,1110.0,1914.0,227546,"LMD-2518"],["LMD-2518H",17,2629,2056,2359,2469.5,1687.0,0,1110.0,2154.0,263582,"LMD-2518H"],["LMD-2522",17,2629,2408,2118,2469.5,2037.5,0,1110.0,1914.0,253880,"LMD-2522"],["LMD-2522H",17,2629,2408,2358,2469.5,2037.5,0,1110.0,2154.0,294074,"LMD-2522H"],["LMD-2525",17,2629,2758,2116,2469.5,2388.0,0,1110.0,1914.0,280907,"LMD-2525"],["LMD-2525H",17,2629,2758,2356,2469.5,2388.0,0,1110.0,2154.0,325952,"LMD-2525H"],["LMD-2529",17,2629,3109,2116,2469.5,2738.5,0,1110.0,1914.0,319715,"LMD-2529"],["LMD-2529H",17,2629,3109,2356,2469.5,2738.5,0,1110.0,2154.0,366839,"LMD-2529H"],["LMD-2908",17,2979,1007,2125,2820.0,635.5,0,1284.0,1914.0,178343,"LMD-2908"],["LMD-2911",17,2979,1357,2121,2820.0,986.0,0,1284.0,1914.0,197054,"LMD-2911"],["LMD-2911H",17,2979,1357,2361,2820.0,986.0,0,1284.0,2154.0,240020,"LMD-2911H"],["LMD-2918",17,2979,2056,2119,2820.0,1687.0,0,1284.0,1914.0,251108,"LMD-2918"],["LMD-2918H",17,2979,2056,2359,2820.0,1687.0,0,1284.0,2154.0,289223,"LMD-2918H"],["LMD-2922",17,2979,2408,2118,2820.0,2037.5,0,1284.0,1914.0,279521,"LMD-2922"],["LMD-2922H",17,2979,2408,2358,2820.0,2037.5,0,1284.0,2154.0,322487,"LMD-2922H"],["LMD-2925",17,2979,2758,2116,2820.0,2388.0,0,1284.0,1914.0,319022,"LMD-2925"],["LMD-2925H",17,2979,2758,2356,2820.0,2388.0,0,1284.0,2154.0,365453,"LMD-2925H"],["LMD-2929",17,2979,3109,2116,2820.0,2738.5,0,1284.0,1914.0,348821,"LMD-2929"],["LMD-2929H",17,2979,3109,2356,2820.0,2738.5,0,1284.0,2154.0,395945,"LMD-2929H"],["LMD-3618",17,3680,2056,2119,3521.0,1687.0,0,1284.0,1914.0,298925,"LMD-3618"],["LMD-3618H",17,3680,2056,2359,3521.0,1687.0,0,1284.0,2154.0,344663,"LMD-3618H"],["LMD-3622",17,3680,2408,2118,3521.0,2037.5,0,1284.0,1914.0,332189,"LMD-3622"],["LMD-3622H",17,3680,2408,2358,3521.0,2037.5,0,1284.0,2154.0,379313,"LMD-3622H"],["LMD-3625",17,3680,2758,2116,3521.0,2388.0,0,1284.0,1914.0,392480,"LMD-3625"],["LMD-3625H",17,3680,2758,2356,3521.0,2388.0,0,1284.0,2154.0,414656,"LMD-3625H"],["LMD-3629",17,3680,3109,2116,3521.0,2738.5,0,1284.0,1914.0,435446,"LMD-3629"],["LMD-3629H",17,3680,3109,2356,3521.0,2738.5,0,1284.0,2154.0,468017,"LMD-3629H"],["LOD-1811H",18,1928,1357,2361,1768.5,972.0,0,1588.5,1959.0,198990,"LOD-1811H"],["LOD-1818H",18,1928,2056,2359,1768.5,1673.0,0,1588.5,1959.0,223390,"LOD-1818H"],["LOD-1822H",18,1928,2408,2358,1768.5,2023.5,0,1588.5,1959.0,239890,"LOD-1822H"],["LOD-1829H",18,1928,3109,2356,1768.5,2724.5,0,1588.5,1959.0,288904,"LOD-1829H"],["LOD-2211H",18,2278,1357,2361,2119.0,972.0,0,1939.0,1959.0,207834,"LOD-2211H"],["LOD-2218H",18,2278,2056,2359,2119.0,1673.0,0,1939.0,1959.0,239890,"LOD-2218H"],["LOD-2222H",18,2278,2408,2359,2119.0,2023.5,0,1939.0,1959.0,271953,"LOD-2222H"],["LOD-2225H",18,2278,2758,2356,2119.0,2374.0,0,1939.0,1959.0,298485,"LOD-2225H"],["LOD-2229H",18,2278,3109,2356,2119.0,2724.5,0,1939.0,1959.0,308803,"LOD-2229H"],["LOD-2518H",18,2629,2056,2359,2469.5,1673.0,0,2289.5,1959.0,245191,"LOD-2518H"],["LOD-2522H",18,2629,2408,2359,2469.5,2023.5,0,2289.5,1959.0,282690,"LOD-2522H"],["LOD-2525H",18,2629,2758,2356,2469.5,2374.0,0,2289.5,1959.0,309540,"LOD-2525H"],["LOD-2529H",18,2629,3109,2356,2469.5,2724.5,0,2289.5,1959.0,326491,"LOD-2529H"],["LOD-2918H",18,2979,2056,2359,2820.0,1673.0,0,2640.0,1959.0,273427,"LOD-2918H"],["LOD-2922H",18,2979,2408,2358,2820.0,2023.5,0,2640.0,1959.0,299959,"LOD-2922H"],["LOD-2925H",18,2979,2758,2356,2820.0,2374.0,0,2640.0,1959.0,319121,"LOD-2925H"],["LOD-2929H",18,2979,3109,2356,2820.0,2724.5,0,2640.0,1959.0,334598,"LOD-2929H"],["PY-155B",19,1516,615,1600,1433.0,420.0,1470.0,667.0,1460.0,70620,"PY-155B"],["PY-155A",19,1516,615,1900,1433.0,420.0,1770.0,667.0,1760.0,73890,"PY-155A"],["PY-156B",19,1516,735,1600,1433.0,540.0,1470.0,667.0,1460.0,71790,"PY-156B"],["PY-156A",19,1516,735,1900,1433.0,540.0,1770.0,667.0,1760.0,80191,"PY-156A"],["PY-157B",19,1516,835,1600,1433.0,640.0,1470.0,667.0,1460.0,78090,"PY-157B"],["PY-157A",19,1516,835,1900,1433.0,640.0,1770.0,669.5,1760.0,83690,"PY-157A"],["PY-159B",19,1516,985,1600,1433.0,790.0,1470.0,667.0,1460.0,86490,"PY-159B"],["PY-159A",19,1516,985,1900,1433.0,790.0,1770.0,669.5,1760.0,93660,"PY-159A"],["PY-175B",19,1723,615,1600,1640.0,420.0,1470.0,770.0,1460.0,78670,"PY-175B"],["PY-175A",19,1723,615,1900,1640.0,420.0,1770.0,770.0,1760.0,80890,"PY-175A"],["PY-176B",19,1723,735,1600,1640.0,540.0,1470.0,770.0,1460.0,78090,"PY-176B"],["PY-176A",19,1723,735,1900,1640.0,540.0,1770.0,770.0,1760.0,86490,"PY-176A"],["PY-177A",19,1723,835,1900,1640.0,640.0,1770.0,773.0,1760.0,89390,"PY-177A"],["PY-179B",19,1723,985,1600,1640.0,790.0,1470.0,770.0,1460.0,92189,"PY-179B"],["PY-179A",19,1723,985,1900,1640.0,790.0,1770.0,773.0,1760.0,101990,"PY-179A"],["PY-195B",19,1907,615,1600,1824.0,420.0,1470.0,862.0,1460.0,82990,"PY-195B"],["PY-195A",19,1907,615,1900,1824.0,420.0,1770.0,862.0,1760.0,92890,"PY-195A"],["PY-196B",19,1907,735,1600,1824.0,540.0,1470.0,862.0,1460.0,94750,"PY-196B"],["PY-196A",19,1907,735,1900,1824.0,540.0,1770.0,862.0,1760.0,95690,"PY-196A"],["PY-197B",19,1907,835,1600,1824.0,640.0,1470.0,862.0,1460.0,92189,"PY-197B"],["PY-197A",19,1907,835,1900,1824.0,640.0,1770.0,862.0,1760.0,101990,"PY-197A"],["PY-199B",19,1907,985,1600,1824.0,790.0,1470.0,862.0,1460.0,99190,"PY-199B"],["PY-199A",19,1907,985,1900,1824.0,790.0,1770.0,862.0,1760.0,110490,"PY-199A"]]}, LIMIT = 6000;
+      var $ = function(i){ return document.getElementById(i); };
+      function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+      function f0(n){ return Math.round(n).toLocaleString('ja-JP'); }
+      function num(e){ var v = parseFloat(e.value); return isFinite(v) && v > 0 ? v : 0; }
+      function codeU(r){ return '../code/' + r[11] + '.html'; }
+      /* tools/_fit.py の pack と同じ手順 */
+      function turnOk(w, a, b, ow, W, D){ return !ow || w <= ow || Math.sqrt(a * a + b * b) <= Math.min(W, D); }
+      function pack(W, H, items, ow, full){
+        var its = items.map(function(t, i){ return { a: t.a, b: t.b, k: t.k, i: i }; })
+          .sort(function(x, y){ return y.a * y.b - x.a * x.b || Math.max(y.a, y.b) - Math.max(x.a, x.b); });
+        var s = 0; its.forEach(function(t){ s += t.a * t.b; }); if(s > W * H + 1) return null;
+        var n = 0;
+        function rec(i, placed, pts){
+          if(i === its.length) return placed;
+          if(++n > LIMIT) return null;
+          var t = its[i], dirs = t.a !== t.b ? [[t.a, t.b], [t.b, t.a]] : [[t.a, t.b]];
+          for(var p = 0; p < pts.length; p++) for(var q = 0; q < dirs.length; q++){
+            var x = pts[p][0], y = pts[p][1], w = dirs[q][0], d = dirs[q][1];
+            if((t.k === 'b' || t.k === 'o') && !turnOk(w, t.a, t.b, ow, W, full)) continue;
+            if(x + w > W + .5 || y + d > H + .5) continue;
+            if(placed.some(function(o){ return x < o.x + o.w - .5 && o.x < x + w - .5 && y < o.y + o.d - .5 && o.y < y + d - .5; })) continue;
+            var np = pts.filter(function(z){ return z[0] !== x || z[1] !== y; });
+            [[x + w, y], [x, y + d], [x + w, 0], [0, y + d]].forEach(function(z){ if(!np.some(function(o){ return o[0] === z[0] && o[1] === z[1]; })) np.push(z); });
+            np.sort(function(a, b){ return a[1] - b[1] || a[0] - b[0]; });
+            var r = rec(i + 1, placed.concat([{ x: x, y: y, w: w, d: d, k: t.k }]), np);
+            if(r) return r;
+          }
+          return null;
+        }
+        return rec(0, [], [[0, 0]]);
+      }
+      function svg(iw, id, ps){
+        var s = 120 / Math.max(iw, id), W = iw * s, H = id * s, h = '<svg viewBox="-2 -2 ' + (W + 4).toFixed(1) + ' ' + (H + 4).toFixed(1) + '" role="img" aria-label="上から見た並べ方">'
+          + '<rect x="0" y="0" width="' + W.toFixed(1) + '" height="' + H.toFixed(1) + '" fill="#fff" stroke="#161616" stroke-width="1.6"/>';
+        ps.forEach(function(p){
+          var x = p.x * s, y = p.y * s, w = p.w * s, d = p.d * s;
+          if(p.k === 't') h += '<circle cx="' + (x + w / 2).toFixed(1) + '" cy="' + (y + d / 2).toFixed(1) + '" r="' + (w / 2 - .8).toFixed(1) + '" fill="#cfcfcf" stroke="#161616" stroke-width=".8"/><circle cx="' + (x + w / 2).toFixed(1) + '" cy="' + (y + d / 2).toFixed(1) + '" r="' + (w * .28).toFixed(1) + '" fill="#fff" stroke="#161616" stroke-width=".6"/>';
+          else h += '<rect x="' + (x + .8).toFixed(1) + '" y="' + (y + .8).toFixed(1) + '" width="' + Math.max(1, w - 1.6).toFixed(1) + '" height="' + Math.max(1, d - 1.6).toFixed(1) + '" fill="' + (p.k === 'b' ? '#e9d3c8' : '#cfcfcf') + '" stroke="#161616" stroke-width=".8"' + (p.k === 'o' ? ' stroke-dasharray="2 1.5"' : '') + '/>';
+        });
+        return h + '</svg>';
+      }
+      var tm = 0;
+      function run(){
+        var nt = Math.min(16, Math.round(num($('nt')))), nb = Math.min(4, Math.round(num($('nb')))), m = $('ts').value.match(/(\d+)\/(\d+)R(\d+)/);
+        var tw = +m[1], td = +m[3] * 25.4 + 2 * tw * +m[2] / 100, flat = $('tm').value === 'f';
+        var items = [], thin = [], tall = 0, i, k, n = nt;
+        while(n > 0){ k = Math.min(4, n); n -= k; items.push(flat ? { a: td, b: td, k: 't' } : { a: td, b: tw * k, k: 'u' }); tall = Math.max(tall, flat ? tw * k : td); }
+        if(nt) thin.push([tw, td]);
+        for(i = 0; i < nb; i++) items.push({ a: 1900, b: 600, k: 'b' });
+        if(nb) thin.push([600, 0]);
+        var f = $('f'), bw = num(f.querySelector('.bw')) * 10, bd = num(f.querySelector('.bd')) * 10, bh = num(f.querySelector('.bh')) * 10, bn = Math.min(3, Math.round(num(f.querySelector('.bn'))));
+        if(bw && bd){ for(i = 0; i < bn; i++) items.push({ a: bw, b: bd, k: 'o' }); if(bn){ thin.push([Math.min(bw, bd), bh]); tall = Math.max(tall, bh); } }
+        document.querySelectorAll('#pre button').forEach(function(b){ b.setAttribute('aria-pressed', !(bw && bd) && +b.dataset.t === nt && +b.dataset.b === nb ? 'true' : 'false'); });
+        var o = $('out');
+        if(!items.length){ o.innerHTML = '<p>入れたい物の数を入れてください。</p>'; return; }
+        var pw = num($('pw')) * 10, pd = num($('pd')) * 10, gap = +$('gap').value, mk = $('mk').value, memo = {}, ok = [], nop = 0;
+        D.R.forEach(function(r){
+          var s = D.S[r[1]], iw = r[5], id = r[6], ih = r[7] || r[9], ow = r[8], oh = r[9];
+          if(mk && s[0] !== mk) return;
+          if(pw && r[2] > pw || pd && r[3] > pd) return;
+          if(ih && tall > ih) return;
+          if(thin.some(function(t){ return ow && t[0] > ow || oh && t[1] > oh; })) return;
+          var key = iw + 'x' + id + 'x' + ow; if(!(key in memo)) memo[key] = pack(iw, id - gap, items, ow, id);
+          if(!memo[key]) return;
+          if(r[10]) ok.push({ r: r, p: memo[key], s: s }); else nop++;
+        });
+        ok.sort(function(a, b){ return a.r[10] - b.r[10]; });
+        var h;
+        if(!ok.length && !nop) h = '<p><b>条件に合う型番はありません。</b>' + (pw || pd ? '置き場所の寸法を外すか、' : '') + 'タイヤの置き方や、手前に空ける幅を変えて試してください。</p>';
+        else {
+          h = '<p style="margin-top:0"><b>' + (ok.length + nop) + '型番に入ります。</b>' + (ok.length > 12 ? '実売の最安が安い順に12件です。' : '実売の最安が安い順です。') + (nop ? 'うち' + nop + '件は、通販の出品が見つかりませんでした。' : '') + '</p>'
+            + '<div class="fit-k"><span>図は上から見たところ。下が手前（扉の側）</span>' + (nt ? '<span><i style="background:#cfcfcf"></i>タイヤ' + (flat ? '（4本ずつ重ねる）' : '（立てて並べる）') + '</span>' : '') + (nb ? '<span><i style="background:#e9d3c8"></i>自転車（190×60cm）</span>' : '') + (bw && bd && bn ? '<span><i style="background:#cfcfcf;border-style:dashed"></i>ほかの物</span>' : '') + '</div>'
+            + '<ul class="fit-l">' + ok.slice(0, 12).map(function(x){ var r = x.r;
+              return '<li>' + svg(r[5], r[6], x.p) + '<div><b class="cd">' + (r[11] ? '<a href="' + codeU(r) + '">' + esc(r[0]) + '</a>' : esc(r[0])) + '</b> <span>' + (x.s[2] ? '<a href="' + x.s[2] + '">' : '') + esc(x.s[0] + ' ' + x.s[1]) + (x.s[2] ? '</a>' : '') + '</span><br><span class="pr">実売の最安 ' + f0(r[10]) + '円</span>'
+                + '<small>内寸 ' + f0(r[5]) + '×' + f0(r[6]) + (r[7] ? '×高さ' + f0(r[7]) : '') + 'mm</small><small>入口 ' + (r[8] ? '幅' + f0(r[8]) : '幅は公式に記載なし') + '×高さ' + f0(r[9]) + 'mm</small><small>外形（屋根を含む） ' + f0(r[2]) + '×' + f0(r[3]) + '×高さ' + f0(r[4]) + 'mm</small></div></li>'; }).join('') + '</ul>'
+            + (gap ? '' : '<p>すきまなく並べたときの結果です。奥の物を取り出す場所は入っていません。「手前に空ける幅」を選ぶと、その分を空けて計算し直します。</p>');
+        }
+        o.innerHTML = h;
+        clearTimeout(tm); tm = setTimeout(function(){ try { if(window.gtag) gtag('event', 'fit_result', { fit_tires: nt, fit_bikes: nb, fit_count: ok.length + nop }); } catch(e){} }, 1500);
+      }
+      $('pre').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; $('nt').value = b.dataset.t; $('nb').value = b.dataset.b; $('f').querySelector('.bw').value = ''; $('f').querySelector('.bd').value = ''; run(); });
+      $('f').addEventListener('input', run); $('f').addEventListener('change', run);
+      $('f').addEventListener('submit', function(e){ e.preventDefault(); run(); });
+      run();
+    })();
+    </script>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="footer-meta">
+      <a href="../">← 物置どれがいい？ トップへ</a>
+      <a href="../about.html">運営者情報</a>
+      <a href="../privacy.html">プライバシーポリシー</a>
+      <span>© 2026 物置どれがいい？ — 非公式情報比較メディア</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

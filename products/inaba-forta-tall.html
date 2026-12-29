@@ -19,6 +19,7 @@
     if (p === '/' || p === '/index.html') return 'top';
     if (p.indexOf('/articles/') === 0) return 'article';
     if (p === '/products/codes.html') return 'codes';
+    if (p === '/products/fit.html') return 'fit';  /* 入る物から探すツール（2026-12-29） */
     if (p === '/products/identify.html') return 'identify';  /* いまの物置を調べるツール（2026-12-29） */
     if (p === '/products/discontinued.html') return 'discontinued';
     if (p.indexOf('/products/') === 0 && p.indexOf('catalog-') === 10) return 'catalog';  /* メーカーのカタログ（2026-12-28） */
@@ -422,6 +423,26 @@
 <p class="note pc-credit"><!-- Begin Yahoo! JAPAN Web Services Attribution Snippet -->
 <span style="margin:15px 15px 15px 15px"><a href="https://developer.yahoo.co.jp/sitemap/">Webサービス by Yahoo! JAPAN</a></span>
 <!-- End Yahoo! JAPAN Web Services Attribution Snippet --></p>
+
+      <!-- INNER_START -->
+      <h2>内寸と開口部</h2>
+      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
+      <table class="sizes" style="min-width:340px">
+        <thead>
+          <tr><th>型番</th><th>内寸 W</th><th>内寸 D</th><th>内寸 H</th><th>開口 W</th><th>開口 H</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>FT-2636H</td><td>2,557</td><td>3,523</td><td>2,119</td><td>954</td><td>2,023</td></tr>
+          <tr><td>FT-2644H</td><td>2,557</td><td>4,363</td><td>2,119</td><td>954</td><td>2,023</td></tr>
+          <tr><td>FT-3036H</td><td>2,977</td><td>3,523</td><td>2,119</td><td>954</td><td>2,023</td></tr>
+          <tr><td>FT-3044H</td><td>2,977</td><td>4,363</td><td>2,119</td><td>954</td><td>2,023</td></tr>
+          <tr><td>FT-3052H</td><td>2,977</td><td>5,203</td><td>2,119</td><td>954</td><td>2,023</td></tr>
+          <tr><td>FT-3061H</td><td>2,977</td><td>6,043</td><td>2,089</td><td>954</td><td>2,023</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">全 6 型番ぶんあります。出典はイナバ公式の寸法表です。内寸は中に入る大きさ、開口は入口の大きさです。内寸の高さは梁下などの一番低いところ、開口の高さは扉のところで測った値なので、型番によっては開口の高さが内寸の高さより大きくなります（公式の表記どおりです）。<strong>&mdash;</strong> は公式に記載が見当たらないものです。</p>
+      <!-- INNER_END -->
 
         <!-- STEPPAIRS_START -->
 

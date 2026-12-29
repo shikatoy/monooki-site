@@ -19,6 +19,7 @@
     if (p === '/' || p === '/index.html') return 'top';
     if (p.indexOf('/articles/') === 0) return 'article';
     if (p === '/products/codes.html') return 'codes';
+    if (p === '/products/fit.html') return 'fit';  /* 入る物から探すツール（2026-12-29） */
     if (p === '/products/identify.html') return 'identify';  /* いまの物置を調べるツール（2026-12-29） */
     if (p === '/products/discontinued.html') return 'discontinued';
     if (p.indexOf('/products/') === 0 && p.indexOf('catalog-') === 10) return 'catalog';  /* メーカーのカタログ（2026-12-28） */
@@ -495,7 +496,6 @@
         <li><a href="yodo-shutter-height-one-step.html"><span class="rel-txt"><span class="rel-kicker">機種の見方</span><span class="rel-name">シャッターのエルモは、高さが1段しかない</span></span><span class="rel-go">&rarr;</span></a></li>
         <li><a href="takubo-garage-scudo-door-types.html"><span class="rel-txt"><span class="rel-kicker">機種の見方</span><span class="rel-name">タクボのガレージは、扉だけが違う</span></span><span class="rel-go">&rarr;</span></a></li>
         <li><a href="monooki-removal-and-replacement.html"><span class="rel-txt"><span class="rel-kicker">設置の実務</span><span class="rel-name">古い物置を入れ替えるとき、メーカーは何を案内しているか</span></span><span class="rel-go">&rarr;</span></a></li>
-        <li><a href="monooki-kakunin-shinsei-koteishisanzei.html"><span class="rel-txt"><span class="rel-kicker">設置の実務</span><span class="rel-name">物置に確認申請や固定資産税は要る？ 寸法と基礎で分かれる</span></span><span class="rel-go">&rarr;</span></a></li>
         <li><a href="monooki-tire-bicycle-capacity.html"><span class="rel-txt"><span class="rel-kicker">選び方</span><span class="rel-name">タイヤは何本入る？ 公式に本数が書いてあるのは1シリーズだけ</span></span><span class="rel-go">&rarr;</span></a></li>
       </ul>
     </aside>

@@ -19,6 +19,7 @@
     if (p === '/' || p === '/index.html') return 'top';
     if (p.indexOf('/articles/') === 0) return 'article';
     if (p === '/products/codes.html') return 'codes';
+    if (p === '/products/fit.html') return 'fit';  /* 入る物から探すツール（2026-12-29） */
     if (p === '/products/identify.html') return 'identify';  /* いまの物置を調べるツール（2026-12-29） */
     if (p === '/products/discontinued.html') return 'discontinued';
     if (p.indexOf('/products/') === 0 && p.indexOf('catalog-') === 10) return 'catalog';  /* メーカーのカタログ（2026-12-28） */
@@ -443,6 +444,49 @@
 <p class="note pc-credit"><!-- Begin Yahoo! JAPAN Web Services Attribution Snippet -->
 <span style="margin:15px 15px 15px 15px"><a href="https://developer.yahoo.co.jp/sitemap/">Webサービス by Yahoo! JAPAN</a></span>
 <!-- End Yahoo! JAPAN Web Services Attribution Snippet --></p>
+
+      <!-- INNER_START -->
+      <h2>内寸と開口部</h2>
+      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
+      <table class="sizes" style="min-width:340px">
+        <thead>
+          <tr><th>型番</th><th>内寸 W</th><th>内寸 D</th><th>内寸 H</th><th>開口 W</th><th>開口 H</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>BJX-065A</td><td>595</td><td>456</td><td>777</td><td>480</td><td>735</td></tr>
+          <tr><td>BJX-095A</td><td>895</td><td>456</td><td>777</td><td>780</td><td>735</td></tr>
+          <tr><td>BJX-115A</td><td>1,095</td><td>456</td><td>777</td><td>980</td><td>735</td></tr>
+          <tr><td>BJX-065C</td><td>595</td><td>456</td><td>1,177</td><td>480</td><td>1,135</td></tr>
+          <tr><td>BJX-095C</td><td>895</td><td>456</td><td>1,177</td><td>780</td><td>1,135</td></tr>
+          <tr><td>BJX-115C</td><td>1,095</td><td>456</td><td>1,177</td><td>980</td><td>1,135</td></tr>
+          <tr><td>BJX-135C</td><td>1,315</td><td>456</td><td>1,177</td><td>1,200</td><td>1,135</td></tr>
+          <tr><td>BJX-065D</td><td>595</td><td>456</td><td>1,477</td><td>480</td><td>1,435</td></tr>
+          <tr><td>BJX-095D</td><td>895</td><td>456</td><td>1,477</td><td>780</td><td>1,435</td></tr>
+          <tr><td>BJX-115D</td><td>1,095</td><td>456</td><td>1,477</td><td>980</td><td>1,435</td></tr>
+          <tr><td>BJX-135D</td><td>1,315</td><td>456</td><td>1,477</td><td>1,200</td><td>1,435</td></tr>
+          <tr><td>BJX-067D</td><td>540</td><td>696</td><td>1,477</td><td>480</td><td>1,435</td></tr>
+          <tr><td>BJX-097D</td><td>840</td><td>696</td><td>1,477</td><td>780</td><td>1,435</td></tr>
+          <tr><td>BJX-117D</td><td>1,040</td><td>696</td><td>1,477</td><td>980</td><td>1,435</td></tr>
+          <tr><td>BJX-137D</td><td>1,260</td><td>696</td><td>1,477</td><td>1,200</td><td>1,435</td></tr>
+          <tr><td>BJX-099D</td><td>840</td><td>846</td><td>1,477</td><td>780</td><td>1,435</td></tr>
+          <tr><td>BJX-119D</td><td>1,040</td><td>846</td><td>1,477</td><td>980</td><td>1,435</td></tr>
+          <tr><td>BJX-139D</td><td>1,260</td><td>846</td><td>1,477</td><td>1,200</td><td>1,435</td></tr>
+          <tr><td>BJX-065E</td><td>595</td><td>456</td><td>1,777</td><td>480</td><td>1,735</td></tr>
+          <tr><td>BJX-095E</td><td>895</td><td>456</td><td>1,777</td><td>780</td><td>1,735</td></tr>
+          <tr><td>BJX-115E</td><td>1,095</td><td>456</td><td>1,777</td><td>980</td><td>1,735</td></tr>
+          <tr><td>BJX-135E</td><td>1,315</td><td>456</td><td>1,777</td><td>1,200</td><td>1,735</td></tr>
+          <tr><td>BJX-067E</td><td>540</td><td>696</td><td>1,777</td><td>480</td><td>1,735</td></tr>
+          <tr><td>BJX-097E</td><td>840</td><td>696</td><td>1,777</td><td>780</td><td>1,735</td></tr>
+          <tr><td>BJX-117E</td><td>1,040</td><td>696</td><td>1,777</td><td>980</td><td>1,735</td></tr>
+          <tr><td>BJX-137E</td><td>1,260</td><td>696</td><td>1,777</td><td>1,200</td><td>1,735</td></tr>
+          <tr><td>BJX-099E</td><td>840</td><td>846</td><td>1,777</td><td>780</td><td>1,735</td></tr>
+          <tr><td>BJX-119E</td><td>1,040</td><td>846</td><td>1,777</td><td>980</td><td>1,735</td></tr>
+          <tr><td>BJX-139E</td><td>1,260</td><td>846</td><td>1,777</td><td>1,200</td><td>1,735</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">全 29 型番ぶんあります。出典はイナバ公式の寸法表です。内寸は中に入る大きさ、開口は入口の大きさです。内寸の高さは梁下などの一番低いところ、開口の高さは扉のところで測った値なので、型番によっては開口の高さが内寸の高さより大きくなります（公式の表記どおりです）。<strong>&mdash;</strong> は公式に記載が見当たらないものです。</p>
+      <!-- INNER_END -->
 
         <h2>設置にあたって</h2>
 

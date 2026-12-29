@@ -24,6 +24,7 @@ RULES = [
     ("articles/*.html",         "0.9", "monthly"),
     ("products/index.html",     "0.8", "weekly"),
     ("products/codes.html",     "0.8", "monthly"),
+    ("products/fit.html",       "0.8", "weekly"),   # 入る物から探すツール（2026-12-29）
     ("products/identify.html",  "0.8", "weekly"),   # いまの物置を調べるツール（2026-12-29）
     ("products/catalog-*.html", "0.8", "weekly"),
     ("products/price-revision-2027.html", "0.8", "weekly"),

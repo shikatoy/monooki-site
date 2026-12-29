@@ -46,6 +46,8 @@ def static_pages(ncode):
         ("製品一覧（製品ごとのページ・型番ごとのサイズ表）", "/products/"),
         ("型番から探す（3社の全%s型番の索引。見積書やカタログの型番から"
          "間口・奥行・高さを引く）" % ncode, "/products/codes.html"),
+        ("タイヤ・自転車などが入る物置を、内寸と入口の寸法から探す", "/products/fit.html"),
+        ("物置の値上げ（2027年のイナバ・タクボの価格改定）と実売価格の動き", "/products/price-revision-2027.html"),
         ("いま置いてある物置のメーカー・型番を調べる（型番の書いてある場所、錠や屋根の形、測った寸法から）", "/products/identify.html"),
         ("廃盤・生産終了した機種", "/products/discontinued.html"),
         ("寸法から探す（置ける寸法から絞り込む入口）", "/size/"),
