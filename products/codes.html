@@ -403,7 +403,8 @@
              placeholder="例：FS-2215S／LMD-2515／GP-115D"
              style="width:100%;margin-top:10px;padding:12px 2px;border:0;border-bottom:1px solid #161616;background:transparent;font-family:'IBM Plex Mono',monospace;font-size:20px;letter-spacing:.06em;outline:none;border-radius:0">
       <p id="code-hit" style="margin:10px 0 0;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6b6b6b;min-height:1.2em"></p>
-      <p style="margin:14px 0 0">※打ち込んだ文字を含む型番だけが残ります。シリーズ名でも絞れます。該当するシリーズはひとりでにひらきます。検索から型番で来られた方は、すでに絞り込まれた状態で表示されます。<b>見当たらないときは、生産が終わっている可能性があります。</b>ただし、ここに並べているのは<b>一般型の型番だけ</b>です。タクボの多雪型（ND-S2215 のようにSが入るもの）は載せていません。Sを外した型番で引いてみてください。寸法は同じです。<a href="discontinued.html">廃盤・生産終了</a>のページに、公式発表で確認できたものを記録しています。</p>
+      <div id="code-old" hidden style="margin:14px 0 0;padding:14px 16px;border:1px solid #161616;background:#fff;font-size:14px;line-height:1.9"></div>
+      <p style="margin:14px 0 0">※打ち込んだ文字を含む型番だけが残ります。シリーズ名でも絞れます。該当するシリーズはひとりでにひらきます。検索から型番で来られた方は、すでに絞り込まれた状態で表示されます。<b>見当たらないときは、生産が終わっている可能性があります。</b>ヨドコウの旧機種（エスモ・エルモ・ヨド蔵・あぜくら・ヨドガレージ）と、イナバのナイソー旧SMK型は、型番の頭文字を打つと、公式の機種一覧に載っている機種名と販売期間を出します。ここに並べているのは<b>原則として一般型の型番</b>です（ヨドコウのラヴィージュだけ豪雪型の VGCU も載せています）。タクボの多雪型（ND-S2215 のようにSが入るもの）は載せていません。Sを外した型番で引いてみてください。寸法は同じです。<a href="discontinued.html">廃盤・生産終了</a>のページに、公式発表で確認できたものを記録しています。</p>
       <p style="margin:14px 0 0">※旧型番の寸法は載せていません。買い替え先をさがすときは、<b>いま置いてある物置を実際に測って</b>、<a href="../size/">寸法から探す</a>で当たるのが確実です。型番の数字は、メーカーが違えば指す寸法も違います。</p>
     </div>
 
@@ -492,6 +493,32 @@
         all.textContent = o ? '全部たたむ' : '全部ひらく';
         all.setAttribute('aria-expanded', o ? 'true' : 'false');
       }
+      var OLD = [{"p":"YMDH","m":"ヨドコウ","n":"ヨド物置21D（断熱仕様）","t":"1987年〜2004年","now":"","l":[],"s":"ヨドコウ公式「ヨド物置 機種分類表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_monooki_2606.pdf"},{"p":"YMHG","m":"ヨドコウ","n":"ヨド物置21HG（断熱仕様）","t":"1991年〜2004年","now":"","l":[],"s":"ヨドコウ公式「ヨド物置 機種分類表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_monooki_2606.pdf"},{"p":"YMDX","m":"ヨドコウ","n":"ヨド蔵H（断熱仕様）","t":"1998年〜2004年","now":"","l":[],"s":"ヨドコウ公式「ヨド物置 機種分類表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_monooki_2606.pdf"},{"p":"YMEM","m":"ヨドコウ","n":"エポミニ（断熱仕様）","t":"1998年〜2021年","now":"","l":[],"s":"ヨドコウ公式「ヨド物置 機種分類表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_monooki_2606.pdf"},{"p":"YMZR","m":"ヨドコウ","n":"ヨド物置あぜくらZR","t":"1999年2月〜2002年7月","now":"","l":[],"s":"ヨドコウ公式「ヨド物置 機種分類表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_monooki_2606.pdf"},{"p":"ESA","m":"ヨドコウ","n":"エスモ","t":"2001年2月〜2005年1月","now":"エスモ（ESF）","l":[{"u":"yodoko-esmo.html","n":"エスモ"},{"u":"yodoko-esmo-black.html","n":"ブラックエスモ"}],"s":"ヨドコウ公式「ヨド物置 機種分類表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_monooki_2606.pdf"},{"p":"ESB","m":"ヨドコウ","n":"エスモ","t":"2005年2月〜2007年5月","now":"エスモ（ESF）","l":[{"u":"yodoko-esmo.html","n":"エスモ"},{"u":"yodoko-esmo-black.html","n":"ブラックエスモ"}],"s":"ヨドコウ公式「ヨド物置 機種分類表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_monooki_2606.pdf"},{"p":"ESC","m":"ヨドコウ","n":"エスモ","t":"2007年6月〜2012年1月","now":"エスモ（ESF）","l":[{"u":"yodoko-esmo.html","n":"エスモ"},{"u":"yodoko-esmo-black.html","n":"ブラックエスモ"}],"s":"ヨドコウ公式「ヨド物置 機種分類表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_monooki_2606.pdf"},{"p":"ESD","m":"ヨドコウ","n":"エスモ","t":"2012年2月〜2016年6月","now":"エスモ（ESF）","l":[{"u":"yodoko-esmo.html","n":"エスモ"},{"u":"yodoko-esmo-black.html","n":"ブラックエスモ"}],"s":"ヨドコウ公式「ヨド物置 機種分類表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_monooki_2606.pdf"},{"p":"ESE","m":"ヨドコウ","n":"エスモ","t":"2016年7月〜2022年1月","now":"エスモ（ESF）","l":[{"u":"yodoko-esmo.html","n":"エスモ"},{"u":"yodoko-esmo-black.html","n":"ブラックエスモ"}],"s":"ヨドコウ公式「ヨド物置 機種分類表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_monooki_2606.pdf"},{"p":"LMA","m":"ヨドコウ","n":"エルモ","t":"2002年7月〜2005年5月","now":"エルモ（LMD、2014年7月〜）","l":[{"u":"yodoko-elmo.html","n":"エルモ"},{"u":"yodoko-elmo-black.html","n":"ブラックエルモ"}],"s":"ヨドコウ公式「ヨド物置 機種分類表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_monooki_2606.pdf"},{"p":"LMB","m":"ヨドコウ","n":"エルモ","t":"2005年6月〜2007年1月","now":"エルモ（LMD、2014年7月〜）","l":[{"u":"yodoko-elmo.html","n":"エルモ"},{"u":"yodoko-elmo-black.html","n":"ブラックエルモ"}],"s":"ヨドコウ公式「ヨド物置 機種分類表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_monooki_2606.pdf"},{"p":"LMC","m":"ヨドコウ","n":"エルモ","t":"2007年2月〜2014年6月","now":"エルモ（LMD、2014年7月〜）","l":[{"u":"yodoko-elmo.html","n":"エルモ"},{"u":"yodoko-elmo-black.html","n":"ブラックエルモ"}],"s":"ヨドコウ公式「ヨド物置 機種分類表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_monooki_2606.pdf"},{"p":"YMD","m":"ヨドコウ","n":"ヨド蔵・ヨド物置21ミニ（断熱仕様）","t":"1982年〜2004年","now":"","l":[],"s":"ヨドコウ公式「ヨド物置 機種分類表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_monooki_2606.pdf"},{"p":"DZA","m":"ヨドコウ","n":"ヨド蔵MD（断熱仕様）","t":"2004年〜2005年","now":"","l":[],"s":"ヨドコウ公式「ヨド物置 機種分類表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_monooki_2606.pdf"},{"p":"DZB","m":"ヨドコウ","n":"ヨド蔵MD（断熱仕様）","t":"2005年〜2024年","now":"","l":[],"s":"ヨドコウ公式「ヨド物置 機種分類表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_monooki_2606.pdf"},{"p":"YMZ","m":"ヨドコウ","n":"ヨド物置あぜくらZ／あぜくらNZ","t":"1995年2月〜2001年","now":"","l":[],"s":"ヨドコウ公式「ヨド物置 機種分類表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_monooki_2606.pdf"},{"p":"YGK","m":"ヨドコウ","n":"ヨドガレージ YGK","t":"1979年8月〜2008年3月（前期・後期）","now":"","l":[],"s":"ヨドコウ公式「ヨドガレージ 機種一覧表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_garage_2606.pdf"},{"p":"YGL","m":"ヨドコウ","n":"ヨドガレージ YGL","t":"1984年4月〜1988年9月","now":"","l":[],"s":"ヨドコウ公式「ヨドガレージ 機種一覧表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_garage_2606.pdf"},{"p":"YGZ","m":"ヨドコウ","n":"ヨドガレージ YGZ","t":"1997年2月〜2002年8月","now":"","l":[],"s":"ヨドコウ公式「ヨドガレージ 機種一覧表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_garage_2606.pdf"},{"p":"EGB","m":"ヨドコウ","n":"ヨドガレージ エマージュⅡ","t":"2016年10月〜2022年11月","now":"","l":[],"s":"ヨドコウ公式「ヨドガレージ 機種一覧表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_garage_2606.pdf"},{"p":"VGA","m":"ヨドコウ","n":"ヨドガレージ ラヴィージュ","t":"2002年8月〜2010年6月","now":"ラヴィージュⅢ（VGC、2018年10月〜）","l":[{"u":"yodoko-lavige.html","n":"ラヴィージュ"}],"s":"ヨドコウ公式「ヨドガレージ 機種一覧表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_garage_2606.pdf"},{"p":"VGB","m":"ヨドコウ","n":"ヨドガレージ ラヴィージュ（VGB・VXB・VSB）","t":"2010年7月〜2018年9月","now":"ラヴィージュⅢ（VGC、2018年10月〜）","l":[{"u":"yodoko-lavige.html","n":"ラヴィージュ"}],"s":"ヨドコウ公式「ヨドガレージ 機種一覧表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_garage_2606.pdf"},{"p":"VXB","m":"ヨドコウ","n":"ヨドガレージ ラヴィージュ（VGB・VXB・VSB）","t":"2010年7月〜2018年9月","now":"ラヴィージュⅢ（VGC、2018年10月〜）","l":[{"u":"yodoko-lavige.html","n":"ラヴィージュ"}],"s":"ヨドコウ公式「ヨドガレージ 機種一覧表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_garage_2606.pdf"},{"p":"VSB","m":"ヨドコウ","n":"ヨドガレージ ラヴィージュ（VGB・VXB・VSB）","t":"2010年7月〜2018年9月","now":"ラヴィージュⅢ（VGC、2018年10月〜）","l":[{"u":"yodoko-lavige.html","n":"ラヴィージュ"}],"s":"ヨドコウ公式「ヨドガレージ 機種一覧表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_garage_2606.pdf"},{"p":"SMK","m":"イナバ","n":"ナイソー（SMK型）","t":"〜2026年8月31日（生産終了）","now":"ナイソー SMX／como lite SML型（2026年9月1日発売。公式の発表で後継とされている型）","l":[{"u":"inaba-nyso-smx.html","n":"ナイソー SMX"},{"u":"inaba-como-lite.html","n":"como lite"}],"s":"イナバ公式ニュース「新製品『ナイソー』SMX型・『como lite』SML型発売および『ナイソー』SMK型生産終了のお知らせ」（2026年7月6日付）","su":"https://www.inaba-ss.co.jp/monooki/news/4894/"},{"p":"YM","m":"ヨドコウ","n":"ヨド物置あぜくら／あぜくらN","t":"1985年11月〜1996年","now":"","l":[],"s":"ヨドコウ公式「ヨド物置 機種分類表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_monooki_2606.pdf"},{"p":"YG","m":"ヨドコウ","n":"ヨドガレージ YG","t":"1988年9月〜1997年2月（前期型・後期型）","now":"","l":[],"s":"ヨドコウ公式「ヨドガレージ 機種一覧表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_garage_2606.pdf"},{"p":"EG","m":"ヨドコウ","n":"ヨドガレージ エマージュ","t":"1993年3月〜2008年3月","now":"","l":[],"s":"ヨドコウ公式「ヨドガレージ 機種一覧表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_garage_2606.pdf"},{"p":"CG","m":"ヨドコウ","n":"ヨドガレージ セラージュ","t":"1998年2月〜2008年3月","now":"","l":[],"s":"ヨドコウ公式「ヨドガレージ 機種一覧表」（2026年7月作成）","su":"https://www.yodomonooki.jp/faq/pdf/miwake_garage_2606.pdf"}];
+      var oldBox = document.getElementById('code-old');
+      function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+      /* 現行に無い型番を打ったとき、頭文字が旧機種の一覧にあれば、公式資料の機種名と販売期間を出す */
+      function showOld(v){
+        if(!oldBox) return;
+        var hitOld = null;
+        if(v.length >= 2){
+          for(var i = 0; i < OLD.length; i++){
+            var pre = OLD[i].p;
+            if(v.indexOf(pre) === 0 && !/[A-Z]/.test(v.charAt(pre.length))){ hitOld = OLD[i]; break; }
+          }
+        }
+        if(!hitOld){ oldBox.hidden = true; oldBox.innerHTML = ''; return; }
+        var o = hitOld, h = '<b>' + esc(o.p) + '</b> は、' + esc(o.m) + 'の<b>' + esc(o.n) + '</b>（販売期間 ' + esc(o.t) + '）の型番の頭文字です。';
+        if(o.now){
+          h += '同じシリーズのいまの機種は、' + esc(o.now) + 'です。';
+          if(o.l.length) h += 'いまの型番と実売価格：' + o.l.map(function(x){ return '<a href="' + esc(x.u) + '">' + esc(x.n) + '</a>'; }).join('／') + '。';
+        } else {
+          h += '公式の資料に、いまの後継の記載はありません。';
+        }
+        h += '<br><small>旧型番の寸法は公式の資料に見当たらないため、寸法が同じ型番は出していません。いま置いてある物置の間口・奥行・高さを測って、<a href="../size/">寸法から探す</a>で当たってください。';
+        if(o.m === 'ヨドコウ') h += 'ヨドコウは、機種名が分からないとき、写真と寸法（間口・奥行・高さ）を送れば調べると案内しています（公式のよくある質問）。';
+        h += ' 出典：<a href="' + esc(o.su) + '" rel="noopener" target="_blank">' + esc(o.s) + '</a></small>';
+        oldBox.innerHTML = h; oldBox.hidden = false;
+      }
       var lastV = '';
       function run(){
         var v = q ? norm(q.value.trim()) : '';
@@ -512,9 +539,10 @@
           if(vis) k++;
         });
         lastV = v;
+        showOld(n ? '' : v);
         if(hit) hit.textContent = v
           ? (n ? n.toLocaleString() + '型番 ／ ' + k + 'シリーズ'
-               : '見当たりません。廃盤のページも見てみてください')
+               : '現行の型番には見当たりません。廃盤のページも見てみてください')
           : '';
         sync();
       }

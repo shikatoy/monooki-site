@@ -14,6 +14,9 @@ spec = importlib.util.spec_from_file_location("c", os.path.join(HERE, "_common_p
 C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
 
 OUT = os.path.join(C.ROOT, "products", "codes.html")
+import sys  # noqa: E402
+sys.path.insert(0, HERE)
+import _old_models as OLDM  # noqa: E402  旧機種の頭文字（公式資料）
 
 
 
@@ -79,6 +82,15 @@ def build():
         body_parts.append('<details class="grpd" id="%s">%s<div class="grpd-in">%s</div></details>'
                           % (p["id"], head, inner))
 
+    # 旧機種の頭文字の表（現行に無い型番を打ったときに出す）。長い頭文字から順に当てる
+    pages = {p["id"]: (os.path.basename(p["page"]) if p["page"] else "", p["name"]) for p in prods}
+    old = []
+    for pre, mk, name, period, now, ids, src in sorted(OLDM.OLD, key=lambda x: -len(x[0])):
+        links = [{"u": pages[i][0], "n": pages[i][1]} for i in ids if i in pages and pages[i][0]]
+        old.append({"p": pre, "m": C.MAKER_JP[mk], "n": name, "t": period, "now": now, "l": links,
+                    "s": src[0], "su": src[1]})
+    old_js = json.dumps(old, ensure_ascii=False, separators=(",", ":"))
+
     h1 = "型番から探す"
     desc = ("タクボ・イナバ・ヨドコウの物置 全型番の索引です。見積書やカタログに書かれた型番から、"
             "間口・奥行・高さとシリーズを引けます。")
@@ -97,7 +109,8 @@ def build():
              placeholder="例：FS-2215S／LMD-2515／GP-115D"
              style="width:100%%;margin-top:10px;padding:12px 2px;border:0;border-bottom:1px solid #161616;background:transparent;font-family:'IBM Plex Mono',monospace;font-size:20px;letter-spacing:.06em;outline:none;border-radius:0">
       <p id="code-hit" style="margin:10px 0 0;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6b6b6b;min-height:1.2em"></p>
-      <p style="margin:14px 0 0">※打ち込んだ文字を含む型番だけが残ります。シリーズ名でも絞れます。該当するシリーズはひとりでにひらきます。検索から型番で来られた方は、すでに絞り込まれた状態で表示されます。<b>見当たらないときは、生産が終わっている可能性があります。</b>ただし、ここに並べているのは<b>一般型の型番だけ</b>です。タクボの多雪型（ND-S2215 のようにSが入るもの）は載せていません。Sを外した型番で引いてみてください。寸法は同じです。<a href="discontinued.html">廃盤・生産終了</a>のページに、公式発表で確認できたものを記録しています。</p>
+      <div id="code-old" hidden style="margin:14px 0 0;padding:14px 16px;border:1px solid #161616;background:#fff;font-size:14px;line-height:1.9"></div>
+      <p style="margin:14px 0 0">※打ち込んだ文字を含む型番だけが残ります。シリーズ名でも絞れます。該当するシリーズはひとりでにひらきます。検索から型番で来られた方は、すでに絞り込まれた状態で表示されます。<b>見当たらないときは、生産が終わっている可能性があります。</b>ヨドコウの旧機種（エスモ・エルモ・ヨド蔵・あぜくら・ヨドガレージ）と、イナバのナイソー旧SMK型は、型番の頭文字を打つと、公式の機種一覧に載っている機種名と販売期間を出します。ここに並べているのは<b>原則として一般型の型番</b>です（ヨドコウのラヴィージュだけ豪雪型の VGCU も載せています）。タクボの多雪型（ND-S2215 のようにSが入るもの）は載せていません。Sを外した型番で引いてみてください。寸法は同じです。<a href="discontinued.html">廃盤・生産終了</a>のページに、公式発表で確認できたものを記録しています。</p>
       <p style="margin:14px 0 0">※旧型番の寸法は載せていません。買い替え先をさがすときは、<b>いま置いてある物置を実際に測って</b>、<a href="../size/">寸法から探す</a>で当たるのが確実です。型番の数字は、メーカーが違えば指す寸法も違います。</p>
     </div>
 
@@ -147,6 +160,32 @@ def build():
         all.textContent = o ? '全部たたむ' : '全部ひらく';
         all.setAttribute('aria-expanded', o ? 'true' : 'false');
       }
+      var OLD = %(old_js)s;
+      var oldBox = document.getElementById('code-old');
+      function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+      /* 現行に無い型番を打ったとき、頭文字が旧機種の一覧にあれば、公式資料の機種名と販売期間を出す */
+      function showOld(v){
+        if(!oldBox) return;
+        var hitOld = null;
+        if(v.length >= 2){
+          for(var i = 0; i < OLD.length; i++){
+            var pre = OLD[i].p;
+            if(v.indexOf(pre) === 0 && !/[A-Z]/.test(v.charAt(pre.length))){ hitOld = OLD[i]; break; }
+          }
+        }
+        if(!hitOld){ oldBox.hidden = true; oldBox.innerHTML = ''; return; }
+        var o = hitOld, h = '<b>' + esc(o.p) + '</b> は、' + esc(o.m) + 'の<b>' + esc(o.n) + '</b>（販売期間 ' + esc(o.t) + '）の型番の頭文字です。';
+        if(o.now){
+          h += '同じシリーズのいまの機種は、' + esc(o.now) + 'です。';
+          if(o.l.length) h += 'いまの型番と実売価格：' + o.l.map(function(x){ return '<a href="' + esc(x.u) + '">' + esc(x.n) + '</a>'; }).join('／') + '。';
+        } else {
+          h += '公式の資料に、いまの後継の記載はありません。';
+        }
+        h += '<br><small>旧型番の寸法は公式の資料に見当たらないため、寸法が同じ型番は出していません。いま置いてある物置の間口・奥行・高さを測って、<a href="../size/">寸法から探す</a>で当たってください。';
+        if(o.m === 'ヨドコウ') h += 'ヨドコウは、機種名が分からないとき、写真と寸法（間口・奥行・高さ）を送れば調べると案内しています（公式のよくある質問）。';
+        h += ' 出典：<a href="' + esc(o.su) + '" rel="noopener" target="_blank">' + esc(o.s) + '</a></small>';
+        oldBox.innerHTML = h; oldBox.hidden = false;
+      }
       var lastV = '';
       function run(){
         var v = q ? norm(q.value.trim()) : '';
@@ -167,9 +206,10 @@ def build():
           if(vis) k++;
         });
         lastV = v;
+        showOld(n ? '' : v);
         if(hit) hit.textContent = v
           ? (n ? n.toLocaleString() + '型番 ／ ' + k + 'シリーズ'
-               : '見当たりません。廃盤のページも見てみてください')
+               : '現行の型番には見当たりません。廃盤のページも見てみてください')
           : '';
         sync();
       }
@@ -223,7 +263,7 @@ def build():
       <a href="discontinued.html">廃盤・生産終了</a>
       <a href="../#shindan">物置マッチング診断</a>
     </div>
-""" % dict(total=total, jump=jump, groups="\n".join(body_parts))
+""" % dict(total=total, jump=jump, groups="\n".join(body_parts), old_js=old_js)
 
     coll = {"@context": "https://schema.org", "@type": "CollectionPage", "name": h1,
             "description": desc, "url": url, "inLanguage": "ja",
