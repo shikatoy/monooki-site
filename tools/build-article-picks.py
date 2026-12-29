@@ -90,9 +90,44 @@ def pick_insulated(prods, prices, meta):
     return head, lead, tbl
 
 
+def pick_bousai(prods, prices, meta):
+    """防災倉庫の記事（2026-12-29）。メーカーが防災倉庫のページで挙げている型番・シリーズだけを並べる。"""
+    byid = {p["id"]: p for p in prods}
+    code2p = {s[0]: (p, s) for p in prods for s in p["sizes"]}
+    rows = []
+
+    def row(label, p, c):
+        s = next(x for x in p["sizes"] if x[0] == c)
+        return ('<tr><td class="l">%s</td><td class="l">%s<br><small>%s</small></td><td>%s×%s×%s</td>%s</tr>'
+                % (label, PS._code_link(c), series_link(p), fm(s[1]), fm(s[2]), fm(s[3]), PS._price_cell(c, prices)))
+    for c in ("FS-1809S", "FS-2218S"):
+        if c in code2p:
+            rows.append(row("イナバが防災倉庫の製品例に挙げている型番", code2p[c][0], c))
+    for pid, label in (("i-fp", "イナバが防災倉庫向けに挙げているシリーズ（断熱材付）"),
+                       ("i-mjx", "イナバが「自宅で防災用品をコンパクトに」として挙げているシリーズ"),
+                       ("i-smx", "イナバが防災倉庫向けに挙げているシリーズ（断熱構造）"),
+                       ("i-fb", "イナバが「地域単位での大規模備蓄」として挙げているシリーズ")):
+        p = byid.get(pid)
+        if not p:
+            continue
+        lo, c = cheapest([x[0] for x in p["sizes"]], prices)
+        if c:
+            rows.append(row(label + "の中で実売がいちばん安い型番", p, c))
+    head = "メーカーが防災倉庫として挙げている型番と、実売の最安"
+    lead = ("イナバの防災倉庫のページに名前が出ている型番・シリーズだけを並べています。"
+            "シリーズで挙げられているものは、その中で実売の最安がいちばん安い型番です。"
+            "ヨドコウのエルモ地震時自動解錠装置付き防災倉庫は、側面扉タイプなど装置を付けられない型があり、"
+            "型番ごとに確かめられないため表に入れていません。防災向けオプションの価格は含みません。")
+    tbl = ('<table class="tbl"><thead><tr><th class="l">メーカーの挙げ方</th><th class="l">型番</th>'
+           '<th>屋根を含む外形<br><small>間口×奥行×高さ</small></th><th>実売の最安</th></tr></thead><tbody>%s</tbody></table>'
+           % "".join(rows))
+    return head, lead, tbl
+
+
 PICKS = {
     "monooki-floor-load": pick_floor,
     "monooki-insulated-generation": pick_insulated,
+    "monooki-bousai-souko": pick_bousai,
 }
 
 
